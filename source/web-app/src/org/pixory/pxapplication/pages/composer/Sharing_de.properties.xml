@@ -6,8 +6,9 @@
 	<entry key="sharing-label">Gemeinsam genutzte Alben</entry>
 	<entry key="no-sharing-label">Keine Alben für Gruppen/Kontakte publiziert</entry>
 
-	<entry key="album-label">Album</entry>
-	<entry key="contact-label">Kontakt</entry>
+	<entry key="album">Album</entry>
+	<entry key="contact">Kontakt</entry>
+	<entry key="date">Datum</entry>
 	
 </properties>
 

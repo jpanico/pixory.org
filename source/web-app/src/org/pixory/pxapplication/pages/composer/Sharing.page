@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: Sharing.page,v 1.1 2004/11/23 04:10:20 jpanico Exp $
+ $Id: Sharing.page,v 1.2 2004/12/22 22:04:33 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -46,7 +46,8 @@
 		<binding name="rowsClass" expression="beans.rowClass.next"/>
 		<static-binding name="pageSize" value="20"/>
 		<static-binding name="initialSortColumn" value="date"/>
-		<static-binding name="pagesClass" value="table_pages"/>
+		<static-binding name="initialSortOrder" value="true"/>
+		<static-binding name="pagesClass" value="display_table_pages"/>
 		<static-binding name="valuesClass" value="value_cell"/>
 	</component>
 	

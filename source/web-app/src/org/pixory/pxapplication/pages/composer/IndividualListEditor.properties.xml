@@ -6,7 +6,7 @@
 	<entry key="new-label">new</entry>
 	<entry key="delete-label">delete contact</entry>
 	
-	<entry key="name">name</entry>
+	<entry key="individualName">name</entry>
 	<entry key="address">address</entry>
 	
 </properties>

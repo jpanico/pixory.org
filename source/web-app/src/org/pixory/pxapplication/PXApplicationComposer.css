@@ -1,5 +1,5 @@
 /*
- $Id: PXApplicationComposer.css,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.2 2004/12/22 22:04:44 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -48,6 +48,8 @@ a:visited {color:black;}
 /* table cell that holds form value */
 .form_cell { text-align: left;  }
 .submit_button { padding: 0px ; border: 1px solid black; background-color: orange; text-decoration: none;}
+/* a link that is style to look like the above submit button */
+.submit_link { padding-left: 4px; padding-right: 4px; border: 1px solid black; background-color: orange; text-decoration: none; font-weight: normal;}
 .footnote { font-size: xx-small; }
 /* row alternator for tables */
 .even { background-color: #ccb; }
@@ -186,12 +188,19 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 .contact_table .button_cell { text-align: center; padding: 10px; }
 .contact_table td { width: 50%; }
 
-/* Sharing */
+/* all "Display Tables" (end user tables) */
 /* the td that holds all pieces of the sharing_table, including the table pages */
-.sharing_content_cell {text-align: right; }
-.table_pages {border: none; padding: 4px; }
-.sharing_table { width: 100%; border: none; text-align: left; border: none;}
-.sharing_table .albumColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 40% }
-.sharing_table .contactColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 40% }
-.sharing_table .dateColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 20% }
-.sharing_table .value_cell { padding-left: 4px; }
+.display_table_content_cell {text-align: right; }
+.display_table_pages {border: none; padding: 4px; }
+.display_table { width: 100%; border: none; text-align: left; border: none;}
+.display_table .value_cell { padding-left: 4px; }
+
+/* Sharing */
+.display_table .albumColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 40% }
+.display_table .contactColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 40% }
+.display_table .dateColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 20% }
+
+/* IndividualListEditor */
+.display_table .individualNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .addressColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .buttonColumnHeader {  text-align: center; border: none; width: 6% }

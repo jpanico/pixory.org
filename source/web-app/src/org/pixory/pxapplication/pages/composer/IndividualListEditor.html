@@ -1,7 +1,7 @@
 <span jwcid="$content$">
 		
 	<span jwcid="$remove$">
-	 $Id: IndividualListEditor.html,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+	 $Id: IndividualListEditor.html,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 	
 	 Pixory - the personal image server
 	 Copyright 2004 Joe Panico
@@ -22,37 +22,38 @@
 	
 	<span jwcid="pageDecorator">
 		
-		<span jwcid="form">
-			<table class="editor_table">
-				<tr >
-					<td class="contact_list_column_header">
-						<span key="name"/>
-					</td>
-					<td class="contact_list_column_header">
-						<span key="address"/>
-					</td>
-					<td >
-						<span jwcid="newButton" class="submit_button"/>
-					</td>
-				</tr>
-				<span jwcid="rowIterator">
-					<td >
-						<span jwcid="selectRowLink1">
-							<span jwcid="rowName" />
+		<table class="thintable">
+			<tr>
+				<td class="display_table_content_cell">
+					
+					<span jwcid="individualsTable" class="display_table"/>
+								
+					<span jwcid="buttonColumnHeader">
+						<span jwcid="newButton" class="submit_link">
+							<span key="new-label"/>
 						</span>
-					</td>
-					<td >
-						<span jwcid="selectRowLink0">
-							<span jwcid="rowAddress" />
+					</span>
+					
+					<span jwcid="individualNameColumnValue">
+						<span jwcid="selectName">
+							<span jwcid="contactName" />
 						</span>
-					</td>
-					<td >
-						<span jwcid="rowDeleteButton" />
-					</td>
-				</span>
-			</table>
-		</span>  <!-- end form -->
+					</span>
+					<span jwcid="addressColumnValue">
+						<span jwcid="selectAddress">
+							<span jwcid="contactAddress" />
+						</span>
+					</span>
+					<span jwcid="buttonColumnValue">
+						<span jwcid="deleteLink">
+							<span jwcid="deleteIcon" />
+						</span>
+					</span>
+					
+				</td>
+			</tr>					
+		</table> <!-- thintable -->
 	
-	</span>
+	</span> <!-- pageDecorator -->
 	
 </span>
