@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: general.xml,v 1.3 2004/11/28 23:33:49 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<project name="general">
+	
+	<property name="common.dir" location="${root.dir}/common"/>
+	<property name="web-app.dir" location="${root.dir}/web-app"/>
+	<property name="doc.dir" location="${root.dir}/doc"/>
+	<property name="config.dir" location="${root.dir}/config"/>
+	<property name="src.dir" location="${basedir}/src"/>
+	<property name="build.dir" location="${root.dir}/build"/>
+	<property name="web-app.build.dir" location="${build.dir}/pxapplication"/>
+	<property name="classes.build.dir" location="${web-app.build.dir}/WEB-INF/classes"/>
+	<property name="common.build.dir" location="${build.dir}/lib/pxcommon"/>
+	<property name="doc.build.dir" location="${build.dir}/doc"/>
+	<property name="deploy.build.dir" location="${build.dir}/deploy"/>
+	<property name="test.dir" location="${root.dir}/test"/>
+	<property name="dist.dir" location="${root.dir}/dist"/>
+	<property name="standalone.dist.dir" location="${dist.dir}/standalone"/>
+	<property name="web-app.dist.dir" location="${dist.dir}/webapp"/>
+	<property name="osx-app.dist.dir" location="${dist.dir}/osxapp"/>
+	<property name="lib.dir" location="${root.dir}/lib"/>
+	<property name="dist.properties.file" location="${config.dir}/dist.properties"/>
+		
+	<!--
+		external libs needed to run pixory
+	-->
+	<fileset id="external.libs" dir="${lib.dir}">
+		<include name="*.jar"/>
+		<include name="*.zip"/>
+		<!-- xerces is only used by the castor SourceGenerator -->
+		<exclude name="xercesImpl-2.4.jar"/>		
+		<exclude name="junit*.jar"/>
+	</fileset>
+	
+	<path id="external.classpath">
+		<fileset refid="external.libs"/>
+	</path>
+	
+	<path id="build-run.classpath">
+		<pathelement location="${common.build.dir}"/>
+		<pathelement location="${classes.build.dir}"/>
+		<path refid="external.classpath"/>
+		<pathelement location="${lib.dir}/junit*.jar"/>
+		<!-- needed by BrowserLauncher to find NSWorkSpace -->
+		<pathelement location="/System/Library/Java"/>
+	</path>
+	
+	<path id="test.classpath">
+		<pathelement location="${test.dir}"/>
+		<path refid="external.classpath"/>
+		<pathelement location="${lib.dir}/junit*.jar"/>
+	</path>
+	
+	<patternset id="tapestry.resources">
+		<include name="**/*.application"/>
+		<include name="**/*.library"/>
+		<include name="**/*.page"/>
+		<include name="**/*.jwc"/>
+		<include name="**/*.script"/>
+		<include name="**/*.html"/>
+		<include name="**/*.txt"/>
+		<include name="**/*.css"/>
+		<include name="**/*.xml"/>
+		<include name="**/*.mf"/>
+		<include name="**/*.properties"/>
+		<include name="**/*.jpg"/>
+		<include name="**/*.png"/>
+		<include name="**/*.gif"/>
+		<include name="**/*.dtd"/>
+		<exclude name="**/build.xml"/>		
+		<exclude name="**/*test*/**"/>
+	</patternset>
+	
+	<patternset id="non.test.sources">
+		<include name="**/*.java"/>
+		<exclude name="**/*Test*"/>
+	</patternset>
+
+	<patternset id="test.resources">
+		<include name="**/test.data/**"/>
+	</patternset>
+
+	<filterset id="dist.filterset" begintoken="~" endtoken="~">
+		<filtersfile file="${dist.properties.file}"/>
+	</filterset>
+  	
+</project>

@@ -1,4 +1,4 @@
-// $Id: ViewerAlbumPage.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: ViewerAlbumPage.java,v 1.1 2004/11/23 04:10:16 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -33,7 +33,6 @@ import org.pixory.pxmodel.PXAlbumFace;
 import org.pixory.pxmodel.PXAlbumManager;
 import org.pixory.pxmodel.PXPerson;
 import org.pixory.pxmodel.PXPhoto;
-import org.pixory.pxmodel.PXShareMethod;
 import org.pixory.pxmodel.PXUserAccount;
 
 import org.pixory.pxapplication.PXApplicationVisit;
@@ -121,61 +120,60 @@ public abstract class ViewerAlbumPage extends ApplicationPage implements
 		}
 	}
 
-	public void validate(IRequestCycle cycle)
+	public void validate(IRequestCycle cycle_)
 	{
-		super.validate( cycle);
+		super.validate( cycle_);
 
-		boolean anAllowAccess = false;
-		PXAlbumFace anAlbumFace = this.getAlbumFace();
+		boolean allowAccess = false;
+		PXAlbumFace albumFace = this.getAlbumFace();
+		PXPerson user = null;
 
-		LOG.debug( "anAlbumFace: " + anAlbumFace);
+		LOG.debug( "anAlbumFace: " + albumFace);
 
-		if (anAlbumFace != null)
+		if (albumFace != null)
 		{
-			PXPerson aUser = null;
-			PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
+			PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
 
-			LOG.debug( "aVisit: " + aVisit);
+			LOG.debug( "visit: " + visit);
 
-			if (aVisit != null)
+			if (visit != null)
 			{
-				aUser = aVisit.getUser();
+				user = visit.getUser();
 			}
 
-			LOG.debug( "anUserAccount: " + aUser);
+			LOG.debug( "anUserAccount: " + user);
 
-			if (anAlbumFace.isAccessibleTo( aUser))
+			if (albumFace.isAccessibleTo( user))
 			{
-				anAllowAccess = true;
+				allowAccess = true;
 			}
 		}
 		else
 		{
-			PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
-			if ((aVisit != null) && (aVisit instanceof PXComposerVisit))
+			PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
+			if ((visit != null) && (visit instanceof PXComposerVisit))
 			{
-				anAllowAccess = true;
+				allowAccess = true;
 			}
 		}
 
-		if (!anAllowAccess)
+		if (!allowAccess)
 		{
 			LOG.debug( "do not allow access");
 
-			String aRedirectPageName = "Message";
-			Message aRedirectPage = (Message) cycle.getPage( aRedirectPageName);
+			String redirectPageName = "Message";
+			Message redirectPage = (Message) cycle_.getPage( redirectPageName);
 
-			LOG.debug( "anAlbumFace: " + anAlbumFace);
-			LOG.debug( "shareMethod: " + anAlbumFace.getShareMethod());
+			LOG.debug( "anAlbumFace: " + albumFace);
+			LOG.debug( "shareMethod: " + albumFace.getShareMethod());
 
-			if ((anAlbumFace != null)
-				&& (PXShareMethod.LIST.equals( anAlbumFace.getShareMethod())))
+			if (user == null)
 			{
-				aRedirectPage.setMessageSelector( Message.ALBUM_LOGIN_REQUIRED_MESSAGE);
+				redirectPage.setMessageSelector( Message.ALBUM_LOGIN_REQUIRED_MESSAGE);
 
 				ICallback callback = new PXAlbumPageCallback(
 					this,
-					cycle.getServiceParameters());
+					cycle_.getServiceParameters());
 				PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
 
 				LOG.debug( "installing callback: " + callback + " into visit: "
@@ -185,10 +183,10 @@ public abstract class ViewerAlbumPage extends ApplicationPage implements
 			}
 			else
 			{
-				aRedirectPage.setMessageSelector( Message.ALBUM_ACCESS_DENIED_MESSAGE);
+				redirectPage.setMessageSelector( Message.ALBUM_ACCESS_DENIED_MESSAGE);
 			}
 
-			throw new PageRedirectException( null, this, null, aRedirectPageName);
+			throw new PageRedirectException( null, this, null, redirectPageName);
 		}
 		// make sure the album is actually there on fs
 		else
@@ -196,17 +194,17 @@ public abstract class ViewerAlbumPage extends ApplicationPage implements
 			if (this.getAlbumContent() == null)
 			{
 
-				String aRedirectPageName = "Message";
-				IRequestCycle aCycle = this.getRequestCycle();
-				Message aRedirectPage = (Message) aCycle.getPage( aRedirectPageName);
+				String redirectPageName = "Message";
+				IRequestCycle cycle = this.getRequestCycle();
+				Message redirectPage = (Message) cycle.getPage( redirectPageName);
 
-				aRedirectPage.setMessageSelector( Message.VIEWER_EXCEPTION_MESSAGE);
+				redirectPage.setMessageSelector( Message.VIEWER_EXCEPTION_MESSAGE);
 
 				throw new PageRedirectException(
 					null,
 					this,
 					null,
-					aRedirectPageName);
+					redirectPageName);
 
 			}
 

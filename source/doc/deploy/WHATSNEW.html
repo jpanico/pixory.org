@@ -25,13 +25,21 @@
 		<em> Fixed bugs:</em>
 			<ul style="text-indent: 1em; margin-top: 0em;">
 				<li> 
-					The FTP server now works for all app. servers, not just Jetty based app.
-					servers.
+					The FTP server doesn't work in application servers that are not using the Jetty 
+					Servlet container.
 				</li>
 				<li> 
-					Selecting the AlbumIndex from an AlbumPage would lose the current
-					page selection, which meant you were sent back to the beginning of 
-					the album.
+					Selecting the AlbumIndex from an AlbumPage loses the current
+					page selection, sending the viewer back to the beginning of the album.
+				</li>
+				<li> 
+					The BasicConfiguration page allows users to enter an "image root" which
+					is an Album (no subdirectories), and then the lightbox doesn't work.
+				</li>
+				<li> 
+					When a viewer attempts to view an album which is "shared with listed contacts", 
+					and that viewer is not in the share list, they get repeated "you must first log in"
+					messages, even after they have logged in.
 				</li>
 			</ul>
 			
