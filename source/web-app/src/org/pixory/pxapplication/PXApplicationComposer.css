@@ -1,5 +1,5 @@
 /*
- $Id: PXApplicationComposer.css,v 1.5 2004/12/29 01:07:47 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.6 2005/01/17 14:59:34 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -90,8 +90,8 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 #composer_menu_bar_cell { border: none; text-align: right; }
 #composer_menu_pane_cell { width: 1%; border: none; vertical-align: top;  }
 #composer_content_cell { border: 2px solid orange; background-color: #ddd; vertical-align: top; padding: 0px;}
-#composer_subject_bar_cell { border: 1px solid green; width: 100%; }
-#composer_page_selector_cell { border: 1px solid red; text-align: right;}
+#composer_subject_bar_cell { border-style: solid; border-color: black; border-width: 2px 0px 2px 2px; background-color: #fffffb; width: 100%; }
+#composer_page_selector_cell { border-style: solid; border-color: black; border-width: 2px 2px 2px 0px; background-color: #fffffb; text-align: right;}
 
 /* MenuBar */
 .menu_bar_table { border: 2px solid orange; background-color: black; margin-left: auto; margin-right: 0px; font-weight: bold; }
@@ -104,10 +104,15 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 .menu_pane_table .selected_menu_pane_cell { color: #606091; background-color: #fffffb; padding: 3px 5px 3px 5px;  white-space: nowrap; }
 
 /* target PathBar */
-.path_bar_table { border: 2px solid black; background-color: #fffffb; width: 100%; border-collapse: collapse; padding: 0px; }
+.path_bar_table { border: none;  border-collapse: collapse; padding: 0px; }
 .path_bar_cell { text-align: left; padding: 3px; padding-left: .5em; }
 .path_bar_table path_element {font-size: smaller;  }
 .path_bar_table .selected_path_element {font-weight: bold;  }
+
+/* all pages that have a PXPageSelector visible */
+/* there is a bizarre quirk in Moz 'standards mode' where forms automagically get a largish bottom margin */
+.page_selector_form {  margin: 0px; }
+.page_selector_form select { border: 1px solid white; font-size: 14pt; font-weight: bold;}
 
 /* AlbumBrowser only */
 .browser_table { border: none; width: 100%;  margin-top: 0px; margin-bottom: auto; padding: 0px; }

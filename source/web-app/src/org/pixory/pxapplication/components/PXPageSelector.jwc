@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: PXPathBar.jwc,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+ $Id: PXPageSelector.jwc,v 1.1 2005/01/17 14:59:33 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -33,6 +33,7 @@
 	 
 	<component id="form" type="Form">
 		<binding name="listener" expression="listeners.select"/>
+		<static-binding name="class">page_selector_form</static-binding>
 	</component>
 	
 	<component id="pageSelection" type="PropertySelection">
