@@ -1,7 +1,7 @@
-// $Id: Logout.java,v 1.3 2004/11/29 22:57:12 jpanico Exp $
+// $Id: Logout.java,v 1.4 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as

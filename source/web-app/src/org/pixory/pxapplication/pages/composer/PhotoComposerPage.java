@@ -1,7 +1,7 @@
-// $Id: PhotoComposerPage.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
+// $Id: PhotoComposerPage.java,v 1.3 2005/01/18 22:34:39 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as 

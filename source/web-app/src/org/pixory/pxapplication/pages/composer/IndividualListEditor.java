@@ -1,7 +1,7 @@
-// $Id: IndividualListEditor.java,v 1.7 2005/01/15 01:42:06 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.8 2005/01/18 22:34:29 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as

@@ -1,10 +1,10 @@
-//  Copyright 2004 The Apache Software Foundation
+//  Copyright 2004-2005 The Apache Software Foundation
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
-//$Id: PXComponentMessages.java,v 1.1 2004/11/18 21:42:33 jpanico Exp $
+//$Id: PXComponentMessages.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as

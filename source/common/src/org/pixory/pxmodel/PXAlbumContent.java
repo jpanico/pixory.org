@@ -1,7 +1,7 @@
-// $Id: PXAlbumContent.java,v 1.2 2004/11/29 16:02:08 jpanico Exp $
+// $Id: PXAlbumContent.java,v 1.3 2005/01/14 21:49:49 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as 

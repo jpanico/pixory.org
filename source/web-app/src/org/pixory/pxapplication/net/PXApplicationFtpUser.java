@@ -1,7 +1,7 @@
-// $Id: PXApplicationFtpUser.java,v 1.1 2004/11/23 04:10:18 jpanico Exp $
+// $Id: PXApplicationFtpUser.java,v 1.2 2004/12/18 22:18:15 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as 

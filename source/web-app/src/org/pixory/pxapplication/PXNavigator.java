@@ -1,7 +1,7 @@
-//$Id: PXNavigator.java,v 1.4 2005/01/17 14:59:34 jpanico Exp $
+//$Id: PXNavigator.java,v 1.5 2005/01/18 15:37:16 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: IndividualListEditor.page,v 1.4 2004/12/29 01:07:47 jpanico Exp $
+ $Id: IndividualListEditor.page,v 1.5 2004/12/29 01:32:56 jpanico Exp $
 
  Pixory - the personal image server
- Copyright 2004 Joe Panico
+ Copyright 2004-2005 Joe Panico
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License, version 2, as 

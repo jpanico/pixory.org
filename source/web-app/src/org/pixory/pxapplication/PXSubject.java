@@ -1,7 +1,7 @@
-//$Id: PXSubject.java,v 1.3 2005/01/18 15:37:15 jpanico Exp $
+//$Id: PXSubject.java,v 1.4 2005/01/18 16:31:15 jpanico Exp $
 //
 // Pixory - the personal image server
-// Copyright 2004 Joe Panico
+// Copyright 2004-2005 Joe Panico
 //
 // This program is free software; you can redistribute it and/or modify
 // it under the terms of the GNU General Public License, version 2, as 
@@ -78,6 +78,9 @@ public abstract class PXSubject extends Object implements Serializable
 	public static final Section CONFIGURE_ADVANCED_SECTION = new Section(
 		CONFIGURE_AREA,
 		"advanced");
+	public static final Section CONFIGURE_ALBUM_PROPERTIES_SECTION = new Section(
+		CONFIGURE_AREA,
+		"album-properties");
 	
 	public static final Section LOGOUT_LOGOUT_SECTION = new Section(
 		LOGOUT_AREA,
@@ -149,6 +152,11 @@ public abstract class PXSubject extends Object implements Serializable
 	private static final String[] ADVANCED_CONFIGURATION_PAGES = { "AdvancedConfiguration" };
 	
 	/**
+	 * pages accessible to the ADVANCED_CONFIGURATION_SUBJECT
+	 */
+	private static final String[] ALBUM_PROPERTIES_LIST_PAGES = { "AlbumPropertiesListEditor" };
+	
+	/**
 	 * pages accessible to the LOGOUT_SUBJECT
 	 */
 	private static final String[] LOGOUT_PAGES = { "Logout" };
@@ -182,6 +190,12 @@ public abstract class PXSubject extends Object implements Serializable
 		CONFIGURE_ADVANCED_SECTION,
 		"advanced-configuration",
 		ADVANCED_CONFIGURATION_PAGES,
+		true);
+	
+	public static final PXSubject ALBUM_PROPERTIES_LIST_SUBJECT = new StaticSubject(
+		CONFIGURE_ALBUM_PROPERTIES_SECTION,
+		"album-properties-configuration",
+		ALBUM_PROPERTIES_LIST_PAGES,
 		true);
 	
 	public static final PXSubject LOGOUT_SUBJECT = new StaticSubject(

@@ -16,6 +16,8 @@
 	<entry key="sharing-section-label">sharing</entry>
 	<entry key="basic-section-label">basic</entry>
 	<entry key="advanced-section-label">advanced</entry>
+	<entry key="advanced-section-label">advanced</entry>
+	<entry key="album-properties-section-label">album props.</entry>
 	
 	<!-- page labels -->
 	<entry key="lightbox-label">lightbox</entry>
@@ -44,6 +46,7 @@
 	<entry key="sharing-subject-label">sharing</entry>
 	<entry key="basic-configuration-subject-label">basic</entry>
 	<entry key="advanced-configuration-subject-label">advanced</entry>
+	<entry key="album-properties-configuration-subject-label">property sets</entry>
 	
 </properties>
 

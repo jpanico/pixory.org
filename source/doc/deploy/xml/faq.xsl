@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- $Id: faq.xsl,v 1.3 2004/11/16 15:29:40 jpanico Exp $
+ $Id: faq.xsl,v 1.1 2004/11/23 03:55:22 jpanico Exp $
 
  Pixory - the personal image server
- Copyright 2004 Joe Panico
+ Copyright 2004-2005 Joe Panico
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License, version 2, as 

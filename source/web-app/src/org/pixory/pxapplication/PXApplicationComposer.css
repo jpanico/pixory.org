@@ -1,8 +1,8 @@
 /*
- $Id: PXApplicationComposer.css,v 1.6 2005/01/17 14:59:34 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.7 2005/01/18 03:22:18 jpanico Exp $
 
  Pixory - the personal image server
- Copyright 2004 Joe Panico
+ Copyright 2004-2005 Joe Panico
 
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License, version 2, as 
@@ -202,4 +202,9 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 /* IndividualListEditor, GroupsListEditor */
 .display_table .contactNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
 .display_table .contactDescriptionColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .buttonColumnHeader {  text-align: center; border: none; width: 6% }
+
+/* AlbumPropertiesListEditor */
+.display_table .propertiesNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .propertiesDescriptionColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
 .display_table .buttonColumnHeader {  text-align: center; border: none; width: 6% }
