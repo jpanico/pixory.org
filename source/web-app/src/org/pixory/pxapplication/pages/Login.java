@@ -1,4 +1,4 @@
-// $Id: Login.java,v 1.1 2004/11/23 04:10:36 jpanico Exp $
+// $Id: Login.java,v 1.2 2005/01/14 21:49:50 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -99,6 +99,7 @@ public class Login extends ApplicationPage implements ApplicationFormPage
 			PXApplicationVisit visit = (PXApplicationVisit) cycle_.getEngine().getVisit();
 			ICallback callback = visit.consumeCallback();
 
+			LOG.debug( "visit: " + visit);
 			LOG.debug( "callback: " + callback);
 
 			if (callback != null)

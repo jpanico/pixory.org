@@ -12,15 +12,15 @@
 	
 		function _submitFromShareMethodSelection()
 		{
-			this.document.forms[0].submitMethodField.value = "methodSelection";
-			this.document.forms[0].submit();
+			this.document.forms[1].submitMethodField.value = "methodSelection";
+			this.document.forms[1].submit();
 		}
 		
 		function selectContacts(contactsString)
 		{
-			this.document.forms[0].submitMethodField.value = "contactSelection";
-			this.document.forms[0].contactsField.value = contactsString;
-			this.document.forms[0].submit();
+			this.document.forms[1].submitMethodField.value = "contactSelection";
+			this.document.forms[1].contactsField.value = contactsString;
+			this.document.forms[1].submit();
 		}
 		
 	]]>

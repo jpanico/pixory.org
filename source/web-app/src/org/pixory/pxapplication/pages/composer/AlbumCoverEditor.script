@@ -12,14 +12,14 @@
 
 		function _focus()
 		{
-			document.forms[0].elements["narrativeText"].focus();	
+			document.forms[1].elements["narrativeText"].focus();	
 		}
 
 		function _elementChanged()
 		{
 			try
 			{
-				document.forms[0].submit();
+				document.forms[1].submit();
 			}
 			catch(errorObject)
 			{
