@@ -1,5 +1,6 @@
 bin
 dist
+build
 .classpath
 .project
 .spindleUI.prefs
