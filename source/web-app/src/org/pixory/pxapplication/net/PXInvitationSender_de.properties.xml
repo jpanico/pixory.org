@@ -6,6 +6,9 @@
 	<entry key="address-not-valid-message">
 		"{0}" ist nicht in Ihrer Kontaktliste und keine gültige Emailadresse.
 	</entry>
+	<entry key="not-shared-with-message">
+		"{0}" ist kein Kontakt aus Ihrer Kontaktliste.
+	</entry>
 
 </properties>
 

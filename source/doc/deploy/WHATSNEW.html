@@ -35,6 +35,12 @@
 					resulting in NullPointerException.
 				</li>
 			</ul>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Albums linked under the "image root" using symbolic links are not accessible
+					to Viewers.
+				</li>
+			</ul>
 			
 		<em> Other changes:</em>
 			<ul style="text-indent: 1em; margin-top: 0em;">
@@ -62,9 +68,12 @@
 					be added to the "share with" list.
 				</li>
 			</ul>
+			
+		<em> Known issues:</em>
 			<ul style="text-indent: 1em; margin-top: 0em;">
 				<li> 
-					You can now have symbolic links (Linux/OS X) underneath the "image directory".
+					Images with non-ascii characters in their filenames/paths might not
+					work on some JBoss platforms, depending on the version and configuration.
 				</li>
 			</ul>
 	</div>
