@@ -1,4 +1,4 @@
-// $Id: IndividualInfoEditor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: IndividualInfoEditor.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -29,6 +29,8 @@ import org.apache.tapestry.IRequestCycle;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 import org.pixory.pxmodel.PXUserAccount;
+
+import org.pixory.pxapplication.PXNavigator;
 
 public class IndividualInfoEditor extends ContactComposerPage
 {
@@ -166,64 +168,54 @@ public class IndividualInfoEditor extends ContactComposerPage
 	/**
 	 * form listener
 	 */
-	public void submitForm(IRequestCycle cycle)
+	public void submitForm(IRequestCycle cycle_)
 	{
-		//LOG.debug( cycle);
+		String errorMessage = this.validateFormValues( cycle_);
 
-		String anErrorMessage = this.validateFormValues( cycle);
-
-		if (anErrorMessage == null)
+		if (errorMessage == null)
 		{
 			try
 			{
-				PXPerson aUser = this.getUser();
-				String anAddress = this.getContactAddress();
-				String aName = this.getContactName();
+				PXPerson user = this.getUser();
+				String address = this.getContactAddress();
+				String name = this.getContactName();
 
-				if ((aUser != null) && (anAddress != null))
+				if ((user != null) && (address != null))
 				{
-					LOG.debug( "address: '" + anAddress + "' name: '" + aName + "'");
+					LOG.debug( "address: '" + address + "' name: '" + name + "'");
 
-					Session aSession = PXObjectStore.getInstance().getThreadSession();
-					Transaction aTransaction = aSession.beginTransaction();
+					Session session = PXObjectStore.getInstance().getThreadSession();
+					Transaction transaction = session.beginTransaction();
 
-					aUser.addOrUpdateContact( anAddress, aName);
+					user.addOrUpdateContact( address, name);
 
-					PXUserAccount anAccount = this.getAccount();
-					if (anAccount != null)
+					PXUserAccount account = this.getAccount();
+					if (account != null)
 					{
-						anAccount.storeClearPassword( this.getAccountClearPassword());
+						account.storeClearPassword( this.getAccountClearPassword());
 					}
 
-					aTransaction.commit();
+					transaction.commit();
 
 					String successMessage = this.getMessage( SAVE_SUCCESS_MESSAGE_KEY);
 
 					this.addSuccessMessage( successMessage);
 
-					// the targetPath might have changed as a result of the editing
-					// operation, so set the new targetPath into navigator
-//					PXNavigator aNavigator = this.getNavigator();
-//					String aNodePath = aNavigator.getCurrentNavigationNodePath();
-//					String aTargetPath = aNavigator.getCurrentTargetPath();
-//
-//					aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
-//						aTargetPath,
-//						aName,
-//						PXNavigator.TARGET_PATH_DELIMETER);
-//
-//					aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
+					PXPerson subject = user.getContactForPrimaryAddress(address);
+					PXNavigator navigator = this.getNavigator();
+					
+					navigator.selectSubject(subject, cycle_);
 				}
 			}
 			catch (Exception e)
 			{
-				anErrorMessage = e.toString();
+				errorMessage = e.toString();
 			}
 		}
 
-		if (anErrorMessage != null)
+		if (errorMessage != null)
 		{
-			this.addErrorMessage( anErrorMessage);
+			this.addErrorMessage( errorMessage);
 		}
 	}
 

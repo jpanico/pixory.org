@@ -1,4 +1,4 @@
-//$Id: PXNavigator.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+//$Id: PXSubject.java,v 1.1 2005/01/14 21:49:48 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -592,6 +592,8 @@ public abstract class PXSubject extends Object implements Serializable
 	 */
 	public static class FolderSubject extends DynamicSubject
 	{
+		private static final String ROOT_SUBJECT_PATH_ELEMENT = "/";
+		
 		private static final String NAME = "folder";
 		
 		private FolderSubject(
@@ -646,10 +648,12 @@ public abstract class PXSubject extends Object implements Serializable
 
 		public List getSubjectPathElements(Locale locale_)
 		{
-			List getSubjectPathElements = new ArrayList();			
+			List getSubjectPathElements = new ArrayList();		
+			
+			getSubjectPathElements.add(ROOT_SUBJECT_PATH_ELEMENT);
+			
 			PXFilePath imageRoot = PXApplication.getApplication().getConfiguration().getImageRoot();
 			PXFilePath targetPath = (PXFilePath)this.getTarget();
-			
 			List difference = imageRoot.getDifference(targetPath);
 			
 			if( difference != null)

@@ -1,4 +1,4 @@
-// $Id: GroupInfoEditor.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
+// $Id: GroupInfoEditor.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -292,11 +292,11 @@ public class GroupInfoEditor extends ContactComposerPage implements
 	/**
 	 * form listener
 	 */
-	public void submitForm(IRequestCycle cycle)
+	public void submitForm(IRequestCycle cycle_)
 	{
-		String anErrorMessage = this.validateFormValues( cycle);
+		String errorMessage = this.validateFormValues( cycle_);
 
-		if (anErrorMessage == null)
+		if (errorMessage == null)
 		{
 			try
 			{
@@ -326,29 +326,20 @@ public class GroupInfoEditor extends ContactComposerPage implements
 				this.addSuccessMessage( successMessage);
 				_rows = null;
 
-				// the targetPath might have changed as a result of the editing
-				// operation, so set the new targetPath into navigator
-//				PXNavigator aNavigator = this.getNavigator();
-//				String aNodePath = aNavigator.getCurrentNavigationNodePath();
-//				String aTargetPath = aNavigator.getCurrentTargetPath();
-//
-//				aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
-//					aTargetPath,
-//					aName,
-//					PXNavigator.TARGET_PATH_DELIMETER);
-//
-//				aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
+				PXNavigator navigator = this.getNavigator();
+				
+				navigator.selectSubject(group, cycle_);
 
 			}
 			catch (Exception e)
 			{
-				anErrorMessage = e.toString();
+				errorMessage = e.toString();
 			}
 		}
 
-		if (anErrorMessage != null)
+		if (errorMessage != null)
 		{
-			this.addErrorMessage( anErrorMessage);
+			this.addErrorMessage( errorMessage);
 		}
 	}
 

@@ -1,4 +1,4 @@
-// $Id: PXFilePath.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXFilePath.java,v 1.2 2005/01/14 21:49:50 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -92,9 +92,15 @@ public final class PXFilePath extends Object implements Serializable
 		this( file.getAbsolutePath());
 	}
 
-	public PXFilePath(List pathElements)
+	public PXFilePath(List pathElements_)
 	{
-		this.init( pathElements);
+		if( (pathElements_ == null) || (pathElements_.isEmpty()) )
+		{
+			pathElements_ = new ArrayList();
+			pathElements_.add(PATH_ELEMENT_SEPARATOR);
+		}
+		
+		this.init( pathElements_);
 	}
 
 	/*

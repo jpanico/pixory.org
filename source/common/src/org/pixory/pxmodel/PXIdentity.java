@@ -1,4 +1,4 @@
-// $Id: PXIdentity.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PXIdentity.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -17,6 +17,7 @@
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 package org.pixory.pxmodel;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -29,7 +30,7 @@ import org.pixory.pxfoundation.SZKeyValue;
 
 /**
  */
-public abstract class PXIdentity extends PXPersistentObject
+public abstract class PXIdentity extends PXPersistentObject implements Serializable
 {
 	private static final Log LOG = LogFactory.getLog( PXIdentity.class);
 
@@ -38,12 +39,12 @@ public abstract class PXIdentity extends PXPersistentObject
 		false);
 
 	private String _name; //persistent
-	private Set _contactsOf;//persistent
-	private Set _groups;//persistent
-	private Set _invitationReceipts;//persistent
-	private Set _toShares;//persistent
+	transient private Set _contactsOf;//persistent
+	transient private Set _groups;//persistent
+	transient private Set _invitationReceipts;//persistent
+	transient private Set _toShares;//persistent
 
-	private Set _toSharedAlbums; // derived
+	transient private Set _toSharedAlbums; // derived
 
 	public PXIdentity()
 	{

@@ -1,4 +1,4 @@
-//$Id: PXNavigator.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+//$Id: PXNavigator.java,v 1.2 2005/01/14 21:49:48 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -40,9 +40,7 @@ import org.pixory.pxtapestry.PXPathBarDelegate;
 
 public class PXNavigator extends Object implements PXMenuBarDelegate,
 	PXMenuPaneDelegate, PXPathBarDelegate, Serializable
-{
-	private static final String ROOT_SUBJECT_PATH_ELEMENT = "/";
-	
+{	
 	private static final Log LOG = LogFactory.getLog( PXNavigator.class);
 	
 	/**
@@ -374,8 +372,6 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 			subject = subject.getParent();
 		}
 		
-		getSubjectPathElements.add(0, ROOT_SUBJECT_PATH_ELEMENT);
-		
 		return getSubjectPathElements;
 	}
 	
@@ -402,7 +398,6 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 		Iterator subjectIterator = subjectChain.iterator();
 		
 		int selectedPathSize = path_.size();
-		pathElements.add(ROOT_SUBJECT_PATH_ELEMENT);
 		subject = null;
 		while(subjectIterator.hasNext())
 		{
