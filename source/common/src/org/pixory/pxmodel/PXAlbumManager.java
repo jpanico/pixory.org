@@ -1,4 +1,4 @@
-// $Id: PXAlbumManager.java,v 1.6 2004/11/18 10:13:36 jpanico Exp $
+// $Id: PXAlbumManager.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -128,10 +128,14 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 			if (anAlbumFileFilter.accept( directory))
 			{
 				ArrayList someNewArgs = new ArrayList();
-
+				Object[] invocationArgs = invocation.getArgs();
+				
 				someNewArgs.add( statusCheck);
-				CollectionUtils.addAll( someNewArgs, invocation.getArgs());
-
+				if( invocationArgs != null)
+				{
+					CollectionUtils.addAll( someNewArgs, invocation.getArgs());
+				}
+				
 				PXInvocation anInvocation = new PXInvocation(
 					invocation.getMethodName(),
 					someNewArgs.toArray());

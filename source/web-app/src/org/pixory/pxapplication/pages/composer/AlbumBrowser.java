@@ -1,4 +1,4 @@
-// $Id: AlbumBrowser.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: AlbumBrowser.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -104,10 +104,6 @@ public class AlbumBrowser extends ApplicationComposerPage
 					aNavigator.getCurrentTargetPath(),
 					"Current path is to album",
 					cycle);
-
-				String aRedirectPage = "Lightbox";
-				String aMessage = "Current path is to album";
-
 			}
 		}
 	}
