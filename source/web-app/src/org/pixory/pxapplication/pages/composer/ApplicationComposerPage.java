@@ -1,4 +1,4 @@
-// $Id: ApplicationComposerPage.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: ApplicationComposerPage.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -83,27 +83,27 @@ public abstract class ApplicationComposerPage extends ApplicationPage implements
 		}
 	}
 
-	public static String getFtpUrlForCurrentAlbum(IRequestCycle cycle)
+	public static String getFtpUrlForCurrentAlbum(IRequestCycle cycle_)
 	{
 		String getUrl = null;
 
-		if (cycle != null)
+		if (cycle_ != null)
 		{
-			PXApplicationVisit aVisit = (PXApplicationVisit) cycle.getEngine().getVisit();
-			if (aVisit != null)
+			PXApplicationVisit visit = (PXApplicationVisit) cycle_.getEngine().getVisit();
+			if (visit != null)
 			{
-				String aUsername = aVisit.getUsername();
-				String aSessionId = PXComposerVisit.getAuthenticatedSessionId( aUsername);
+				String username = visit.getUsername();
+				String sessionId = PXComposerVisit.getAuthenticatedSessionId( username);
 
-				if ((aUsername != null) && (aSessionId != null))
+				if ((username != null) && (sessionId != null))
 				{
-					RequestContext aRequestContext = cycle.getRequestContext();
-					PXFtpServer anFtpServer = PXApplication.getApplication().getFtpServer();
-					String aServerName = aRequestContext.getServerName();
-					String aPort = Integer.toString( anFtpServer.getPort());
+					RequestContext requestContext = cycle_.getRequestContext();
+					PXFtpServer ftpServer = PXApplication.getApplication().getFtpServer();
+					String serverName = requestContext.getServerName();
+					String port = Integer.toString( ftpServer.getPort());
 
-					getUrl = "ftp://" + aUsername + ":" + aSessionId + "@"
-						+ aRequestContext.getServerName() + ":" + aPort;
+					getUrl = "ftp://" + username + ":" + sessionId + "@"
+						+ requestContext.getServerName() + ":" + port + "/xxx/yyy";
 				}
 			}
 		}

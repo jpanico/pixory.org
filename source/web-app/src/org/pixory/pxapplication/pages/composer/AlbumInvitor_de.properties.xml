@@ -14,10 +14,10 @@
 	<entry key="default-subject">Sie wurden zu einem Fotoalbum eingeladen!</entry>
 	
 	<entry key="disabled-message">
-		Mailkonfiguration unvollständig. Bitte einen Mailhost und eine Emailadresse in der KOnfiguration eintragen!
+		Die Mailkonfiguration ist unvollständig. Bitte einen Mailhost und eine Emailadresse in der Konfiguration eintragen!
 	</entry>
 	<entry key="private-message">
-		Sie können keine Einladung für dieses Album versenden, das es nicht gemeinsam genutzt werden darf!
+		Für dieses Album können Sie keine Einladungen verschicken da es nicht publiziert wurde.
 	</entry>
 	<entry key="sent-message">Eine Einladung wurde an {0} verschickt.</entry>
 
