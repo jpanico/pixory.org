@@ -5,23 +5,18 @@
 	<entry key="send-label">Senden</entry>
 	
 	<entry key="invite-label">Einladen</entry>
-	<entry key="to-label">An</entry>
-	<entry key="from-label">Von</entry>
-	<entry key="subject-label">Betreff</entry>
-	<entry key="message-label">Nachrichtentext</entry>
+	<entry key="to-label">An:</entry>
+	<entry key="from-label">Von:</entry>
+	<entry key="subject-label">Betreff:</entry>
+	<entry key="message-label">Nachrichtentext:</entry>
 	<entry key="comma-separated-list">Komma separierte Liste</entry>
 	
 	<entry key="default-subject">Sie wurden zu einem Fotoalbum eingeladen!</entry>
-
-	<entry key="plain-invitation-message-template">
-		
-Leere Einladungs-Schablone
-
-	</entry>
+	
 	<entry key="disabled-message">
-		deaktiviert
+		Mailkonfiguration unvollständig. Bitte einen Mailhost und eine Emailadresse in der KOnfiguration eintragen!
 	</entry>
-	<entry key="sent-message">versendet</entry>
+	<entry key="sent-message">Eine Einladung wurde an {0} verschickt.</entry>
 
 </properties>
 

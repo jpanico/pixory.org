@@ -12,5 +12,7 @@
 	<entry key="sorry-no-albums-message">sorry, no albums are currently available to you.</entry>
 	<entry key="begins">begins</entry>
 	<entry key="images">images</entry>
+	
+	<entry key="date-format-pattern">MMM. d</entry>
 </properties>
 

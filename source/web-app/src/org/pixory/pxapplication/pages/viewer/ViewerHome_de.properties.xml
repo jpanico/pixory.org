@@ -12,5 +12,7 @@
 	<entry key="sorry-no-albums-message">Keine Alben publiziert für </entry>
 	<entry key="begins">Beginn</entry>
 	<entry key="images">Bilder</entry>
+	
+	<entry key="date-format-pattern">d. MMM.</entry>
 </properties>
 

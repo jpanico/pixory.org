@@ -1,4 +1,4 @@
-// $Id: ViewerHome.java,v 1.1 2004/11/23 04:10:16 jpanico Exp $
+// $Id: ViewerHome.java,v 1.2 2004/11/30 20:59:46 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -57,8 +57,8 @@ public class ViewerHome extends ApplicationPage implements IExternalPage
 	private static final String BY_MESSAGE_KEY = "by";
 	private static final String ALBUMS_FOR_MESSAGE_KEY = "albums-for-you";
 	private static final String FROM_MESSAGE_KEY = "from";
-
-	private static final String DATE_FORMAT_STRING = "MMM d";
+	private static final String DATE_FORMAT_PATTERN_KEY = "date-format-pattern";
+	
 	private static final int NUM_GRID_COLUMNS = 4;
 
 	private DateFormat _dateFormat;
@@ -81,9 +81,9 @@ public class ViewerHome extends ApplicationPage implements IExternalPage
 	{
 		if (_dateFormat == null)
 		{
-			_dateFormat = new SimpleDateFormat(
-				DATE_FORMAT_STRING,
-				this.getLocale());
+			String dateFormatPattern = this.getMessage(DATE_FORMAT_PATTERN_KEY);
+			
+			_dateFormat = new SimpleDateFormat(dateFormatPattern);
 		}
 		return _dateFormat;
 	}
