@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
- $Id: log.configuration.run.xml,v 1.4 2004/12/02 19:43:51 jpanico Exp $
+ $Id: log.configuration.run.xml,v 1.5 2004/12/17 21:12:28 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -67,7 +67,7 @@
 	
 	<!-- this configures hibernate (object-relational mapping) -->
 	<category name="net.sf.hibernate" additivity="false">
-		<priority value="debug"/>
+		<priority value="info"/>
 		<appender-ref ref="stdout" />
 	</category>
 

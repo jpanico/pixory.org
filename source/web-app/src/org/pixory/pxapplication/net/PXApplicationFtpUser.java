@@ -1,4 +1,4 @@
-// $Id: PXApplicationFtpUser.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXApplicationFtpUser.java,v 1.1 2004/11/23 04:10:18 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -20,23 +20,13 @@ package org.pixory.pxapplication.net;
 
 import java.io.File;
 
-import javax.servlet.ServletContext;
-import javax.servlet.http.HttpSession;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-import org.mortbay.jetty.servlet.ServletHandler;
-import org.mortbay.jetty.servlet.SessionManager;
-
-import org.pixory.pxfoundation.PXFileUtility;
-import org.pixory.pxfoundation.PXObjectUtility;
 
 import org.pixory.pxftp.PXFtpUser;
 import org.pixory.pxftp.PXVirtualDirectory;
 
 import org.pixory.pxapplication.PXApplication;
-import org.pixory.pxapplication.PXApplicationEngine;
-import org.pixory.pxapplication.PXComposerVisit;
 
 /**
  * password is the sessionId
@@ -81,24 +71,15 @@ public class PXApplicationFtpUser extends Object implements PXFtpUser
 
 	public PXVirtualDirectory getDirectory()
 	{
-		PXComposerVisit aVisit = this.getVisit();
-		File anImageRoot = PXApplication.getApplication().getConfiguration().getImageRoot().getFile();
-
-		File aCurrentPath = aVisit.getCurrentPathUnderAlbums().getFile();
-		String aPathDiff = PXFileUtility.getPathDifference(
-			anImageRoot,
-			aCurrentPath);
 		if (_directory == null)
 		{
-			_directory = new PXApplicationVirtualDirectory();
-			_directory.setRootDirectory( anImageRoot);
-			_directory.setWritePermission( true);
-		}
+			File imageRoot = PXApplication.getApplication().getConfiguration().getImageRoot().getFile();
 
-		LOG.debug( "aPathDiff: " + aPathDiff);
-		if ((aPathDiff != null) && (aPathDiff.length() > 0))
-		{
-			_directory.changeDirectory( aPathDiff);
+			LOG.debug( "imageRoot: " + imageRoot);
+
+			_directory = new PXApplicationVirtualDirectory();
+			_directory.setRootDirectory( imageRoot);
+			_directory.setWritePermission( true);
 		}
 
 		return _directory;
@@ -114,38 +95,4 @@ public class PXApplicationFtpUser extends Object implements PXFtpUser
 		return _isLoggedIn;
 	}
 
-	/**
-	 * HEINOUS HAX!! This code is Jetty specific
-	 */
-	private PXComposerVisit getVisit()
-	{
-		PXComposerVisit getVisit = null;
-
-		try
-		{
-			PXApplication theApplication = PXApplication.getApplication();
-			ServletContext aServletContext = theApplication.getServletContext();
-			ServletHandler aServletHandler = (ServletHandler) PXObjectUtility.invokeTargetMethod(
-				"getServletHandler",
-				null,
-				aServletContext);
-			SessionManager aSessionManager = aServletHandler.getSessionManager();
-			HttpSession aSession = aSessionManager.getHttpSession( _sessionId);
-			String anEngineAttributeName = (String) PXObjectUtility.getFieldValue(
-				theApplication,
-				"_attributeName");
-			PXApplicationEngine theEngine = (PXApplicationEngine) aSession.getAttribute( anEngineAttributeName);
-
-			LOG.debug( "aSession: " + aSession);
-			LOG.debug( "anEngineAttributeName: " + anEngineAttributeName);
-
-			getVisit = (PXComposerVisit) theEngine.getVisit();
-		}
-		catch (Exception anException)
-		{
-			LOG.warn( null, anException);
-		}
-
-		return getVisit;
-	}
 }
