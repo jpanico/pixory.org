@@ -1,4 +1,4 @@
-// $Id: IndividualListEditor.java,v 1.6 2004/11/17 21:52:23 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -44,6 +44,7 @@ public class IndividualListEditor extends ApplicationComposerFormPage
 {
 	private static final Log LOG = LogFactory.getLog( IndividualListEditor.class);
 
+	private static final String NEW_KEY = "new-label";
 	private static final String EVENODD_BEAN_NAME = "rowClass";
 	private static final SZKeyValue.Comparator ADDRESS_COMPARATOR = new SZKeyValue.Comparator(
 		"primaryAddressString",
@@ -103,21 +104,22 @@ public class IndividualListEditor extends ApplicationComposerFormPage
 	/**
 	 * a listener method
 	 */
-	public void newContact(IRequestCycle cycle)
+	public void newContact(IRequestCycle cycle_)
 	{
 		LOG.debug( "newContact...");
 
-		PXNavigator aNavigator = this.getNavigator();
+		String newString = this.getMessage(NEW_KEY);
+		PXNavigator navigator = this.getNavigator();
 
-		aNavigator.selectNodeAtPath(
+		navigator.selectNodeAtPath(
 			PXNavigationTree.CONTACTS_ROOT_NODE_NAME
 				+ PXNavigationNode.PATH_SEPARATOR
 				+ PXNavigationTree.INDIVIDUALS_NODE_NAME
 				+ PXNavigationNode.PATH_SEPARATOR
 				+ PXNavigationTree.INDIVIDUAL_INFO_NODE_NAME,
 			PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-				+ PXNavigator.TARGET_PATH_DELIMETER + "*new*",
-			cycle);
+				+ PXNavigator.TARGET_PATH_DELIMETER + "*" + newString + "*",
+			cycle_);
 	}
 
 	/**

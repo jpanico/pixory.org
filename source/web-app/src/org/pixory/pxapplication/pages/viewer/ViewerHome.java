@@ -1,4 +1,4 @@
-// $Id: ViewerHome.java,v 1.7 2004/11/18 21:42:33 jpanico Exp $
+// $Id: ViewerHome.java,v 1.1 2004/11/23 04:10:16 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -316,18 +316,11 @@ public class ViewerHome extends ApplicationPage implements IExternalPage
 	/**
 	 * action method
 	 */
-	public void logout(IRequestCycle cycle)
+	public void logout(IRequestCycle cycle_)
 	{
-		try
-		{
-			PXApplicationEngine anEngine = (PXApplicationEngine) cycle.getEngine();
+		PXApplicationEngine anEngine = (PXApplicationEngine) cycle_.getEngine();
 
-			anEngine.logout( cycle);
-		}
-		catch (Exception e)
-		{
-			LOG.warn( null, e);
-		}
+		anEngine.logout( cycle_);
 	}
 
 	private Map getYearAlbumMap()

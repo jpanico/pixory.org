@@ -1,4 +1,4 @@
-// $Id: AlbumSharingEditor.java,v 1.8 2004/11/18 21:42:33 jpanico Exp $
+// $Id: AlbumSharingEditor.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -76,7 +76,7 @@ public class AlbumSharingEditor extends EditorComposerPage implements
 	private static final String PERSON_ICON_ASSET_NAME = "personIcon";
 	private static final String GROUP_ICON_ASSET_NAME = "groupIcon";
 
-	private static final String SUCCESS_MESSAGE = "Your changes have been saved";
+	private static final String SUCCESS_MESSAGE_KEY = "save-success-message";
 
 	private PXPerson _user;
 	/**
@@ -381,7 +381,9 @@ public class AlbumSharingEditor extends EditorComposerPage implements
 					if ((_submitMethod != null)
 						&& (_submitMethod.equals( SAVE_BUTTON_SUBMIT_METHOD)))
 					{
-						this.addSuccessMessage( SUCCESS_MESSAGE);
+						String successMessage = this.getMessage( SAVE_SUCCESS_MESSAGE_KEY);
+						
+						this.addSuccessMessage( successMessage);
 					}
 				}
 			}

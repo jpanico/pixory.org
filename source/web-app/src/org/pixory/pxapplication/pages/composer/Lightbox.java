@@ -1,4 +1,4 @@
-// $Id: Lightbox.java,v 1.7 2004/11/18 10:13:36 jpanico Exp $
+// $Id: Lightbox.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -29,6 +29,7 @@ import org.pixory.pximage.PXImage;
 
 import org.pixory.pxmodel.PXAlbumContent;
 import org.pixory.pxmodel.PXPhoto;
+import org.pixory.pxmodel.types.ImageDateSource;
 import org.pixory.pxmodel.types.PageOrdering;
 
 import org.pixory.pxapplication.PXApplicationConstants;
@@ -52,6 +53,9 @@ public class Lightbox extends EditorComposerPage
 	private static final String NORMAL_IMAGE_TABLE_CLASS = "image_table";
 	private static final String PRIVATE_IMAGE_TABLE_CLASS = "private_image_table";
 
+	private static final String DATE_FROM_FILE_KEY = "date-from-file";
+	private static final String DATE_FROM_METADATA_KEY = "date-from-metadata";
+	
 	private static final String PAGE_ORDERING_FILENAME_KEY = "page-ordering-filename";
 	private static final String PAGE_ORDERING_IMAGE_DATE_KEY = "page-ordering-image-date";
 	private static final String PAGE_ORDERING_MANUAL_KEY = "page-ordering-manual";
@@ -244,6 +248,26 @@ public class Lightbox extends EditorComposerPage
 		return getCurrentIsPrivate;
 	}
 
+	public String getImageDateSourceLabel()
+	{
+		String getImageDateSourceLabel = null;
+		PXAlbumContent albumContent = this.getAlbumContent();
+
+		if (albumContent != null)
+		{
+			ImageDateSource imageDateSource = albumContent.getExternalDefaultImageDateSource();
+			if( imageDateSource == ImageDateSource.FILE )
+			{
+				getImageDateSourceLabel = this.getMessage(DATE_FROM_FILE_KEY);
+			}
+			else if( imageDateSource == ImageDateSource.METADATA)
+			{
+				getImageDateSourceLabel = this.getMessage(DATE_FROM_METADATA_KEY);				
+			}
+		}
+		return getImageDateSourceLabel;
+	}
+	
 	public String getPageOrderingLabel()
 	{
 		String getPageOrderingLabel = null;
