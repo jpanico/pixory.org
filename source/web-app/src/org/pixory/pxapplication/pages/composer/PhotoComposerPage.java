@@ -1,4 +1,4 @@
-// $Id: PhotoComposerPage.java,v 1.3 2005/01/18 22:34:39 jpanico Exp $
+// $Id: PhotoComposerPage.java,v 1.4 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -278,15 +278,16 @@ public abstract class PhotoComposerPage extends AlbumComposerPage implements
 
 	/**
 	 * changes the targetPath to supplied photoName, in the same album as the
-	 * current targetPath. leaves the navigationNodePath same
+	 * current targetPath. uses same page
 	 */
 	protected void selectPhotoInNavigator(String photoName_, IRequestCycle cycle_)
 	{
 		PXNavigator navigator = this.getNavigator();
 		PXFilePath oldPhotoPath = navigator.getPathUnderImageRoot();
 		PXFilePath newPhotoPath = oldPhotoPath.pathByReplacingLastPathElement(photoName_);
+		String currentPage = navigator.getCurrentPage();
 		
-		navigator.selectSubject(newPhotoPath, cycle_);
+		navigator.selectSubjectAndPage(newPhotoPath, currentPage, cycle_);
 	}
 
 	/**

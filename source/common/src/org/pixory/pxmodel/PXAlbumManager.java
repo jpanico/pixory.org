@@ -1,4 +1,4 @@
-// $Id: PXAlbumManager.java,v 1.4 2005/01/14 21:49:49 jpanico Exp $
+// $Id: PXAlbumManager.java,v 1.5 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 import net.sf.hibernate.Hibernate;
 import net.sf.hibernate.ObjectNotFoundException;
@@ -52,8 +53,16 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	/**
 	 * this path is relative to the image root
 	 */
-	private static final String TRASH_DIRECTORY_PATH = ".pixory/trash/";
-	private static final int ALBUM_CACHE_SIZE = 4;
+	private static final String META_DIRECTORY_PATH = ".pixory";
+	/**
+	 * this path is relative to the META_DIRECTORY
+	 */
+	private static final String TRASH_DIRECTORY_PATH = "trash";
+	/**
+	 * this path is relative to the META_DIRECTORY
+	 */
+	private static final String PROPERTY_SETS_DIRECTORY_PATH = "propertysets";
+	private static final int ALBUM_CACHE_SIZE = 15;
 	private static final long LOCK_TIMEOUT = 60000;
 
 	private static final Log LOG = LogFactory.getLog( PXAlbumManager.class);
@@ -61,7 +70,13 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	private static PXAlbumManager _instance;
 
 	private File _albumRoot;
+	private File _metaDirectory;
 	private File _trashDirectory;
+	private File _propertySetsDirectory;
+	/**
+	 * values are propertySets (PXAlbumContent) and keys are ids (String)
+	 */
+	private Map _propertySetsMap;
 	private PXCacheMap _albumCache = new PXCacheMap( ALBUM_CACHE_SIZE);
 	private PXLockManager _albumLocks = new PXLockManager();
 
@@ -71,7 +86,6 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 			this,
 			PXAlbumContent.NOTIFICATION_NAME_DID_SAVE,
 			null);
-
 	}
 
 	public static PXAlbumManager getInstance()
@@ -88,20 +102,21 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		return _albumRoot;
 	}
 
-	public void setAlbumRoot(File albumRoot)
+	public void setAlbumRoot(File albumRoot_)
 	{
-		_albumRoot = albumRoot;
-		_trashDirectory = null;
+		_albumRoot = albumRoot_;
+		
+		this.clearCachedValues();
 	}
 
 	public File getTrashDirectory()
 	{
 		if( _trashDirectory == null)
 		{
-			File albumRoot = this.getAlbumRoot();
-			if( albumRoot != null)
+			File metaDirectory = this.getMetaDirectory();
+			if( metaDirectory != null)
 			{
-				_trashDirectory = new File(albumRoot, TRASH_DIRECTORY_PATH);
+				_trashDirectory = new File(metaDirectory, TRASH_DIRECTORY_PATH);
 				if( ! _trashDirectory.exists())
 				{
 					_trashDirectory.mkdirs();
@@ -112,18 +127,18 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		
 	}
 	
-	public void rebuildAlbumStore(PXJob.StatusCheck statusCheck)
+	public void rebuildAlbumStore(PXJob.StatusCheck statusCheck_)
 		throws InvocationTargetException, InterruptedException
 	{
-		Date aStartDate = new Date();
+		Date startDate = new Date();
 
 		// this invocation will get applied to all albums
-		PXInvocation anAlbumInvocation = new PXInvocation( "notifyUpdate", null);
-		File theAlbumRoot = this.getAlbumRoot();
+		PXInvocation albumInvocation = new PXInvocation( "notifyUpdate", null);
+		File albumRoot = this.getAlbumRoot();
 
-		this.invokeOnAlbumsAtPath( statusCheck, anAlbumInvocation, theAlbumRoot);
+		this.invokeOnAlbumsAtPath( statusCheck_, albumInvocation, albumRoot);
 
-		PXAlbumFace.removeFacesUpdatedBefore( aStartDate);
+		PXAlbumFace.removeFacesUpdatedBefore( startDate);
 	}
 
 	/**
@@ -136,48 +151,48 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	 * the statusCheck as the first arg
 	 */
 	public void invokeOnAlbumsAtPath(
-		PXJob.StatusCheck statusCheck,
-		PXInvocation invocation,
-		File directory) throws InvocationTargetException, InterruptedException
+		PXJob.StatusCheck statusCheck_,
+		PXInvocation invocation_,
+		File directory_) throws InvocationTargetException, InterruptedException
 	{
-		LOG.debug( "invoking for path: " + directory.getAbsoluteFile());
+		LOG.debug( "invoking for path: " + directory_.getAbsoluteFile());
 
-		if ((invocation != null) && (directory != null)
-			&& (directory.isDirectory()))
+		if ((invocation_ != null) && (directory_ != null)
+			&& (directory_.isDirectory()))
 		{
-			FileFilter anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
-			FileFilter aDirectoryFileFilter = PXFileFilters.getPXDirectoryFileFilter();
+			FileFilter albumFileFilter = PXFileFilters.getPXAlbumFileFilter();
+			FileFilter directoryFileFilter = PXFileFilters.getPXDirectoryFileFilter();
 
 			//are we an album?
-			if (anAlbumFileFilter.accept( directory))
+			if (albumFileFilter.accept( directory_))
 			{
-				ArrayList someNewArgs = new ArrayList();
-				Object[] invocationArgs = invocation.getArgs();
+				ArrayList newArgs = new ArrayList();
+				Object[] invocationArgs = invocation_.getArgs();
 				
-				someNewArgs.add( statusCheck);
+				newArgs.add( statusCheck_);
 				if( invocationArgs != null)
 				{
-					CollectionUtils.addAll( someNewArgs, invocation.getArgs());
+					CollectionUtils.addAll( newArgs, invocation_.getArgs());
 				}
 				
-				PXInvocation anInvocation = new PXInvocation(
-					invocation.getMethodName(),
-					someNewArgs.toArray());
+				PXInvocation invocation = new PXInvocation(
+					invocation_.getMethodName(),
+					newArgs.toArray());
 
-				if (statusCheck != null)
+				if (statusCheck_ != null)
 				{
-					statusCheck.check();
+					statusCheck_.check();
 				}
 
-				PXAlbumContent anAlbumContent = this.lockAlbumContentAtPath( directory);
+				PXAlbumContent albumContent = this.lockAlbumContentAtPath( directory_);
 
-				if (anAlbumContent != null)
+				if (albumContent != null)
 				{
-					PXAlbumContent anAlbumCopy = null;
+					PXAlbumContent albumCopy = null;
 					try
 					{
-						anAlbumCopy = (PXAlbumContent) new PXAlbumContent(
-							anAlbumContent);
+						albumCopy = (PXAlbumContent) new PXAlbumContent(
+							albumContent);
 					}
 					catch (Exception anException)
 					{
@@ -185,14 +200,14 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 					}
 					finally
 					{
-						this.releaseAlbumContent( anAlbumContent);
+						this.releaseAlbumContent( albumContent);
 					}
 
-					if (anAlbumCopy != null)
+					if (albumCopy != null)
 					{
 						try
 						{
-							anInvocation.invoke( anAlbumCopy);
+							invocation.invoke( albumCopy);
 						}
 						catch (NoSuchMethodException e)
 						{
@@ -202,23 +217,23 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 				}
 				else
 				{
-					LOG.warn( "could not lock album at path: " + directory);
+					LOG.warn( "could not lock album at path: " + directory_);
 				}
 			}
 			//ok, then are we a pixory directory?
-			else if (aDirectoryFileFilter.accept( directory))
+			else if (directoryFileFilter.accept( directory_))
 			{
-				FileFilter aNodeFilter = PXFileFilters.getPXNodeFileFilter();
-				File[] someNodes = directory.listFiles( aNodeFilter);
+				FileFilter nodeFilter = PXFileFilters.getPXNodeFileFilter();
+				File[] nodes = directory_.listFiles( nodeFilter);
 
-				if (someNodes != null)
+				if (nodes != null)
 				{
-					for (int i = 0; i < someNodes.length; i++)
+					for (int i = 0; i < nodes.length; i++)
 					{
 						this.invokeOnAlbumsAtPath(
-							statusCheck,
-							invocation,
-							someNodes[i]);
+							statusCheck_,
+							invocation_,
+							nodes[i]);
 					}
 				}
 			}
@@ -229,19 +244,19 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		}
 	}
 
-	private PXAlbum getAlbumForId(String albumId)
+	private PXAlbum getAlbumForId(String albumId_)
 	{
 		PXAlbum getAlbumForId = null;
 
-		if (albumId != null)
+		if (albumId_ != null)
 		{
-			getAlbumForId = this.getStoredAlbumForId( albumId);
+			getAlbumForId = this.getStoredAlbumForId( albumId_);
 
 			if (getAlbumForId == null)
 			{
-				LOG.debug( "no stored album for id: " + albumId);
+				LOG.debug( "no stored album for id: " + albumId_);
 
-				getAlbumForId = this.findAlbumForId( albumId);
+				getAlbumForId = this.findAlbumForId( albumId_);
 			}
 			else
 			{
@@ -256,44 +271,44 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	 * reflects what's on the filesystem, including that it's under the currently
 	 * active album root
 	 */
-	private PXAlbum checkStoredAlbum(PXAlbumFace album)
+	private PXAlbum checkStoredAlbum(PXAlbumFace album_)
 	{
 		PXAlbum checkStoredAlbum = null;
 
-		LOG.debug( "album: " + album);
+		LOG.debug( "album: " + album_);
 
-		if (album != null)
+		if (album_ != null)
 		{
-			File anAlbumPath = album.getAlbumPath();
-			if (anAlbumPath != null)
+			File albumPath = album_.getAlbumPath();
+			if (albumPath != null)
 			{
-				File aMetaFile = PXAlbumContent.albumMetaFileForAlbumId(
-					anAlbumPath,
-					album.getId());
+				File metaFile = PXAlbumContent.albumMetaFileForAlbumId(
+					albumPath,
+					album_.getId());
 
 				// the metafile exists at expected location, so album is ok
-				if ((aMetaFile != null) && (aMetaFile.isFile()))
+				if ((metaFile != null) && (metaFile.isFile()))
 				{
-					LOG.debug( "album exists at path: " + anAlbumPath);
-					checkStoredAlbum = album;
+					LOG.debug( "album exists at path: " + albumPath);
+					checkStoredAlbum = album_;
 				}
 				else
 				{
-					PXAlbumContent anAlbum = this.findAlbumForId( album.getId());
+					PXAlbumContent album = this.findAlbumForId( album_.getId());
 					// he moved but still exists-- just update the face
-					if (anAlbum != null)
+					if (album != null)
 					{
-						checkStoredAlbum = PXAlbumFace.updateFaceForAlbum( anAlbum);
+						checkStoredAlbum = PXAlbumFace.updateFaceForAlbum( album);
 
-						LOG.info( "album moved; updated to: " + anAlbum);
+						LOG.info( "album moved; updated to: " + album);
 
 					}
 					// the album cannot be found, we have to assume that it
 					// was deleted and update the store
 					else
 					{
-						PXAlbumFace.removeFaceFromStore( album);
-						LOG.info( "couldn't find album on fs; deleted: " + album);
+						PXAlbumFace.removeFaceFromStore( album_);
+						LOG.info( "couldn't find album on fs; deleted: " + album_);
 					}
 				}
 
@@ -303,14 +318,14 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 				// vend anything that is not under the albumRoot
 				if (checkStoredAlbum != null)
 				{
-					File aCheckPath = checkStoredAlbum.getAlbumPath();
-					File anAlbumRoot = this.getAlbumRoot();
+					File checkPath = checkStoredAlbum.getAlbumPath();
+					File albumRoot = this.getAlbumRoot();
 
-					if (!PXFileUtility.isParent( aCheckPath, anAlbumRoot))
+					if (!PXFileUtility.isParent( checkPath, albumRoot))
 					{
-						String aMessage = "album at path: " + aCheckPath
+						String message = "album at path: " + checkPath
 							+ " is no longer under the album root";
-						LOG.debug( aMessage);
+						LOG.debug( message);
 
 						checkStoredAlbum = null;
 					}
@@ -323,27 +338,27 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	/*
 	 * search the filesystem, from the AlbumRoot, for the album
 	 */
-	private PXAlbumContent findAlbumForId(String albumId)
+	private PXAlbumContent findAlbumForId(String albumId_)
 	{
 		PXAlbumContent findAlbumForId = null;
 
-		if (albumId != null)
+		if (albumId_ != null)
 		{
-			String aMetafileName = PXAlbumContent.getMetafileName( albumId);
-			File anAlbumRoot = this.getAlbumRoot();
-			File aMetafilePath = PXFileUtility.findFileNamed(
-				anAlbumRoot,
-				aMetafileName);
+			String metafileName = PXAlbumContent.getMetafileName( albumId_);
+			File albumRoot = this.getAlbumRoot();
+			File metafilePath = PXFileUtility.findFileNamed(
+				albumRoot,
+				metafileName);
 
-			if (aMetafilePath != null)
+			if (metafilePath != null)
 			{
-				File anAlbumPath = PXAlbumContent.albumPathForMetafile( aMetafilePath);
+				File albumPath = PXAlbumContent.albumPathForMetafile( metafilePath);
 
-				if (anAlbumPath != null)
+				if (albumPath != null)
 				{
 					try
 					{
-						findAlbumForId = PXAlbumContent.albumAtPath( anAlbumPath);
+						findAlbumForId = PXAlbumContent.albumAtPath( albumPath);
 					}
 					catch (Exception anException)
 					{
@@ -355,20 +370,20 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		return findAlbumForId;
 	}
 
-	public PXAlbumFace getStoredAlbumForId(String albumId)
+	public PXAlbumFace getStoredAlbumForId(String albumId_)
 	{
 		PXAlbumFace getStoredAlbum = null;
 
-		if (albumId != null)
+		if (albumId_ != null)
 		{
 			try
 			{
-				Session aSession = PXObjectStore.getInstance().getThreadSession();
-				if (aSession != null)
+				Session session = PXObjectStore.getInstance().getThreadSession();
+				if (session != null)
 				{
-					getStoredAlbum = (PXAlbumFace) aSession.load(
+					getStoredAlbum = (PXAlbumFace) session.load(
 						PXAlbumFace.class,
-						albumId);
+						albumId_);
 				}
 				else
 				{
@@ -390,13 +405,13 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	public List getPublicAlbums()
 	{
 		List getPublicAlbums = null;
-		List someAlbums = null;
+		List uncheckedAlbums = null;
 
 		try
 		{
-			Session aSession = PXObjectStore.getInstance().getThreadSession();
+			Session session = PXObjectStore.getInstance().getThreadSession();
 
-			someAlbums = aSession.find(
+			uncheckedAlbums = session.find(
 				"from org.pixory.pxmodel.PXAlbumFace as album where album.shareMethod = ?",
 				PXShareMethod.PUBLIC,
 				Hibernate.entity( PXShareMethod.class));
@@ -406,17 +421,17 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 			LOG.warn( null, anException);
 		}
 
-		if ((someAlbums != null) && (someAlbums.size() > 0))
+		if ((uncheckedAlbums != null) && (uncheckedAlbums.size() > 0))
 		{
-			getPublicAlbums = new ArrayList( someAlbums.size());
+			getPublicAlbums = new ArrayList( uncheckedAlbums.size());
 
-			Iterator anAlbumIterator = someAlbums.iterator();
-			while (anAlbumIterator.hasNext())
+			Iterator albumIterator = uncheckedAlbums.iterator();
+			while (albumIterator.hasNext())
 			{
-				PXAlbum anAlbum = this.checkStoredAlbum( (PXAlbumFace) anAlbumIterator.next());
-				if (anAlbum != null)
+				PXAlbum album = this.checkStoredAlbum( (PXAlbumFace) albumIterator.next());
+				if (album != null)
 				{
-					getPublicAlbums.add( anAlbum);
+					getPublicAlbums.add( album);
 				}
 			}
 		}
@@ -427,30 +442,30 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	public List getAllAlbums()
 	{
 		List getAllAlbums = null;
-		List someAlbums = null;
+		List uncheckedAlbums = null;
 
 		try
 		{
 			Session aSession = PXObjectStore.getInstance().getThreadSession();
 
-			someAlbums = aSession.find( "from org.pixory.pxmodel.PXAlbumFace as album");
+			uncheckedAlbums = aSession.find( "from org.pixory.pxmodel.PXAlbumFace as album");
 		}
 		catch (Exception anException)
 		{
 			LOG.warn( null, anException);
 		}
 
-		if ((someAlbums != null) && (someAlbums.size() > 0))
+		if ((uncheckedAlbums != null) && (uncheckedAlbums.size() > 0))
 		{
-			getAllAlbums = new ArrayList( someAlbums.size());
+			getAllAlbums = new ArrayList( uncheckedAlbums.size());
 
-			Iterator anAlbumIterator = someAlbums.iterator();
-			while (anAlbumIterator.hasNext())
+			Iterator albumIterator = uncheckedAlbums.iterator();
+			while (albumIterator.hasNext())
 			{
-				PXAlbum anAlbum = this.checkStoredAlbum( (PXAlbumFace) anAlbumIterator.next());
-				if (anAlbum != null)
+				PXAlbum album = this.checkStoredAlbum( (PXAlbumFace) albumIterator.next());
+				if (album != null)
 				{
-					getAllAlbums.add( anAlbum);
+					getAllAlbums.add( album);
 				}
 			}
 		}
@@ -458,37 +473,37 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		return getAllAlbums;
 	}
 
-	public void notify(SZNotification aNotification)
+	public void notify(SZNotification notification_)
 	{
-		LOG.debug( "received notification: " + aNotification);
+		LOG.debug( "received notification: " + notification_);
 
-		if (aNotification != null)
+		if (notification_ != null)
 		{
-			if (aNotification.name().equals(
+			if (notification_.name().equals(
 				PXAlbumContent.NOTIFICATION_NAME_DID_SAVE))
 			{
-				PXAlbumContent anAlbumContent = (PXAlbumContent) aNotification.object();
+				PXAlbumContent albumContent = (PXAlbumContent) notification_.object();
 
-				PXAlbumFace.updateFaceForAlbum( anAlbumContent);
+				PXAlbumFace.updateFaceForAlbum( albumContent);
 			}
 		}
 	}
 
-	public PXAlbumContent lockAlbumContentForId(String albumId)
+	public PXAlbumContent lockAlbumContentForId(String albumId_)
 	{
 		PXAlbumContent lockAlbumContent = null;
 
-		if (albumId != null)
+		if (albumId_ != null)
 		{
-			PXAlbum anAlbum = this.getAlbumForId( albumId);
+			PXAlbum album = this.getAlbumForId( albumId_);
 
-			if (anAlbum != null)
+			if (album != null)
 			{
-				lockAlbumContent = this.lockAlbumContentAtPath( anAlbum.getAlbumPath());
+				lockAlbumContent = this.lockAlbumContentAtPath( album.getAlbumPath());
 			}
 			else
 			{
-				LOG.warn( "could not find album for id: " + albumId);
+				LOG.warn( "could not find album for id: " + albumId_);
 			}
 		}
 		return lockAlbumContent;
@@ -558,26 +573,26 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		return lockAlbumContent;
 	}
 
-	public boolean releaseAlbumContent(PXAlbumContent albumContent)
+	public boolean releaseAlbumContent(PXAlbumContent albumContent_)
 	{
 		boolean releaseAlbum = false;
 
-		if (albumContent != null)
+		if (albumContent_ != null)
 		{
 			try
 			{
-				File anAlbumPath = albumContent.getAlbumPath();
+				File albumPath = albumContent_.getAlbumPath();
 
-				releaseAlbum = _albumLocks.unlock( anAlbumPath);
+				releaseAlbum = _albumLocks.unlock( albumPath);
 				if (releaseAlbum)
 				{
 					LOG.debug( "unlocked album at path: "
-						+ albumContent.getAlbumPath());
+						+ albumContent_.getAlbumPath());
 				}
 				else
 				{
 					LOG.warn( "could not unlock album at path: "
-						+ albumContent.getAlbumPath());
+						+ albumContent_.getAlbumPath());
 				}
 			}
 			catch (Exception anException)
@@ -586,5 +601,100 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 			}
 		}
 		return releaseAlbum;
+	}
+	
+	private File getMetaDirectory()
+	{
+		if( _metaDirectory == null)
+		{
+			File albumRoot = this.getAlbumRoot();
+			if( albumRoot != null)
+			{
+				_metaDirectory = new File(albumRoot, META_DIRECTORY_PATH);
+				if( ! _metaDirectory.exists())
+				{
+					_metaDirectory.mkdirs();
+				}
+			}
+		}
+		return _metaDirectory;
+		
+	}
+	
+	public File getPropertySetsDirectory()
+	{
+		if (_propertySetsDirectory == null)
+		{
+			File metaDirectory = this.getMetaDirectory();
+			if (metaDirectory != null)
+			{
+				_propertySetsDirectory = new File(
+					metaDirectory,
+					PROPERTY_SETS_DIRECTORY_PATH);
+				if (!_propertySetsDirectory.exists())
+				{
+					_propertySetsDirectory.mkdirs();
+				}
+			}
+		}
+		return _propertySetsDirectory;
+
+	}
+	
+	/**
+	 * @return List of PXAlbumContent that are *not* locked
+	 */
+	public List getAllPropertySets()
+	{
+		return null;
+	}
+	
+	public PXAlbumContent lockPropertySetForId(String id_)
+	{
+		return null;
+	}
+	
+	public PXAlbumContent lockPropertySetAtPath(File path_)
+	{
+		return null;
+	}
+	
+	public PXAlbumContent lockDefaultPropertySet()
+	{
+		return null;
+	}
+	
+	public void releasePropertySet(PXAlbumContent propertySet_)
+	{
+		
+	}
+	
+	public PXAlbumContent createPropertySetNamed(String name_)
+	{
+		return null;
+	}
+	
+	public void removePropertySetNamed(String name_)
+	{
+		
+	}
+	
+	private Map getPropertySetsMap()
+	{
+		if( _propertySetsMap == null)
+		{
+			
+		}
+		return _propertySetsMap;
+	}
+	
+	private void clearCachedValues()
+	{
+		_metaDirectory = null;
+		_trashDirectory = null;
+		_propertySetsDirectory = null;
+		_propertySetsMap = null;
+		
+		_albumCache.clear();
 	}
 }

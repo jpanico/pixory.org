@@ -1,4 +1,4 @@
-//$Id: PXNavigator.java,v 1.5 2005/01/18 15:37:16 jpanico Exp $
+//$Id: PXNavigator.java,v 1.6 2005/02/05 02:29:41 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -241,6 +241,13 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 		Selection currentSelection = this.getSelection();
 		
 		return currentSelection.getSubject();
+	}
+	
+	public String getCurrentPage()
+	{
+		Selection currentSelection = this.getSelection();
+		
+		return currentSelection.getPage();
 	}
 	
 	/**
