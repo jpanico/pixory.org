@@ -1,0 +1,65 @@
+*** jdbcConnection.orig.java	Wed Jul  9 14:33:54 2003
+--- jdbcConnection.java	Wed Jul  9 10:31:58 2003
+***************
+*** 2888,2894 ****
+  
+          synchronized (jdbcConnection.class) {
+  
+!             // FIXME:
+              // Should check first if sDatabase is null and
+              // throw appropraite SQLException?
+              // boucherb@user 20020509
+--- 2888,2897 ----
+  
+          synchronized (jdbcConnection.class) {
+  
+! 			if (Trace.TRACE) {
+! 			   Trace.trace(sDatabaseName);
+! 		   }
+!            // FIXME:
+              // Should check first if sDatabase is null and
+              // throw appropraite SQLException?
+              // boucherb@user 20020509
+***************
+*** 2896,2902 ****
+              // code, it should all be reorganised
+              Integer i = (Integer) iUsageCount.get(sDatabaseName);
+  
+!             if (i == null) {
+  
+                  // It was already closed - ignore it.
+                  return;
+--- 2899,2909 ----
+              // code, it should all be reorganised
+              Integer i = (Integer) iUsageCount.get(sDatabaseName);
+  
+! 			if (Trace.TRACE) {
+! 			   Trace.trace("usage count: " + i);
+! 		   }
+! 		   
+!            if (i == null) {
+  
+                  // It was already closed - ignore it.
+                  return;
+***************
+*** 2924,2931 ****
+                  dDatabase = null;
+                  cSession  = null;
+              } else {
+!                 iUsageCount.put(sDatabaseName, new Integer(usage));
+!                 execute("DISCONNECT");
+              }
+          }
+      }
+--- 2931,2941 ----
+                  dDatabase = null;
+                  cSession  = null;
+              } else {
+!             	if( !dDatabase.isShutdown() )
+!             	{
+! 						iUsageCount.put(sDatabaseName, new Integer(usage));
+! 						execute("DISCONNECT");
+!             	}
+              }
+          }
+      }
