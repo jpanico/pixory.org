@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- $Id: faq.xml,v 1.29 2004/11/16 17:19:03 jpanico Exp $
+ $Id: faq.xml,v 1.1 2004/11/23 03:55:22 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -181,10 +181,9 @@
             <answer>
             	<strong>In theory</strong> Pixory should run on any Java 1.4 runtime (JRE). However,
             	Pixory has been tested thoroughly only on Windows 2000, Windows XP, OS X.3 (panther), 
-            	Red Hat 7.3, and SUSE 8.0. There are reports
-            	of people successfully running on recent Mandrake and Solaris releases. Pixory is known to <strong>not</strong>
-            	run properly on some Linux systems based on the 2.2 kernel, so it is recommended that Linux
-            	users stick with 2.4+ kernels. Also, since Pixory relies heavily on multi-threading, we suspect that you will
+            	and most major Linux distros that are built on a 2.4+ Linux kernel. There are reports
+            	of people successfully running on Solaris. Pixory is known to <strong>not</strong>
+            	run properly on some Linux systems based on the 2.2 kernel. Also, since Pixory relies heavily on multi-threading, we suspect that you will
             	not encounter the best possible user experience while running Pixory on Windows 95, Windows98, or Windows ME, 
             	although it may still work. If you are successfully running Pixory on a system that
             	we have not listed here, we would really appreciate it if you sent us an email describing your configuration.
@@ -264,8 +263,8 @@
                Which Java "App Servers" will Pixory run under?
             </question>
             <answer>
-                Pixory has been tested in JBoss-3.2.3 and Jakart Tomcat-5.0.16. It's anticipated that
-                it should work with any JBoss 3.x or Tomcat 4-5.x releases.
+                Pixory has been tested in many Jetty, Tomcat, JBoss and Resin distributions.
+					It should work in <emphasize>any</emphasize> Servlet standard app server.
             </answer>
        </qandaentry> 
        <qandaentry>
