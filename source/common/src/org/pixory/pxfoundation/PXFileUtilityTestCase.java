@@ -1,4 +1,4 @@
-// $Id: PXFileUtilityTestCase.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXFileUtilityTestCase.java,v 1.2 2004/12/02 19:04:21 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -75,6 +75,8 @@ public class PXFileUtilityTestCase extends PXTestCase
 
 	public void runTests() throws Exception
 	{
+		this.testCopy();
+		this.testMove();
 		this.testBaseName();
 		this.testCopyFile();
 		this.testCopyFiles();
@@ -94,17 +96,126 @@ public class PXFileUtilityTestCase extends PXTestCase
 		this.testEnsureHidden();
 	}
 
-//	public void testLinks() throws IOException
-//	{
-//		Runtime.getRuntime().exec("ln -s /Users/joe/Develope/albums .");
-//		File currentDir = PXFileUtility.getCurrentDirectory();
-//		File albumsDir = new File(currentDir, "albums");
-//		
-//		LOG.debug("path: " + albumsDir.getPath());
-//		LOG.debug("absolutePath: " + albumsDir.getAbsolutePath());
-//		LOG.debug("canonical path: " + albumsDir.getCanonicalPath());
-//		
-//	}
+	public void testCopy() throws Exception
+	{
+		File currentDir = PXFileUtility.getCurrentDirectory();
+		File destinationDir = new File(currentDir, "copied");
+		File testDataDir = new File(currentDir, PXFoundationTestSuite.TEST_DATA_DIR_NAME);
+		File sourceDir = new File(testDataDir, "toCopy");
+		
+		if( destinationDir.exists())
+		{
+			assertTrue( PXFileUtility.delete(destinationDir) );
+		}
+		
+		assertTrue( sourceDir.isDirectory());
+		
+		boolean copied = PXFileUtility.copy(sourceDir, destinationDir, null);
+		
+		assertTrue(copied);
+		
+		List sourcePaths = getAllRelativePathsUnder( sourceDir);
+		List destinationPaths = getAllRelativePathsUnder(destinationDir);
+		
+		assertEquals(sourcePaths, destinationPaths);
+	}
+	
+	public void testMove() throws Exception
+	{
+		File currentDir = PXFileUtility.getCurrentDirectory();
+		File destinationDir = new File(currentDir, "toMove");
+		File testDataDir = new File(currentDir, PXFoundationTestSuite.TEST_DATA_DIR_NAME);
+		File originalSourceDir = new File(testDataDir, "toCopy");
+		
+		if( destinationDir.exists())
+		{
+			assertTrue( PXFileUtility.delete(destinationDir));
+		}
+		
+		assertTrue( originalSourceDir.isDirectory());
+		
+		boolean copied = PXFileUtility.copy(originalSourceDir, destinationDir, null);
+		
+		assertTrue(copied);
+		assertTrue( destinationDir.exists());
+		
+		File sourceDir = destinationDir;
+		destinationDir = new File(currentDir, "moved");
+		
+		if( destinationDir.exists())
+		{
+			assertTrue( PXFileUtility.delete(destinationDir));
+		}
+		
+		boolean moved = PXFileUtility.move(sourceDir, destinationDir, null);
+		
+		assertTrue(moved);
+		assertTrue( destinationDir.exists());
+		assertTrue( ! sourceDir.exists());
+		
+		List sourcePaths = getAllRelativePathsUnder( originalSourceDir);
+		List destinationPaths = getAllRelativePathsUnder(destinationDir);
+		assertEquals(sourcePaths, destinationPaths);
+	}
+	
+	/**
+	 * @return Set of Strings, which are paths _relative_ to the startingPath_
+	 */
+	private static List getAllFilesUnder(File startingPath_)
+	{
+		List getAllFilesUnder = null;
+		
+		if( (startingPath_ != null) && (startingPath_.isDirectory()) )
+		{
+			File[] filesUnder = startingPath_.listFiles();
+			if( (filesUnder != null ) && (filesUnder.length > 0))
+			{
+				getAllFilesUnder = new ArrayList( filesUnder.length);
+				for(int i=0;i<filesUnder.length; i++)
+				{
+					File file = filesUnder[i];
+					
+					getAllFilesUnder.add( file);
+					
+					if( file.isDirectory())
+					{
+						List subfiles = getAllFilesUnder(file);
+						if( subfiles != null)
+						{
+							getAllFilesUnder.addAll(subfiles);
+						}
+					}
+				}
+			}
+		}
+		return getAllFilesUnder;
+	}
+	
+	private static List getAllRelativePathsUnder(File startingPath_)
+	{
+		List getAllRelativePathsUnder = null;
+
+		if (startingPath_ != null)
+		{
+			List filesUnder = getAllFilesUnder( startingPath_);
+			if ((filesUnder != null) && (filesUnder.size() > 0))
+			{
+				getAllRelativePathsUnder = new ArrayList( filesUnder.size());
+
+				Iterator fileIterator = filesUnder.iterator();
+				while (fileIterator.hasNext())
+				{
+					File fileUnder = (File) fileIterator.next();
+					String relativePath = PXFileUtility.getPathDifference(
+						startingPath_,
+						fileUnder);
+
+					getAllRelativePathsUnder.add( relativePath);
+				}
+			}
+		}
+		return getAllRelativePathsUnder;
+	}
 	
 	public void testReadContents() throws IOException
 	{

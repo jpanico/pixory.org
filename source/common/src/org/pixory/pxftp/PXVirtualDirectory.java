@@ -1,4 +1,4 @@
-//$Id: PXVirtualDirectory.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+//$Id: PXVirtualDirectory.java,v 1.1 2004/11/23 03:47:08 jpanico Exp $
 
 /*
  * Copyright (C) The Apache Software Foundation. All rights reserved.
@@ -28,7 +28,7 @@ import org.pixory.pxfoundation.PXRegexFilenameFilter;
  * 
  * @author <a href="mailto:rana_b@yahoo.com">Rana Bhattacharyya </a>
  */
-public class PXVirtualDirectory implements Serializable
+public abstract class PXVirtualDirectory implements Serializable
 {
 
 	private final static String NEWLINE = "\r\n";
@@ -368,6 +368,8 @@ public class PXVirtualDirectory implements Serializable
 		}
 	}
 
+	public abstract boolean delete(String name_);
+	
 	/**
 	 * Get file owner.
 	 */

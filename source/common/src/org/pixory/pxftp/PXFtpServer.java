@@ -1,4 +1,4 @@
-// $Id: PXFtpServer.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXFtpServer.java,v 1.1 2004/11/23 03:47:08 jpanico Exp $
 
 /*
  * Copyright (C) The Apache Software Foundation. All rights reserved.
@@ -170,21 +170,4 @@ public class PXFtpServer extends Object implements Runnable
 		aConnectionThread.start();
 	}
 
-	/**
-	 * for testing purposes
-	 */
-	public static void main(String[] args)
-	{
-		try
-		{
-			PXDefaultFtpConnectionDelegate aDelegate = new PXDefaultFtpConnectionDelegate();
-			PXFtpServer aServer = new PXFtpServer( "TEST", null, 0);
-
-			aServer.startServer();
-		}
-		catch (Throwable aThrowable)
-		{
-			LOG.warn( aThrowable);
-		}
-	}
 }

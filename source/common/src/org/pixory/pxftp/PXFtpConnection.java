@@ -1,4 +1,4 @@
-// $Id: PXFtpConnection.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXFtpConnection.java,v 1.1 2004/11/23 03:47:08 jpanico Exp $
 
 /*
  * Copyright (C) The Apache Software Foundation. All rights reserved.
@@ -76,10 +76,6 @@ public class PXFtpConnection extends Object implements Runnable
 
 	public PXFtpConnectionDelegate getDelegate()
 	{
-		if (_delegate == null)
-		{
-			_delegate = new PXDefaultFtpConnectionDelegate();
-		}
 		return _delegate;
 	}
 

@@ -1,4 +1,4 @@
-// $Id: PXFileUtility.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXFileUtility.java,v 1.2 2004/12/02 19:04:21 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -31,6 +31,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.apache.commons.lang.SystemUtils;
+import org.apache.commons.lang.Validate;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -244,6 +245,87 @@ public class PXFileUtility extends Object
 		}
 	}
 
+	/** 
+	 * a 'smart' move that can work on individual files or directories
+	 * 
+	 * files are never clobbered
+	 * 
+	 * @return true if the operation suceeded entirely, false otherwise
+	 */
+	public static boolean move(File source_, File destination_, FileFilter filter_)
+		throws IOException
+	{
+		boolean move = false;
+		
+		Validate.notNull(source_);
+		Validate.notNull(destination_);
+		
+		move = copy(source_, destination_, filter_);
+		
+		LOG.debug("move: " + move);
+		
+		if( move )
+		{
+			move = delete(source_);
+		}
+		
+		return move;
+	}
+	
+	/** 
+	 * a 'smart' copy that can work on individual files or directories
+	 * 
+	 * files are never clobbered
+	 * 
+	 * @return true if the operation suceeded entirely, false otherwise
+	 */
+	public static boolean copy(
+		File source_,
+		File destination_,
+		FileFilter filter_) throws IOException
+	{
+		boolean copy = false;
+		
+		Validate.notNull(source_);
+		Validate.notNull(destination_);
+		Validate.isTrue(source_.exists());
+		
+		if( source_.isFile())
+		{
+			if( ! destination_.exists() )
+			{
+				copyFile(source_, destination_);
+				copy = true;
+			}
+		}
+		else if(source_.isDirectory())
+		{
+			if( ! destination_.exists())
+			{
+				copy = destination_.mkdirs();
+				if( copy)
+				{
+					File[] contents = source_.listFiles(filter_);
+					if( (contents != null) && (contents.length >0))
+					{
+						for(int i=0;i<contents.length; i++)
+						{
+							File newSourceFile = contents[i];
+							String sourceName = newSourceFile.getName();
+							File newDestinationFile = new File(destination_, sourceName);
+							copy = copy(newSourceFile, newDestinationFile, filter_);
+							if( ! copy)
+							{
+								break;
+							}
+						}
+					}
+				}
+			}
+		}
+		return copy;
+	}
+	
 	/*
 	 * N.B. if the destination directory does not exists, will create. Will NOT
 	 * recurse

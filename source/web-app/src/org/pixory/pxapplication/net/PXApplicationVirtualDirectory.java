@@ -67,5 +67,12 @@ public class PXApplicationVirtualDirectory extends PXVirtualDirectory
 		}
 		return getFiles;
 	}
+	
+	public boolean delete(String name_)
+	{
+		boolean delete = false;
+		
+		return delete;
+	}
 
 }
