@@ -5,6 +5,6 @@
 	<entry key="username-label">Benutzername</entry>
 	<entry key="password-label">Passwort</entry>
 	<entry key="dontknow-credentials-label">Benutzername/Passwort unbekannt?</entry>
-	<entry key="invalid-username/password"> Benutzername/Passwort UNGÜLTIG</entry>
+	<entry key="invalid-username/password"> Benutzername/Passwort UNGÜLTIG!</entry>
 </properties>
 

@@ -3,9 +3,9 @@
 
 <properties>
 	
-	<entry key="page-number-label">Seite Nr.</entry>
+	<entry key="page-number-label">Bild Nr.</entry>
 	<entry key="private-label">Privat</entry>
-	<entry key="caption-label">Überschrift</entry>
+	<entry key="caption-label">Untertitel</entry>
 	<entry key="narrative-label">Beschreibung</entry>
 	<entry key="to-album-page">Zur Album Seite</entry>
 	<entry key="missing-image">Fehlendes Bild</entry>

@@ -6,12 +6,16 @@
 	<entry key="to-album-page-label">Zur Albumseite</entry>
 	<entry key="edit-page-label">Seite editieren</entry>
 	<entry key="photo-info-label">Bildinfo</entry>
-	<entry key="date-from-label">Datum von:</entry>
-	<entry key="page-ordering-label">Seitenfolge:</entry>
+	<entry key="date-from-label">Datum aus:</entry>
+	<entry key="page-ordering-label">Bildfolge:</entry>
 	
 	<entry key="page-ordering-filename">Dateiname</entry>
 	<entry key="page-ordering-image-date">Bilddatum</entry>
-	<entry key="page-ordering-manual">Seiten manuell sortieren</entry>
+	<entry key="page-ordering-manual">Manuell</entry>
+	
+	<entry key="date-from-file">Datei</entry>
+	<entry key="date-from-metadata">Metadaten</entry>
+
 	
 </properties>
 

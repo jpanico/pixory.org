@@ -6,7 +6,7 @@
 	<entry key="save-label">Speichern</entry>
 	<entry key="album-label">Album</entry>
 	<entry key="display-name-label">Angezeigter Name</entry>
-	<entry key="album-pages-label">Album Seiten</entry>
+	<entry key="album-pages-label">Folgende Bilddaten anzeigen</entry>
 	<entry key="include-image-properties-label">Bildeigenschaften</entry>
 	<entry key="include-image-metadata-label">Bild-Metadaten</entry>
 	<entry key="display-file-names-label">Dateinamen anzeigen</entry>
@@ -15,7 +15,7 @@
 	<entry key="index-image-size-label">Bildgröße</entry>
 	<entry key="index-num-rows-label">Zeilen pro Seite</entry>
 	<entry key="index-num-columns-label">Spalten pro Seite</entry>
-	<entry key="index-display-page-numbers-label">Seitenzahl anzeigen</entry>
+	<entry key="index-display-page-numbers-label">Bildnummer anzeigen</entry>
 	<entry key="scaled-images-label">Skalierte Bilder</entry>
 	<entry key="cache-key">Cache</entry>
 	<entry key="precache">Precache</entry>

@@ -6,8 +6,8 @@
 	
 	<entry key="flow-label">Abfolge</entry>
 	<entry key="take-dates-from-label">Datum aus</entry>
-	<entry key="order-pages-by-label">Seiten sortieren nach</entry>
-	<entry key="page-ordering-label">Seiten Sortierung</entry>
+	<entry key="order-pages-by-label">Bilder sortieren nach</entry>
+	<entry key="page-ordering-label">Bildfolg</entry>
 	
 	<entry key="source-file-label">Datei</entry>
 	<entry key="source-metadata-label">Metadaten</entry>

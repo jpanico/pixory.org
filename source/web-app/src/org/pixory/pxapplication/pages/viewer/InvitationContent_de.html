@@ -1,0 +1,64 @@
+<html>
+				
+	<body>
+	
+		<table style="border: none; text-align: left; border-collapse: collapse;">
+			<tr>
+				<td>
+					{user.message}
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr style=" height: 1px; border: none; background-color:#7070a1;"/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td>
+					<table>
+						<tr>
+							<td style=" border: none; text-align: left; vertical-align: top; padding: 10px;">
+								<a href="{album.url}">
+									<img src="{cover.image.url}" style="border: 1px solid #606091; padding: 0px;"/>
+								</a>
+							</td>
+							<td style=" border: none; text-align: left; vertical-align: top; padding: 10px;" >
+								
+								Sie wurden von {sender.name} eingeladen ein Fotoalbum mit dem Titel
+                                "{album.name}" anzuschauen. Um das Album anzusehen, benutzen Sie bitte
+                                die folgende URL: 
+								<br/><br/>
+								
+								{if display.credentials}
+								Sie werden nach dem Benutzernamen und einem Passwort gefragt:
+								<br/><br/>
+								Benutzername: {recipient.username}
+								<br/>
+								Passwort    : {recipient.password}
+								{endif display.credentials}
+					
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr style=" height: 1px; border: none; background-color:#7070a1;"/>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<span style="font-weight: bold;">Wenn die obige Anleitung bei Ihnen nicht funktioniert, fügen Sie bitte die folgende URL direkt
+					in die Adresszeile Ihres Browsers ein:</span>
+					<div style="font-size: x-small; margin-top: 10px;">
+					{album.url}
+					</div>
+				</td>
+			</tr>
+		</table> <!-- content_table -->
+	
+	</body>
+
+</html>
