@@ -1,4 +1,4 @@
-// $Id: PXMenuBar.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PXMenuBar.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -194,8 +194,4 @@ public class PXMenuBar extends BaseComponent implements PageDetachListener,
 		_selectedLabel = null;
 	}
 
-	/** PageRenderListener interface method */
-	public void pageEndRender(PageEvent event)
-	{
-	}
 }

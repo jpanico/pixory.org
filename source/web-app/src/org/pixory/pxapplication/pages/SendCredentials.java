@@ -1,4 +1,4 @@
-// $Id: SendCredentials.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: SendCredentials.java,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -22,6 +22,8 @@ import javax.mail.MessagingException;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 import org.apache.tapestry.valid.ValidationDelegate;
 
 import org.pixory.pxnet.PXMessagingExceptionUtility;
@@ -31,7 +33,7 @@ import org.pixory.pxmodel.PXUserAccount;
 import org.pixory.pxapplication.net.PXApplicationMailer;
 
 public class SendCredentials extends ApplicationPage implements
-	ApplicationFormPage
+	ApplicationFormPage, PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( SendCredentials.class);
 
@@ -48,14 +50,14 @@ public class SendCredentials extends ApplicationPage implements
 
 	private String _emailAddress;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		if (this.getIsDisabled())
 		{
 			String message = this.getMessage( DISABLED_MESSAGE_KEY);
+			
+			this.setDisplayMessage(message);
 		}
-
-		super.firePageBeginRender();
 	}
 
 	public boolean getIsDisabled()

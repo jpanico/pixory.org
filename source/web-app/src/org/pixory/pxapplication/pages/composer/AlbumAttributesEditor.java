@@ -1,4 +1,4 @@
-// $Id: AlbumAttributesEditor.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: AlbumAttributesEditor.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -45,7 +45,7 @@ public class AlbumAttributesEditor extends EditorComposerPage
 	private static final String GENERATE_CACHE_DONE_MESSAGE_KEY = "generate-cache-done-message";
 	private static final String GENERATE_CACHE_PROBLEM_MESSAGE_KEY = "generate-cache-problem-message";
 
-	private static final int[] ROW_COLUMN_OPTIONS = { 1, 2, 3, 4, 5 };
+	private static final int[] ROW_COLUMN_OPTIONS = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 
 	private static IPropertySelectionModel _rowColumnNumberModel;
 

@@ -1,4 +1,4 @@
-// $Id: IdentityShares.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: ContactComposerPage.java,v 1.1 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -21,6 +21,8 @@ package org.pixory.pxapplication.pages.composer;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXPerson;
@@ -29,18 +31,17 @@ import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.PXSubject;
 
 public abstract class ContactComposerPage extends ApplicationComposerFormPage
+	implements PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( ContactComposerPage.class);
-	
+
 	private PXIdentity _contact;
 	private String _contactName;
-	
-	protected void firePageBeginRender()
+
+	public void pageBeginRender(PageEvent event_)
 	{
 		_contactName = null;
 		_contact = null;
-		
-		super.firePageBeginRender();
 	}
 
 	public void setContactName(String contactName_)

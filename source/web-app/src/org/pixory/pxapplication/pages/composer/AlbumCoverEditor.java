@@ -1,4 +1,4 @@
-// $Id: AlbumCoverEditor.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: AlbumCoverEditor.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -23,6 +23,8 @@ import java.util.List;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 import org.apache.tapestry.form.IPropertySelectionModel;
 import org.apache.tapestry.form.StringPropertySelectionModel;
 
@@ -33,7 +35,7 @@ import org.pixory.pxmodel.PXPhoto;
 
 import org.pixory.pxapplication.PXApplicationConstants;
 
-public class AlbumCoverEditor extends EditorComposerPage
+public class AlbumCoverEditor extends EditorComposerPage implements PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( AlbumCoverEditor.class);
 
@@ -41,14 +43,12 @@ public class AlbumCoverEditor extends EditorComposerPage
 	private PXImage _pageImage;
 	private boolean _hasCheckedPageImage;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		// the _pageImage can change between the rewind and the final
 		// render as result of for submission
 		_pageImage = null;
 		_hasCheckedPageImage = false;
-
-		super.firePageBeginRender();
 	}
 
 	public IPropertySelectionModel getPageModel()

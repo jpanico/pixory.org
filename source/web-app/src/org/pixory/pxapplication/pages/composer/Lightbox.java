@@ -1,4 +1,4 @@
-// $Id: Lightbox.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
+// $Id: Lightbox.java,v 1.3 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -22,6 +22,8 @@ import org.apache.commons.lang.BooleanUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXFilePath;
 
@@ -41,7 +43,7 @@ import org.pixory.pxapplication.pages.viewer.ViewerAlbumPage;
 /**
  * all of the ivars named 'current' are driven by the grid iterator
  */
-public class Lightbox extends EditorComposerPage
+public class Lightbox extends EditorComposerPage implements PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( Lightbox.class);
 
@@ -77,7 +79,7 @@ public class Lightbox extends EditorComposerPage
 	 * (page) selection. So reset start index to point to start of batch that
 	 * contains the current element selection
 	 */
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		int aStartIndex = this.getStartIndex();
 		if (aStartIndex > 0)
@@ -91,8 +93,6 @@ public class Lightbox extends EditorComposerPage
 				this.setStartIndex( aStartIndex);
 			}
 		}
-
-		super.firePageBeginRender();
 	}
 
 	public int getStartIndex()

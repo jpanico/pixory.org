@@ -1,4 +1,4 @@
-// $Id: PXPageSelector.java,v 1.1 2005/01/17 14:59:33 jpanico Exp $
+// $Id: PXPageSelector.java,v 1.2 2005/01/18 15:37:17 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -40,6 +40,15 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 	
 	public PXPageSelector()
 	{
+	}
+	
+	/** 
+	 * PageRenderListener interface method 
+	 */
+	public void pageBeginRender(PageEvent event)
+	{
+		_model = null;
+		_selectedPage = null;		
 	}
 
 	public IBinding getDelegateBinding()
@@ -148,19 +157,4 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 		_selectedPage = null;
 	}
 
-	/** 
-	 * PageRenderListener interface method 
-	 */
-	public void pageBeginRender(PageEvent event)
-	{
-		_model = null;
-		_selectedPage = null;
-	}
-
-	/** 
-	 * PageRenderListener interface method 
-	 */
-	public void pageEndRender(PageEvent event)
-	{
-	}
 }

@@ -1,4 +1,4 @@
-// $Id: AlbumBrowser.java,v 1.3 2004/12/29 01:07:47 jpanico Exp $
+// $Id: AlbumBrowser.java,v 1.4 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -84,6 +84,8 @@ public class AlbumBrowser extends ApplicationComposerPage implements
 		
 		_currentFilePath = null;
 		_rows = null;
+		
+		super.pageEndRender(event);
 	}
 
 	private PXFilePath getCurrentFilePath()

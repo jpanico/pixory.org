@@ -1,4 +1,4 @@
-// $Id: IdentityShares.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
+// $Id: IdentityShares.java,v 1.3 2005/01/17 14:59:31 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -25,6 +25,8 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXFilePath;
 
@@ -33,7 +35,7 @@ import org.pixory.pxmodel.PXIdentity;
 
 import org.pixory.pxapplication.PXNavigator;
 
-public class IdentityShares extends ContactComposerPage
+public class IdentityShares extends ContactComposerPage implements PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( IdentityShares.class);
 
@@ -46,7 +48,7 @@ public class IdentityShares extends ContactComposerPage
 	private Set _rows;
 	private PXAlbumFace _row;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		_targetPath = null;
 		_rows = null;
@@ -54,10 +56,8 @@ public class IdentityShares extends ContactComposerPage
 		// reset the evenOdd so that we are always starting at
 		// same place
 		this.resetEvenOdd();
-
-		super.firePageBeginRender();
 	}
-
+	
 	public boolean getHasShares()
 	{
 		boolean getHasShares = false;

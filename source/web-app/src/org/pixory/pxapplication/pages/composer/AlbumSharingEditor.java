@@ -1,4 +1,4 @@
-// $Id: AlbumSharingEditor.java,v 1.3 2005/01/14 21:49:47 jpanico Exp $
+// $Id: AlbumSharingEditor.java,v 1.4 2005/01/17 14:59:31 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -30,6 +30,8 @@ import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IAsset;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 import org.apache.tapestry.form.IPropertySelectionModel;
 
 import org.pixory.pxfoundation.PXStringUtility;
@@ -47,7 +49,7 @@ import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.classes.ShareMethodSelectionModel;
 
 public class AlbumSharingEditor extends EditorComposerPage implements
-	PXMultipleSelectionSource
+	PXMultipleSelectionSource, PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( AlbumSharingEditor.class);
 
@@ -89,15 +91,13 @@ public class AlbumSharingEditor extends EditorComposerPage implements
 	private String _contactsString;
 	private IPropertySelectionModel _shareMethodModel;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		// reset the evenOdd so that we are always starting at
 		// same place
 		this.resetEvenOdd();
-
-		super.firePageBeginRender();
 	}
-
+	
 	public String getSubmitMethod()
 	{
 		return _submitMethod;

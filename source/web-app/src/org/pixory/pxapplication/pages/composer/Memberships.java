@@ -1,4 +1,4 @@
-// $Id: Memberships.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: Memberships.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -24,13 +24,15 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
 
 import org.pixory.pxapplication.PXNavigator;
 
-public class Memberships extends ContactComposerPage
+public class Memberships extends ContactComposerPage implements PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( Memberships.class);
 
@@ -44,7 +46,7 @@ public class Memberships extends ContactComposerPage
 	private Set _rows;
 	private PXGroup _row;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		// reset the evenOdd so that we are always starting at
 		// same place
@@ -53,8 +55,6 @@ public class Memberships extends ContactComposerPage
 		_targetPath = null;
 		_rows = null;
 		_row = null;
-
-		super.firePageBeginRender();
 	}
 
 	public boolean getHasMemberships()

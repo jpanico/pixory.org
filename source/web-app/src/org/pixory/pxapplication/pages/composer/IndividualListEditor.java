@@ -1,4 +1,4 @@
-// $Id: IndividualListEditor.java,v 1.6 2005/01/14 21:49:47 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.7 2005/01/15 01:42:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -60,6 +60,8 @@ public class IndividualListEditor extends ApplicationComposerFormPage implements
 		LOG.debug("pageEndRender");
 		
 		_rows = null;
+		
+		super.pageEndRender(event);
 	}
 	
 	public Set getRows()

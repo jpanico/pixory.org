@@ -1,4 +1,4 @@
-// $Id: AlbumInvitor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: AlbumInvitor.java,v 1.2 2004/12/01 21:17:08 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -28,6 +28,8 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXStringUtility;
 
@@ -45,7 +47,7 @@ import org.pixory.pxapplication.net.PXApplicationMailer;
 import org.pixory.pxapplication.net.PXInvitationSender;
 
 public class AlbumInvitor extends EditorComposerPage implements
-	PXMultipleSelectionSource
+	PXMultipleSelectionSource, PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( AlbumInvitor.class);
 
@@ -67,7 +69,7 @@ public class AlbumInvitor extends EditorComposerPage implements
 	private String _fromAddressString;
 	private String _subjectString;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		if (this.getMailerIsNotConfigured())
 		{
@@ -81,9 +83,8 @@ public class AlbumInvitor extends EditorComposerPage implements
 
 			this.addErrorMessage( message);
 		}
-		super.firePageBeginRender();
 	}
-
+	
 	public String getRecipientsString()
 	{
 		return _recipientsString;

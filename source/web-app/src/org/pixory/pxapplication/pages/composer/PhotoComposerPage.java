@@ -1,4 +1,4 @@
-// $Id: PhotoComposerPage.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: PhotoComposerPage.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -23,6 +23,8 @@ import java.io.FileFilter;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXFilePath;
 
@@ -45,7 +47,7 @@ import org.pixory.pxapplication.pages.viewer.ViewerAlbumPage;
  * pages where the navigational target is a PXPhoto
  */
 public abstract class PhotoComposerPage extends AlbumComposerPage implements
-	PXListTraversorDelegate
+	PXListTraversorDelegate, PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( PhotoComposerPage.class);
 
@@ -58,14 +60,12 @@ public abstract class PhotoComposerPage extends AlbumComposerPage implements
 	private PXImage _pageImage;
 	private boolean _hasCheckedPageImage;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event_)
 	{
 		// the rotation can change between the rewind and the final
 		// redner, which would change this var
 		_pageImage = null;
 		_hasCheckedPageImage = false;
-
-		super.firePageBeginRender();
 	}
 
 	/**
