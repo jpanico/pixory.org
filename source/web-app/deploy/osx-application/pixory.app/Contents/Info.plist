@@ -55,6 +55,7 @@
 			<string>$JAVAROOT/lib/commons-codec-1.2.jar</string>
 			<string>$JAVAROOT/lib/commons-beanutils-1.6.1.jar</string>
 			<string>$JAVAROOT/lib/tapestry-3.0.jar</string>
+			<string>$JAVAROOT/lib/tapestry-contrib-3.0.jar</string>
 			<string>$JAVAROOT/lib/commons-lang-2.0.jar</string>
 			<string>$JAVAROOT/lib/log4j-1.2.9.jar</string>
 			<string>$JAVAROOT/lib/commons-logging-1.0.4.jar</string>
