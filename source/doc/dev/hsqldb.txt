@@ -1,0 +1,5 @@
+version 1.7.0
+
+regardless of case in SQL statements, all table/column names get normalized to
+upper case.
+

@@ -1,0 +1,1118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+
+	<head>
+		<title>pixory </title>
+		<link rel="stylesheet" href="pixory.css" type="text/css">
+
+	</head>
+
+	<body class="main_body">
+
+	<table id="main_table">
+		<tr>
+			<td id="content_pane">
+				
+	<div class="section" >
+		<span class="heading">Change log</span>
+	</div>
+		
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.13 -> Pixory 0.5.0 &nbsp; &nbsp; (11/22/04)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					It was possible under some circumstances, e.g. your browser language 
+					preference is English but your java platform locale is de_DE, to
+					get labels in two different languages at the same time.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pixory is now licensed as an Open Source project, under the GNU
+					GPL.
+				</li>
+				<li> 
+					Email invitations to albums that are "shared with listed contacts" now
+					include the recipients' username and password in them.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.12 -> Pixory Beta.3.13 &nbsp; &nbsp; (11/13/04)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					ognl.OgnlException: labels... caused by java.lang.StackOverflowError;
+					when JVM default Locale is de_DE
+				</li>
+				<li> 
+					Running Pixory in App. Server. Logout leads to:
+					"Pixory is unable to service your last request. Click here to 
+					start over."
+				</li>
+				<li> 
+					Random 'x's appear in some of the labels on the ViewerHome page.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.11 -> Pixory Beta.3.12 &nbsp; &nbsp; (11/08/04)
+		</div> 
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pixory is now structured to allow easy localization. If you would like
+					Pixory localized for your native language, please volunteer to translate
+					some text.
+				</li>
+				<li> 
+					Pixory spricht jetzt Deutsch! (Pixory is now localized for German).
+				</li>
+				<li> 
+					Pixory now supports https when deployed into an App. Server.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.10 -> Pixory Beta.3.11 &nbsp; &nbsp; (10/04/04)
+		</div> 
+									
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pictures that have filenames containing non-ASCII characters will now show up
+					properly in Albums and the Lightbox.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pixory now has full support for non-Latin scripts (Unicode). You can
+					use text input from <em>any</em> language in file names, album names, captions,
+					narratives, and cover text. Technically speaking, all of the Unicode Basic Multilingual
+					Plane (BMP) (Unicode 3.0) is supported by Pixory.
+				</li>
+				<li> 
+					Noticeable speed improvements in fetching images from Pixory. Previously, 
+					browsers were given no opprotunity to cache images-- images were refetched for
+					every page request. Now browsers will refetch an image only when it
+					has been modfied since the last time the browser fetched it. Technically, this
+					is achived with a "conditional GET method", using if-modified-since last-modified
+					headers.
+				</li>
+			</ul>
+	</div>
+					
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.9 -> Pixory Beta.3.10 &nbsp; &nbsp; (9/9/04)
+		</div> 
+									
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Attempting the intial configuration using a hostname other than
+					127.0.0.1 results in hang/stack overflow. Yes, this should really
+					be fixed now.
+				</li>
+				<li> 
+					Bug in "Configuration->Advanced->Indexing->rebuild now" that causes
+					shares with listed contacts to disappear. 
+				</li>
+				<li> 
+					After deleting Pixory database, popping out the contact selector for
+					"share with listed contacts" selection causes Exception:
+					java.lang.IllegalArgumentException: XXX is not a valid album path...
+				</li>
+				</li>
+				<li> 
+					Using the 'download' button in the zip archive Album download dialog (from
+					the Album Index page) results in error message.
+				</li>
+				<li> 
+					Mark album as "share with public", then delete album on filesystem. The album
+					entry is still visible on the viewer home page (though the thumbnail
+					doesn't show up). When viewer selects the deleted album they used to
+					get a nasty exception message. Now they get a message that says the album is
+					no longer available.
+				</li>
+				<li> 
+					Send invitation to an album that uses the share method 
+					"with listed contacts". When the recipient clicks on the URL in the invitation
+					they get message: "You do not have privilege to access this album"
+				</li>
+				<li> 
+					Share album with listed contact. Then (re)move album on filesystem. When that listed 
+					contact logs in, he gets an exception message the prevents further action. 
+				</li>
+				<li> 
+					Navigate to the Photo Info Editor (metadata page). Then remove image file from file system, 
+					click on the last path element in the navigation path bar, and get an exception message. 
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					There is a new Java property that allows Pixory to be initialized (configured for 
+					the first time) from outside the LAN: -Dwan.initialization.enabled=true.
+				</li>
+			</ul>
+			
+		<em> Known issues:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pictures that have filenames containing non-ASCII characters will not show up
+					properly in Albums or the Lightbox.
+				</li>
+				<li> 
+					One or two people have reported that, on Win XP, 
+					some pictures that were thumbnailed properly under Pixory 3.8 no longer work
+					in 3.9. All of the pictures that I tested on Win XP worked properly in 3.9. Until someone
+					provides me with reproducible test cases, I have to assume that there is no bug here.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.8 -> Pixory Beta.3.9 &nbsp; &nbsp; (3/21/04)
+		</div> 
+									
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					"Hidden" .album directories are now really hidden on Windows. 
+				</li>
+				<li> 
+					Dowloaded Zip archives have non-ASCII characters in filenames
+					replaced with ASCII characters. This fixes a bug where some
+					Pixory generated zip archives cannot be unzipped if they contained
+					non-English filenames.
+				</li>
+				<li> 
+					Attempting the intial configuration using a hostname other than
+					127.0.0.1 results in hang/stack overflow.
+				</li>
+				<li> 
+					The top level "Sharing" tab describes some shares (with contacts) as "in effect", when
+					in fact they are not. If an album is shared with certain contacts, but then has
+					its sharing method changed to something other than "with listed contacts", the
+					original shares will still show up in the "Sharing" panel. But this was a problem only
+					with the *display* in the "Sharing" top level tab. The actual sharing that was in
+					effect was the sharing method listed inside each particular album. 
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					WAN hostname now works differently. If you have configured a WAN hostname, all
+					'Viewer' URLs will incorporate the WAN hostname/mask WAN port settings for requests
+					that appear to come from the WAN. This should better support the scenario where
+					the request comes through an http proxy on the LAN.  
+				</li>
+				<li> 
+					Pixory is now built on top of Tapestry 3.  
+				</li>
+			</ul>
+			
+		<em> Known issues:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					There is a bug in "Configuration->Advanced->Indexing->rebuild now" that causes
+					shares with listed contacts to disappear. So this function is temporarily disabled 
+					until the bug is fixed.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.7 -> Pixory Beta.3.8 &nbsp; &nbsp; (2/29/04)
+		</div> 
+									
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					There's a new major section called "Sharing", which lists all of the
+					"share by listed contact" information by individual entry. 
+				</li>
+				<li> 
+					There are new sections under "Contacts" which show group memberships and
+					albums sharing for each Contact.
+				</li>
+				<li> 
+					Introduced links across all of the album-share-contact relationships, for
+					easy traversal.
+				</li>
+				<li> 
+					Page numbers are no longer displayed by default in the "Album Index". You
+					can turn page numbers on for the "Album Index" with a new checkbox under
+					"Album Attributes".
+				</li>
+			</ul>
+			
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.6 -> Pixory Beta.3.7 &nbsp; &nbsp; (2/19/04)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>
+					Sharing "by anonymous URL" does not allow anonymous viewers to access
+					the album.
+				</li>
+			</ul>
+						
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Enhancements to the functionality and consistency of the navigation.
+				</li>
+			</ul>
+			
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.5 -> Pixory Beta.3.6 &nbsp; &nbsp; (2/04/04)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>
+					Sharing with groups now works.
+				</li>
+				<li>
+					In the "Album Sharing" editor, after popping out the "contact selector" window,
+					if the user hits "cancel" instead of "continue", the User Interface (UI) may
+					behave very strangely. 
+				</li>
+			</ul>
+						
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					There is now a logout button for viewers, making it easier to switch
+					between viewer accounts.
+				</li>
+				<li> 
+					Composer can now pre-setup viewer accounts.
+				</li>
+				<li> 
+					Composer can edit viewer passwords.
+				</li>
+				<li> 
+					Thumbnail quality is no longer configurable, at album or global level. All 
+					thumbnails now have quality "as good as it gets in Pixory".
+				</li>
+				<li> 
+					Improvements to error reporting in the log file.
+				</li>
+			</ul>
+			
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.4 -> Pixory Beta.3.5 &nbsp; &nbsp; (1/25/04)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> Beta-3.4 introduced a bug where Photo Info->Image Properties were
+					always empty.
+				</li>
+				<li> Previously, it was possible, under certain rare circumstances, to arrive
+					at an undecorated "session timeout" page. It should now be impossible to
+					see such a page-- if you ever see it, please file a bug report.
+				</li>
+				<li> Further reductions in the spam generated in the logs under certain
+					innocuous conditions.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					Pixory now has a new, more powerful, sharing model. See the UserGuide for more
+					info.
+				</li>
+			</ul>
+			
+		<em> Known issues:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> 
+					In the "Album Sharing" editor, after popping out the "contact selector" window,
+					if the user hits "cancel" instead of "continue", the User Interface (UI) may
+					behave very strangely. This is just a UI issue and has no implications for
+					the consistency of data. Please do <em>not</em> use the "cancel" button in the
+					"contact selector" window. The workaround is to always use the "continue" button.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.3 -> Pixory Beta.3.4 &nbsp; &nbsp; (12/26/03)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> In previous releases, each time an error condition was encountered durin image processing,
+					an error message would be generated in the log file. The same error on the same image
+					file would generate a new
+					error message each time it was reencountered. Consequently, log files could quickly grow
+					very large, as the background thumbnailer would continuously produce log messages if there
+					were any problems with image processing. In this release, Pixory will log an error message
+					the first time an error is encountered on a particular image file, but will not log an
+					error message on any subsequent encounters. So log files now tend to be roughly stable
+					over time.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> Packaging of the "Web Application" distribution has been greatly simplified. In previous
+					releases, the "Web Application" for Servlet based app servers was partitioned into a .war
+					(web archive), and a bunch of jar files. The .war was deployed into the app server with
+					other web applications, and the jar files needed to be installed into the shared lib 
+					directory of the app server. In this release, the "Web Application" distribution is
+					 packaged as a single .war that contains everything needed to run Pixory.
+					 This single .war can be hot- or cold-deployed on the app server without the
+					need to fiddle around with any external jars. This has been tested with JBoss-3.2.3 and 
+					Jakarta Tomcat-5.0.16.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.2 -> Pixory Beta.3.3 &nbsp; &nbsp; (12/14/03)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> Basic Configuration save fails under certain circumstances on initial
+					configuration.
+				</li>
+				<li>
+					Public Catalog fails to display owner's name.
+				</li>
+				<li>
+					Configuration->Advanced->Indexing->"rebuild now" can cause some albums to loose
+					custom album cover settings.
+				</li>
+				<li>
+					Auto-launched browser always opens URL based on the default port (8081), even if the
+					user has configured a custom port in Configuration->Advanced.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> Pixory now runs under Mac OS X. See the UserGuide.html and limitations.html 
+					for more information.
+				</li>
+				<li> Browser launching now has it's own flag, instead of relying on the java.awt.headless
+					flag. To ensure that pixory automatically launches the browser on startup:
+					-Dbrowser.launch=true. To prevent pixory from launching a browser, 
+					-Dbrowser.launch=false. The default is "true".	
+				</li>
+				<li> Ablum->Flow-> order pages by -> imageDate/fileName can now use ascending or descending order.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.1 -> Pixory Beta.3.2 &nbsp; &nbsp; (08/17/03)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> filename covered by caption in Album Index.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Contacts now come in two flavors-- individual and group. Groups are compositions
+					of other contacts. Both individuals and groups can be used as targets in the
+					Album Invitation. Inviting a group is equivalent to inviting all of the individuals
+					found under that group, even if some of those individuals are nested within subgroups. 
+				</li>
+				<li>	Albums can now have their page numbers automatically assigned on the basis
+					of filename.
+				</li>
+			</ul>
+	</div>
+		
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.3.0 -> Pixory Beta.3.1 &nbsp; &nbsp; (07/31/03)
+		</div> 
+			
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> "ignore directories" not working.
+				</li>
+				<li> Can't paste into the "use other" date text field in the Photo Info
+					Editor. Date Picker is difficult to use.
+				</li>
+				<li> After deleting or moving albums on the filesystem
+					, album attributes might not
+					update in the database. Produces 'SQLException, violation of unique
+					constraint	SYS_IDX2' in the logs.
+				</li>
+				<li> Changing Album "flow" on an empty Album (Album without any pictures)
+					results in an application exception-- ArrayIndexOutOfBoundsException in
+					logs.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Photos can now be marked "private". Private photos appear in the Lightbox
+					with a turquoise background, as opposed to the white background for non-private
+					photos. Private photos are completely invisible to Album "Viewers", that is they
+					never show up in Album Pages, Album Indexes or Album Archive downloads. 
+				</li>
+				<li>	Albums can now have a "display name" different from the album directory
+					name. The display name appears everywhere in the Viewer portion of the 
+					application. It's set in the Album Attributes section and defaults to
+					the name of the album directory.
+				</li>
+				<li>	Albums can now be set to "display filenames". A filename for each photo will
+					appear in place of the caption if no caption has been set by the user. This
+					filename will appear on the Album Index and individual Album Pages.
+				</li>
+				<li>	The Album Index page now always display page numbers.
+				</li>
+				<li>	There is a new procedure for handling lost passwords. Please
+					see the FAQ for details.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.12 -> Pixory Beta.3.0 &nbsp; &nbsp; (07/8/03)
+		</div> 
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	There is a new "Contact" management section for the album
+					composer to maintain a list of names and their email addresses.
+				</li>
+				<li>	The "Contact" list is integrated with the email album invitation
+					sender. You can now use either names from the Contact list, or arbitrary
+					email addresses in the "to" field.
+				</li>
+				<li>	Tomcat users no longer need to include jetty.jar.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.11 -> Pixory Beta.2.12 &nbsp; &nbsp; (05/14/03)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	
+					Public Catalog entries now lead to Album Index, instead of
+					to first Album page.
+				</li>
+				<li>	
+					External entity not found: "http://hibernate.sourceforge.net/hibernate-mapping.dtd".
+					Pixory no longer fetches any dtds from external websites.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Users can now enter their own "subject" lines in the email
+					invitations.
+				</li>
+				<li>	Background thumbnailing is now turned on by default. You can
+					still turn it off in the Advanced Configuration.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.10 -> Pixory Beta.2.11 &nbsp; &nbsp; (05/06/03)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	
+					Incorrect username or password on login now returns
+					a generic "incorrect username/password" message.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Pixory now fully supports text input and storage for all characters
+					of the "Latin-1" (ISO-8859-1) languages. These languages are: French (fr), Spanish (es), Catalan (ca), 
+            	Basque (eu), Portuguese (pt), Italian (it), Albanian (sq), Rhaeto-Romanic (rm), Dutch (nl), German (de), Danish (da), Swedish (sv), 
+            	Norwegian (no), Finnish (fi), Faroese (fo), Icelandic (is), Irish (ga), Scottish (gd), 
+            	and English (en), incidentally also Afrikaans (af) and Swahili (sw).
+				</li>
+				<li>	Invitations now link to the Album Index, rather than the first individual
+					Album Page.
+				</li>
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.9 -> Pixory Beta.2.10 &nbsp; &nbsp; (04/16/03)
+		</div> 
+
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	"Use metadata" date selector, in Photo Info, does not find
+					metadata for some images that have it. (thanks to Tim Chen for pointing this out)
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	The html email invitation now includes the cover photo.
+				</li>
+				<li>	There is a snazzy new calendar based date/time picker for date
+					entry in the Photo Info
+				</li>
+				<li>	Album Viewers can now download all of the album pictures
+					at once, in a zip archive. It's on the Album Index page.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.8 -> Pixory Beta.2.9 &nbsp; &nbsp; (04/1/03)
+		</div> 
+
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Image fails to immediately update after a rotation in the
+					PhotoInfo editor.
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	The "Composer" portion of the application has been graphically redesigned
+					to be more attractive and more ergonomic.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.7 -> Pixory Beta.2.8 &nbsp; &nbsp; (03/15/03)
+		</div> 
+
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Aberrations, usually 1 pixel wide strip along bottom or right edge,
+					in thumbnails. 
+				</li>
+				<li>	Launching multiple instances of pixory on the same port result
+					in multiple java VMs running, even though only 1 pixory instance is valid 
+					(Thanks to Alex Murzaku for pointing out)
+				</li>
+				<li>	It's possible to to "re-login" to application via the home icon on
+					the CatalogPage, even though you are already logged in. You then
+					have AlbumBrowser running in the little window and the big window 
+					(Thanks to Alex Murzaku for pointing out)
+				</li>
+			</ul>
+			
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	The "Viewer" portion of the application has been graphically redesigned
+					to be more attractive and more ergonomic.
+				</li>
+				<li>	50x improvement in the speed of http upload on the AlbumTransfer page.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.6 -> Pixory Beta.2.7 &nbsp; &nbsp; (03/03/03)
+		</div> 
+
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Pixory now comes additionally packaged as a "Web Application", according to the 
+					Servlet 2.3 specification, for deployment in Java App servers.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.5 -> Pixory Beta.2.6 &nbsp; &nbsp; (02/18/03)
+		</div> 
+
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Moving, renaming, or deleting albums under certain circumstances causes
+					the Public Catalog to not work, displaying the message that " The Album or page you requested is not 
+					currently available in this Pixory server." 
+				</li>
+				<li>	When multiple public albums have exactly the same album date, only one of the 
+					albums show up in the public catalog.
+				</li>
+				<li>	After changing the configured "image directory" it was still possible for people to
+					see albums that had been vended from under the old "image directory". Now, Pixory never
+					vends any image or album that is not under the currently active "image directory".
+				</li>
+				<li>	Background thumbnailer hangs when moving/renaming/deleting albums on the filesystem
+					at exactly the same moment that album is being traversed by the background thumbnailer.
+				</li>
+				<li>	Several small memory leaks/creeps that accumulate over time. Pixory now does a better
+					job of staying in its memory allotment (64MB win/ 75MB Linux).
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.4 -> Pixory Beta.2.5 &nbsp; &nbsp; (02/03/03)
+		</div> 
+
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Critical bug in 2.4 release prevented Pixory from
+					launching for first-time (unconfigured) users.
+				</li>
+				<li>	The background thumbnailer in the 2.4 release polls the filesystem
+					for changes almost continuously, creating unnecessary load on the system. 
+					The polling frequency is now 10 minutes.
+				</li>
+				<li>	Moving, renaming, or deleting albums under certain circumstances causes
+					the Public Catalog to not work, displaying the message that " The Album or page you requested is not 
+					currently available in this Pixory server." 
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.3 -> Pixory Beta.2.4 &nbsp; &nbsp; (01/29/03)
+		</div> 
+
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	It's now possible to "pre-cache" (generate ahead of time) thumbnails for an album.
+					Hitting the "precache" button in the Album Attributes editor causes Pixory
+					to immediately generate all thumbnails (scaled images), for all possible pages, for all
+					the photos in that album. This eliminates any delays associated with the normal
+					"on-demand" thumbnail generation.
+				</li>
+				<li>	Pixory can now generate thumbnails in the "background". This can be toggled on and off via a checkbox
+					in the Advanced Configuration. With background thumbnailing turned on, Pixory, behind the scenes,
+					continuously scans all album directories for images and generate all thumbnails for any images
+					that don't already have them. Background thumbnailing runs as a very low priority (in the 
+					operating system sense) activity so it shouldn't interfere with other processes running on the
+					same system. Also, every time Pixory receives a regular web interface user request, it temporarily
+					pauses background thumbnailing, so that the UI remains as responsive as possible. 
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.2 -> Pixory Beta.2.3 &nbsp; &nbsp; (01/13/03)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Empty albums no longer show batch label "1-0"
+				</li>
+				<li>	In the case where a number of pictures in the same album
+						had the same date, measured to the nearest
+					   second, it was possible to trigger page reordering amongst those
+					   pictures by simply rotating one of them. Pixory now tracks image dates
+					   to the nearest millisecond, so this effect has been eliminated. 
+				</li>
+				<li>	Removed spurious warnings in logs on startup
+				</li>
+				<li>	Removed spurious warnings in logs on logout
+				</li>
+				<li>	Valid hostnames were failing valiation in the configuration 
+					fields. The hostname validator is now more accurate.
+				</li>
+
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	The album "cover" now has a different meaning than in prior versions. Previously,
+					the album cover appeared as the first page in the flow of regular
+					album pages and it was possible to have an empty cover. Now the cover no longer appears
+					as an album page. Instead, the cover  now stands in for the album in places where you
+					see multiple albums at the same time, for instance the "public catalog". Also, it is
+					no longer possible to have a completely empty cover-- the cover image will default to
+					the first image in the album, though you can still change it to any picture, as before.
+				</li>
+				<li>	The "public catalog" (aka, the front door) now has a completely new (better) graphical
+					design. Take a look at the screenshot on the pixory website to get an idea of what
+					it looks like.
+				</li>
+				<li>	It's now possible to specify a list of directory names that should be completely
+					ignored by pixory. A number of people are using Pixory alongside other photo management
+					tools that also create their own subdirectories in each photo directory. These "other
+					tool directories" cause pixory to not treat the photo directory as an album (because
+					of the no subdirectories rule). It's now possible to enter the names of the "other tool
+					directories" in the advanced configuration, making those directories invisible to pixory.
+				</li>
+				<li>	The ftp port is now configurable.
+				</li>
+				<li>	The database has moved. It used to be located in a directory directly beneath the
+					pixory.jar, meaning that it got deleted every time the user upgaded their pixory
+					installation. The database is now located under the user's home directory 
+					([home]/.pixory/data on all platforms). So this should be the last time the user
+					has to "rebuild indexes" after an upgrade.
+				</li>
+			</ul>
+	</div>
+	
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.1 -> Pixory Beta.2.2 &nbsp; &nbsp; (01/03/03)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Pixory no longer pops out windows that are larger than the physical
+               screen when following a "full size" image link.
+				</li>
+
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Pixory can now rotate (in 90 degree increments) images in albums.
+				</li>
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.2.0 -> Pixory Beta.2.1 &nbsp; &nbsp; (12/16/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	On launch, Pixory now checks to see if another instance
+					of Pixory is already running. If so, it launches a browser
+					to connect to the already running instance and prints appropriate
+					message on the console.
+				</li>
+				<li>	Pixory no longer attempts to launch a browser when run headless.
+				</li>
+
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Pixory now has an embedded FTP server. This server is not simply
+					grafted onto the web application as a separate entity. Instead, it is
+					intimately connected with, and controlled by, the web interface. This 
+					allows for easy and secure drag-n-drop file transfers, 
+					file deletions, file renames, etc.,
+					between remote Pixory albums and the local desktop file manager.
+					
+				</li>
+				<li>	Certain long running tasks now produce a "running indicator", to
+					let the user know that the application is working and not simply
+					stalled out.
+				</li>
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.1.16 -> Pixory Beta.2.0 &nbsp; &nbsp; (11/30/02)
+		</div> 
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	You can now upload (http) image files into an album. You can upload the files
+						individually, or in bulk in a zip archive. If you upload a zip archive,
+						pixory will automatically unzip the uploaded archive and make the contained
+						pictures available
+				</li>
+				<li>	You can now download (http) an entire album at once, in the form of a zip
+						arhive containing all the album image files.
+				</li>
+				<li>	Both of the above features are on the new Album Transfer page.
+				</li>
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.1.15 -> Pixory Beta.1.16 &nbsp; &nbsp; (11/24/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	relaxed overly restrictive email address validation in basic
+					configuration that didn't allow '.' in name part of address</li>
+
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.1.14 -> Pixory Beta.1.15 &nbsp; &nbsp; (11/17/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Line formatting (line breaking) is now preserved in the Album page narratives.
+						Previously, it was all collapsed once you saved from the Album Text Editor. 
+						So it's much easier to write sonnets in pixory now ;)</li>
+				<li>	Image date on the vended Album Page now always shows the date set in the 
+						Photo Info editor. Previously, it would only show the file date, regardless
+						of what had been set in the Photo Info.</li>
+				<li>	It is no longer possible to get an empty metadata popout window from an
+						album page. If an image doesn't have metadata, the "photo info" icon no
+						longer appears on the album page.</li>
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Image dates can now be "bulk assigned" for all images in an
+					album, from either the EXIF metadata or the file date. This is 
+					much more useful than the previous technique, which required setting
+					image dates individually for each image. By default, all images get
+					their dates from the file date. This can be changed in the new "flow"
+					page.</li>
+				<li>	Pixory now automatically assigns page numbers based on the date
+					ordering. You can still override this by manually assigning page
+					numbers in the Album Page Editor. If page numbers have been manually
+					manipulated, you can change back to automatic page numbering with
+					a button in the new "flow" page.</li>
+				<li>	There is a new "flow" page that allows the album editor to control a
+					couple of aspects of how album pages relate to time.</li>
+			</ul>
+	</div>
+
+	<div class="section" >
+		<div class="small_heading">
+			Pixory Beta.1.13 -> Pixory Beta.1.14 &nbsp; &nbsp; (11/04/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	It's no longer possible to scroll off the end of an album index. </li>
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Image scaling ("thumbnailing") quality can now be configured.
+					There are three quality settings: "optimize for speed" (low quality),
+					"compromise" (medium quality), and "optimize for quality" (high quality).
+					These can be configured for each individual album (on the Album Attributes page),
+					as well as for the lightbox (on the Advanced Configuration page). The higher
+					quality settings should now produce noticeably better looking images.</li>
+				<li>	Some upgrades to the internals should result in a
+					performance increase </li>
+			</ul>
+	</div>
+
+	<div class="section_heading" style=" margin-top: 0">
+		<div class="small_heading">
+			Pixory Beta.1.12 -> Pixory Beta.1.13 &nbsp; &nbsp; (10/14/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	menu selection on start-up configuration is now correct. </li>
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Album ids, rather than album paths, are used in Album
+					pages </li>
+			</ul>
+	</div>
+
+	<div class="section_heading" style=" margin-top: 0">
+		<div class="small_heading">
+			Pixory Alpha.4 -> Pixory Beta.1.12 &nbsp; &nbsp; (10/10/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	graphic layout now looks close to proper in IE 5.5 (css2 non-compliant) </li>
+				<li>	date editing should now work properly </li>
+				<li>	clicking the info icon in the lightbox now takes you to image info
+						page rather than album text page </li>
+
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	You can now configure, on a per-album basis, the size
+						that photos are displayed at within the album pages. This
+						is a max size-- it only scales down, not up.</li>
+				<li>	Albums now have an associated index page. The index page
+						shows a matrix view of all the photos, and their captions,
+						in the album. Clicking on a thumbnail in the index takes the
+						viewer to that album page.</li>
+				<li>	You can configure, on a per album basis, the size of the thumbnails that appear
+						in the album index</li>
+				<li>	You can configure, on a per album basis, the number of rows
+						and columns per page in the album index</li>
+				<li>	Albums can now be marked "public". Public albums automagically 
+						show up in a new Album Catalog page which is now the front door
+						for the app. </li>
+			</ul>
+	</div>
+
+
+	<div class="section_heading" style=" margin-top: 0">
+		<div class="small_heading">
+		Pixory Alpha.3 -> Pixory Alpha.4 &nbsp; &nbsp; (9/12/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li>	Email invitations are now sent as both html and plain text,
+						with a preference for html. This fixes the 
+						long-url-is-broken-by-hard-return-in-some-email-clients
+						bug
+				</li>
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> The UI is now driven by a 2-level menu system that appears
+						on all pages</li>
+				<li> The Album Matrix, renamed the "lightbox", works differently
+					now. Clicking directly on an image anywhere pops out the final
+					album page for that image. There are icons to get to pages that allow
+					editing of different attributes of an album page. </li>
+				<li> The Album Cover is no longer lumped in with all the other album pages in
+					the lightbox. It has its own page for editing.
+					 </li>
+				<li> Image collections are now traversed with cd-player style controls.
+					 </li>
+				<li> Dates are now presented, in the editors, for all images. You can
+					change the date to come from the file date or from metadata extracted
+					from the image data.
+					 </li>
+				<li> Image properties, such as dimensions, size, and date, are now
+					presented for every image.
+					 </li>
+				<li> 'Exif' metadata is now extracted from jpgs. That's the information,
+					like shutter speed and date-time, that the camera or scanner places
+					inside the image date.
+					 </li>
+				<li> Image properties and metadata can optionally be vended with the 
+					Album. There is a new Album Attributes page where you can enable this.
+					 </li>
+				<li> WAN logins are now DISABLED by default. In order to enable them,
+					go to Advanced Configuration.
+					 </li>
+			</ul>
+	</div>
+
+	<div class="section_heading" style=" margin-top: 0">
+		<div class="small_heading">
+		Pixory Alpha.2 -> Pixory Alpha.3 &nbsp; &nbsp; (8/18/02)
+		</div> 
+
+		<em> Fixed bugs:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> Most memory leaks have been fixed. Pixory should now run with a 
+					much smaller memory footprint. This should be especially obvious
+					when thumbnailing (scaling) large images.</li>
+				<li> Concurrent access on album .xml files now safe. 
+					</li>
+			</ul>
+
+		<em> Other changes:</em>
+			<ul style="text-indent: 1em; margin-top: 0em;">
+				<li> The arrangement of UI control elements (buttons) should now
+					be cleaner and more intuitive. </li>
+				<li> Thumbnail generation (image scaling) is now significantly
+					faster. This should be especially obvious for large image
+					files. </li>
+				<li> There is now a shutdown button which cleanly terminates 
+					the application after all in-progress requests have been serviced.
+					 </li>
+				<li> All image scaling now produces higher quality results (less aliasing). 
+					 </li>
+				<li> Better album caching improves overall response times for album
+					editors and viewers.
+					 </li>
+			</ul>
+	</div>
+
+			</td>
+			
+			<td id="ad_pane">
+				<!-- google adsense -->
+				<script type="text/javascript"><!--
+				google_ad_client = "pub-0781925560393433";
+				google_ad_width = 120;
+				google_ad_height = 600;
+				google_ad_format = "120x600_as";
+				google_ad_channel ="";
+				google_page_url = document.location;
+				google_color_border = "336699";
+				google_color_bg = "FFFFFF";
+				google_color_link = "0000FF";
+				google_color_url = "008000";
+				google_color_text = "000000";
+				//--></script>
+				<script type="text/javascript"
+				  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
+				</script>			
+			</td>
+		</tr>
+	</table> <!-- main_table -->
+
+	</body>
+</html>

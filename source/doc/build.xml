@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: build.xml,v 1.9 2004/11/16 15:29:40 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<project name="doc" default="build">
+
+	<property name="root.dir" location=".."/>
+	<import file="${root.dir}/config/general.xml"/>
+
+	<property name="faq.src.document" location="${doc.dir}/deploy/xml/faq.xml"/>
+	<property name="faq.stylesheet" location="${doc.dir}/deploy/xml/faq.xsl"/>
+	<property name="faq.destination.document" location="${doc.build.dir}/faq.html"/>
+	
+	<target name="init">
+		<mkdir dir="${doc.build.dir}"/>
+	</target>
+	
+	<target name="check-uptodate">
+		
+		<uptodate property="faq.uptodate">
+			<srcfiles dir="${doc.dir}/deploy/xml" includes="*.xml, *.xsl" />
+			<mapper type="merge" to="${faq.destination.document}"/>
+		</uptodate>
+		<echo message="checkUptodate result: ${faq.uptodate}" />
+	
+	</target>
+	
+	<target name="build-faq" depends="init, check-uptodate" unless="faq.uptodate">
+
+        <echo>
+            generating html faq ...
+        </echo>
+                        
+		<java 
+			classname="org.apache.xalan.xslt.Process" 
+			fork="true" 
+			dir="${doc.dir}" 
+			jvm="java">
+			
+			<arg value="-IN"/> 
+			<arg value="${faq.src.document}"/> 
+			<arg value="-XSL"/> 
+			<arg value="${faq.stylesheet}"/> 
+			<arg value="-OUT"/> 
+			<arg value="${faq.destination.document}.tmp"/> 
+		</java>
+	
+		<move 
+			file="${faq.destination.document}.tmp" 
+			tofile="${faq.destination.document}">
+			
+			<filterset refid="dist.filterset"/>
+		</move>
+	
+	</target>
+
+	<target name="build" depends="build-faq">
+		
+		<copy todir="${doc.build.dir}" >
+			
+			<fileset dir="${doc.dir}/deploy">
+				<exclude name="**/screenshots/"/>
+				<exclude name="**/xml/"/>
+				<exclude name="*.png"/>
+				<exclude name="*.jpg"/>
+				<exclude name="*.gif"/>
+			</fileset>
+			<filterset refid="dist.filterset"/>
+			
+		</copy> 
+		
+		<!-- need separate copy for binaries to ensure they do not get filtered -->
+		<copy todir="${doc.build.dir}" >
+			<fileset dir="${doc.dir}/deploy" >
+				<include name="*.png"/>
+				<include name="*.jpg"/>
+				<include name="*.gif"/>
+			</fileset>
+		</copy> 
+
+	</target>
+
+</project>

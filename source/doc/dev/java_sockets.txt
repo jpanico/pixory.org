@@ -1,0 +1,98 @@
+
+Java sockets are built on top of the tcp protocol. The precise semantic of 
+net.Socket calls in terms of the underlying tcp protocol is not provided in
+the standard javadocs. Here are some notes that may clear up confusions.
+
+TCP connections are defined to be full duplex. The two channels are completely
+isolated and do not interact at all. TCP does allow a single channel (use of
+channel here is generic, not java.nio.Channel), a socket
+in only 1 direction, to be closed (which is exposed in the 1.4 j2se, but not before).
+TCP usually, for the sake of efficiency, relies on piggybacking, 
+which means that a data segment flowing in one direction can also contain an ACK
+for a segment that flowed in the other direction.
+
+--Connecting--
+A tcp connection is usually established when the TCP software on one machine 
+assumes the ACTIVE role, and the TCP software on the other end assumes the 
+PASSIVE role (although it is possible to have both ends be active, this is 
+uncommon). The ACTIVE role corresponds to Socket.connect() and the PASSIVE role
+corresponds to ServerSocket.accept(). TCP establishes connections using a 3 part handshake.
+The ACTIVE role sends a segment with code bit flagged for SYN, the PASSIVE role
+responds with SYN ACK and the ACTIVE responds to that with ACK. Now the connection
+is established. This corresponds to the blocking ServerSocket.accept() call returning. 
+
+--Transmitting--
+The TCP stack will, for the sake of efficiency, buffer data sent over the Socket's
+OutputStream until it has enough to fill a segment (independent of any buffering
+done in Java). Calling flush() on the OutputStream
+will force any pending tcp segments to be sent. This corresponds to setting the PSH (push)
+tcp header code bit.
+
+--Disconnecting--
+There are two kinds of disconnects in the TCP world. One is called a "graceful"
+close, and the other is called a hard close or a "reset". The "graceful" TCP close
+sequence is as follows: 
+
+1) initiator of close sends any buffered data, and a TCP segment with FIN
+code bit set. 
+
+2) The other end sends an ACK after reading any remaining data on that 
+channel. The channel in that direction is now closed.
+
+At this point, any attempt to send data over the closed connection should generate
+some kind of exceptional condition. It does not appear to generate a java exception,
+but will almost certain generate a TCP level RST code bit (see below).
+
+3) The other end of connection sends any buffered data, and then sends TCP segment
+with FIN code bit set.
+
+4) The initiator reads any remaining data and then sends an ACK. Both channels are now
+closed. 
+
+Graceful closes are initiated with Socket.close(), or by calling close on either
+the InputStream or OutputStream of the socket. In terms of the TCP stack, all three
+methods seem to be equivalent (weird). In the default configuration, that is no
+SO_LINGER values set, the Socket.close() call returns immediately, regardless of 
+the buffer status of the underlying TCP stack. The TCP stack will then, behind the
+scenese, make a best effort to transmit any remaining data without any feedback.
+That means that failures cannot be detected using this method. Setting values with
+setSoLinger changes the semantic, at both the java and TCP stack levels,
+of the Socket.close() call (this mode of api interaction comes from Berkeley sockets).
+If SO_LINGER is true and a linger time
+value has been provided, close() will block until any remaining data has been
+sent successfully OR throw an exception if it cannot finish transmitting the
+data within the linger timeout period. This method is used when it is critical
+that the client ensure complete data integrity. In this case, if an exception
+is thrown at the java level, a TCP RST will be issued by the tcp/ip stack.
+
+At this point the connection is entirely closed and attempts to send data over the
+connection should result in some kind of an exceptional condition. Unfortunately, it
+does not appear to always be this straightforward. For instance,
+socket.close followed by outputstream.write does not throw-- it's not always easy to
+tell if a connection is closed by looking only at the outputstream. On the other hand,
+any reads from the InputStream will return null. That is the EOF signal, and how you 
+detect that the other end has cleanly closed the connection.
+
+The hard, "ungraceful", or reset close sequence can be triggered by a number of 
+events. If one end of a TCP connection crashes (at any level, application,
+network, transport, etc) then the other end will receive a RST. One end can
+also issue a RST to signal some less critical exceptional condition 
+(like hitting the stop button on a browser). Finally, a TCP connection can 
+be reset programmatically in java (see below). TCP reset dialogs are messy--
+one or the other or both ends of a TCP connection may send a segment with the RST
+(reset) code bit set. When one side of a TCP connection receives a RST, 
+it aborts the connection abruptly, that is no more data will be sent/received
+including any data buffered in the TCP/IP stack. The receiving end of a RST MAY
+in turn, depending on timing/read/write/status, issue a RST to the other side.
+The receipt of a RST segment triggers an immediate SocketException on any InputStream
+readers. 
+
+It is possible to programmatically reset a connection in java. If SO_LINGER
+is true, but the linger time is 0, then the connection will reset.
+
+
+caveat: TCP is an abstract protocol-- it does not reference any implementation
+details at all, nor imply anything about api. As a result, TCP/IP stacks 
+implemented on different platforms can vary in api and semantics of interaction
+with underlying protocol. So the above descriptions may vary a bit from platform
+to platform. They faithfully represent what is happening on Win2k.
