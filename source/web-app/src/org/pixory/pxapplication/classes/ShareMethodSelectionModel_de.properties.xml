@@ -3,9 +3,9 @@
 
 <properties>
 	
-	<entry key="share-public-label">mit jeder/jedem</entry>
+	<entry key="share-public-label">mit Jeder/Jedem</entry>
 	<entry key="share-url-label">mit anonymer URL</entry>
-	<entry key="share-list-label">mit gelisteten kontakten</entry>
+	<entry key="share-list-label">mit Kontakten</entry>
 	<entry key="share-private-label">mit niemandem</entry>
 	
 </properties>

@@ -3,11 +3,11 @@
 
 <properties>
 	
-	<entry key="new-label">neuer kontakt</entry>
-<!--	<entry key="delete-label">xxxx</entry> -->
+	<entry key="new-label">Neuer Kontakt</entry>
+	<entry key="delete-label">Löschen</entry>
 	
-	<entry key="name">name</entry>
-	<entry key="address">adresse</entry>
+	<entry key="name">Name</entry>
+	<entry key="address">Adresse</entry>
 	
 </properties>
 

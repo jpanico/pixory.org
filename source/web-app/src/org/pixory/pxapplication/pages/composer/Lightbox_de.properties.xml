@@ -2,17 +2,16 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-<!--	
-	<entry key="to-album-page-label">xxxx</entry>
-	<entry key="edit-page-label">xxxx</entry>
-	<entry key="photo-info-label">xxxx</entry>
--->	
-	<entry key="date-from-label">datum von:</entry>
-	<entry key="page-ordering-label">seitenfolge:</entry>
+
+	<entry key="to-album-page-label">Zur Albumseite</entry>
+	<entry key="edit-page-label">Seite editieren</entry>
+	<entry key="photo-info-label">Bildinfo</entry>
+	<entry key="date-from-label">Datum von:</entry>
+	<entry key="page-ordering-label">Seitenfolge:</entry>
 	
-	<entry key="page-ordering-filename">dateiname</entry>
-	<entry key="page-ordering-image-date">bild datum</entry>
-<!--	<entry key="page-ordering-manual">xxxx</entry> -->
+	<entry key="page-ordering-filename">Dateiname</entry>
+	<entry key="page-ordering-image-date">Bilddatum</entry>
+	<entry key="page-ordering-manual">Seiten manuell sortieren</entry>
 	
 </properties>
 

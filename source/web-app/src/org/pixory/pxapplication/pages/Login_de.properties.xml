@@ -2,9 +2,9 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	<entry key="username-label">benutzername</entry>
-	<entry key="password-label">passwort</entry>
-	<entry key="dontknow-credentials-label">benutzername/passwort unbekannt?</entry>
-	<entry key="invalid-username/password"> UNGÜLTIGES benutzername/passwort</entry>
+	<entry key="username-label">Benutzername</entry>
+	<entry key="password-label">Passwort</entry>
+	<entry key="dontknow-credentials-label">Benutzername/Passwort unbekannt?</entry>
+	<entry key="invalid-username/password"> Benutzername/Passwort UNGÜLTIG</entry>
 </properties>
 

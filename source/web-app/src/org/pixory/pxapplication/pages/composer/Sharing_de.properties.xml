@@ -2,13 +2,12 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	
-<!--	
-	<entry key="sharing-label">xxxx</entry>
-	<entry key="no-sharing-label">xxxx</entry>
--->	
-	<entry key="album-label">album</entry>
-	<entry key="contact-label">kontakt</entry>
+
+	<entry key="sharing-label">Gemeinsam genutzte Alben</entry>
+	<entry key="no-sharing-label">Keine Alben für Gruppen/Kontakte publiziert</entry>
+
+	<entry key="album-label">Album</entry>
+	<entry key="contact-label">Kontakt</entry>
 	
 </properties>
 

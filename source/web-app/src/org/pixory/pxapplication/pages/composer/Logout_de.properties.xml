@@ -3,10 +3,10 @@
 
 <properties>
 	
-	<entry key="ok-label">ok</entry>
-	<entry key="cancel-label">abbruch</entry>
-	<entry key="logout-label">abmeldung</entry>
-<!--	<entry key="shutdown-label">xxxx</entry> -->
+	<entry key="ok-label">Ok</entry>
+	<entry key="cancel-label">Abbruch</entry>
+	<entry key="logout-label">Abmelden</entry>
+	<entry key="shutdown-label">Shutdown</entry>
 	
 </properties>
 

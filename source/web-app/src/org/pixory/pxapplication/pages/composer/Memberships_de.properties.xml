@@ -3,10 +3,8 @@
 
 <properties>
 
-	<!--	
-	<entry key="these-groups-label">xxxx</entry>
-	<entry key="no-groups-label">xxxx</entry>
--->	
+	<entry key="these-groups-label">ist in diesen Gruppen</entry>
+	<entry key="no-groups-label"> ist in keiner Gruppe</entry>
 
 </properties>
 

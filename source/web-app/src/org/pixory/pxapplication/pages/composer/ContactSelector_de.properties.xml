@@ -3,8 +3,8 @@
 
 <properties>
 	
-<!--	<entry key="continue-label">xxxx</entry> -->
-	<entry key="cancel-label">abbruch</entry>
+	<entry key="continue-label">weiter</entry>
+	<entry key="cancel-label">abbrechen</entry>
 	
 </properties>
 

@@ -3,9 +3,9 @@
 
 <properties>
 	<entry key="invitation-label">
-		Sie wurden eingeladen von {0} um das Online-Fotoalbum 
-		"{1}" anzusehen. Bitte in das Bild klicken um das Album aufzurufen.
+		Sie wurden von {0} eingeladen um das Online-Fotoalbum 
+		"{1}" anzusehen. Bitte klicken Sie das Bild an, um das Album aufzurufen.
 	</entry>
-<!--	<entry key="click-on-image">xxxx</entry> -->
+	<entry key="click-on-image">Bitte das Bild anklicken</entry>
 </properties>
 

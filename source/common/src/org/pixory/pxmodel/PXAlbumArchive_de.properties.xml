@@ -2,9 +2,9 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	<entry key="album-name-label">xxxx0</entry>
-	<entry key="num-images-label">xxxx1</entry>
-	<entry key="archive-size-label">xxxx2</entry>
-	<entry key="archive-name-label">xxxx3</entry>
+	<entry key="album-name-label">Album</entry>
+	<entry key="num-images-label">Bildanzahl</entry>
+	<entry key="archive-size-label">Archivgröße</entry>
+	<entry key="archive-name-label">Archivname</entry>
 </properties>
 

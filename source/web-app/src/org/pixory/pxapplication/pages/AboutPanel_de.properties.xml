@@ -2,11 +2,11 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	<entry key="author-label">xxxx</entry>
-	<entry key="contributors-label">xxxx</entry>
-	<entry key="contact-label">xxxx</entry>
-	<entry key="version-label">xxxx</entry>
-	<entry key="build-date-label">xxxx</entry>
-	<entry key="acknowledgements-message">xxxx</entry>
+	<entry key="author-label">Autor</entry>
+	<entry key="contributors-label">Mitarbeiter</entry>
+	<entry key="contact-label">Kontakt</entry>
+	<entry key="version-label">Version</entry>
+	<entry key="build-date-label">Erstellt am</entry>
+	<entry key="acknowledgements-message">powered by</entry>
 </properties>
 

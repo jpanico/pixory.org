@@ -3,15 +3,15 @@
 
 <properties>
 	
-	<entry key="image-rotation-label">bild drehung</entry>
-	<entry key="image-properties-label">bild eigenschaften</entry>
-	<entry key="image-date-label">bild datum</entry>
-	<entry key="use-file-label">nutze datei</entry>
-	<entry key="use-metadata-label">nutze metadaten</entry>
-	<entry key="use-other-label">nutze andere</entry>
-	<entry key="exif-metadata-label">EXIF metadata</entry>
+	<entry key="image-rotation-label">Bilddrehung</entry>
+	<entry key="image-properties-label">Bildeigenschaften</entry>
+	<entry key="image-date-label">Bilddatum</entry>
+	<entry key="use-file-label">Nutze Datei</entry>
+	<entry key="use-metadata-label">Nutze Metadaten</entry>
+	<entry key="use-other-label">Nutze andere</entry>
+	<entry key="exif-metadata-label">EXIF Metadaten</entry>
 	
-<!--	<entry key="missing-image-label">xxxx</entry> -->
+	<entry key="missing-image-label">Fehlendes Bild</entry>
 	
 </properties>
 

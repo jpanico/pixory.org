@@ -5,16 +5,16 @@
 	<entry key="photos-root-label">Fotos</entry>
 	<entry key="contacts-root-label">Kontakte</entry>
 	<entry key="configure-root-label">Konfigurieren</entry>
-	<entry key="logout-root-label">Abmeldung</entry>
+	<entry key="logout-root-label">Abmelden</entry>
 	
 	<entry key="byalbum-label">Alben</entry>
 	
 	<entry key="lightbox-label">Leuchtpult</entry>
 	<entry key="attributes-label">Attribute</entry>
 	<entry key="flow-label">Reihenfolge</entry>
-	<entry key="cover-label">Coverbild</entry>
+	<entry key="cover-label">Titelbild</entry>
 	<entry key="invite-label">Einladen</entry>
-	<entry key="transfer-label">Übertragung</entry>
+	<entry key="transfer-label">Übertragen</entry>
 	
 	<entry key="page-text-label">Seitentext</entry>
 	<entry key="photo-info-label">Bildinformation</entry>
@@ -22,10 +22,10 @@
 	<entry key="individuals-label">Personen</entry>
 	<entry key="groups-label">Gruppen</entry>
 	
-<!--	<entry key="individual-info-label">xxxx</entry>
-	<entry key="memberships-label">Memberships</entry>
--->	
-	<entry key="group-info-label">Group Info</entry>
+	<entry key="individual-info-label">Personendaten</entry>
+	<entry key="memberships-label">Mitgliedschaften</entry>
+
+	<entry key="group-info-label">Gruppendaten</entry>
 	
 	<entry key="basic-label">Normal</entry>
 	<entry key="advanced-label">Erweitert</entry>
@@ -33,7 +33,7 @@
 	<entry key="albums-path-root-label">Alben</entry>
 	<entry key="individuals-path-root-label">Personen</entry>
 	<entry key="groups-path-root-label">Gruppen</entry>
-<!--	<entry key="sharing-path-root-label">Sharing</entry> -->
+	<entry key="sharing-path-root-label">Sharing</entry>
 	<entry key="basic-path-root-label">Normal</entry>
 	<entry key="advanced-path-root-label">Erweitert</entry>
 	

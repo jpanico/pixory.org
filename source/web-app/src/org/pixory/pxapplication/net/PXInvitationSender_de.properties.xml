@@ -2,12 +2,10 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	
-<!--
+
 	<entry key="address-not-valid-message">
-		"{0}" is not a Contact name in your Contact list nor is it a valid email address.
+		"{0}" ist nicht in Ihrer Kontaktliste und keine gültige Emailadresse.
 	</entry>
--->
-	
+
 </properties>
 

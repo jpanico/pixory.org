@@ -3,32 +3,31 @@
 
 <properties>
 	
-	<entry key="save-label">speichern</entry>
-	<entry key="album-label">album</entry>
-	<entry key="display-name-label">angezeigter name</entry>
-	<entry key="album-pages-label">album seiten</entry>
-	<entry key="include-image-properties-label">bildeigenschaften</entry>
-	<entry key="include-image-metadata-label">bild-Metadaten</entry>
-	<entry key="display-file-names-label">dateinamen anzeigen</entry>
-	<entry key="image-size-label">bildgröße</entry>
-	<entry key="album-index-label">album index</entry>
-	<entry key="index-image-size-label">bildgröße</entry>
-	<entry key="index-num-rows-label">zeilen pro Seite</entry>
-	<entry key="index-num-columns-label">spalten pro Seite</entry>
-	<entry key="index-display-page-numbers-label">seitenzahl anzeigen</entry>
-	<entry key="scaled-images-label">skalierte bilder</entry>
-	<entry key="cache-key">cache</entry>
-	<entry key="precache">precache</entry>
-	<entry key="clear">löschen</entry>
-<!--
-	<entry key="clear-success-message">xxxx</entry>
-	<entry key="generate-cache-running-message">xxxx</entry>
-	<entry key="generate-cache-done-message">xxxx</entry>
+	<entry key="save-label">Speichern</entry>
+	<entry key="album-label">Album</entry>
+	<entry key="display-name-label">Angezeigter Name</entry>
+	<entry key="album-pages-label">Album Seiten</entry>
+	<entry key="include-image-properties-label">Bildeigenschaften</entry>
+	<entry key="include-image-metadata-label">Bild-Metadaten</entry>
+	<entry key="display-file-names-label">Dateinamen anzeigen</entry>
+	<entry key="image-size-label">Bildgröße</entry>
+	<entry key="album-index-label">Album Index</entry>
+	<entry key="index-image-size-label">Bildgröße</entry>
+	<entry key="index-num-rows-label">Zeilen pro Seite</entry>
+	<entry key="index-num-columns-label">Spalten pro Seite</entry>
+	<entry key="index-display-page-numbers-label">Seitenzahl anzeigen</entry>
+	<entry key="scaled-images-label">Skalierte Bilder</entry>
+	<entry key="cache-key">Cache</entry>
+	<entry key="precache">Precache</entry>
+	<entry key="clear">Löschen</entry>
+	<entry key="clear-success-message">Cache gelöscht</entry>
+	<entry key="generate-cache-running-message">Neuaufbau Cache</entry>
+	<entry key="generate-cache-done-message">Cache neu aufgebaut</entry>
 	<entry key="generate-cache-problem-message">
-		xxxx
+		Beim Neuaufbau des Caches ist ein Problem aufgetreten!
 	</entry>
 	
-	<entry key="save-success-message">xxxx</entry>
--->	
+	<entry key="save-success-message">Änderungen gespeichert</entry>
+	
 </properties>
 

@@ -3,18 +3,16 @@
 
 <properties>
 	
-	<entry key="upload-label">upload</entry>
-	<entry key="download-label">download</entry>
-<!--		
-	<entry key="upload-success-message">File "{0}", {1} bytes, was uploaded successfully</entry>
-	<entry key="no-file-message">No file selected</entry>
-	<entry key="upload-error-message">Error encountered while uploading file "{0}"</entry>
+	<entry key="upload-label">Upload</entry>
+	<entry key="download-label">Download</entry>
+	<entry key="upload-success-message">Datei "{0}", {1} Bytes, erfolgreich übertragen</entry>
+	<entry key="no-file-message">Keine Datei ausgewählt</entry>
+	<entry key="upload-error-message">Fehler beim Transfer der Datei "{0}"</entry>
 	
-	<entry key="unzip-running-message">Unzipping files... please wait</entry>
-	<entry key="unzip-done-message">Unzipped {0} files</entry>
-	<entry key="no-image-files-message">No image files in album</entry>
-	<entry key="unzip-exception-message">Could not unzip file "{0}" because {1}</entry>
-	<entry key="unrecognized-file-type-message">Unrecognized file type: "{0}". Deleted file.</entry>
--->	
+	<entry key="unzip-running-message">Entpacke Dateien... Bitte warten</entry>
+	<entry key="unzip-done-message">Entpackte {0} Datei(en)</entry>
+	<entry key="no-image-files-message">Keine Bilder im Album</entry>
+	<entry key="unzip-exception-message">Datei  "{0}" konnte nicht entpackt werden weil {1}</entry>
+	<entry key="unrecognized-file-type-message">Unbekannter Dateityp: "{0}". Lösche Datei.</entry>
 </properties>
 

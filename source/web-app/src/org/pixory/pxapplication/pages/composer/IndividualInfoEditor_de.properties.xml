@@ -3,17 +3,16 @@
 
 <properties>
 	
-	<entry key="save-label">speichern</entry>
+	<entry key="save-label">Speichern</entry>
 	
-	<entry key="name-label">name</entry>
-	<entry key="email-address-label">email-adresse</entry>
-	<entry key="username-label">benutzername</entry>
-	<entry key="password-label">passwort</entry>
-<!--	
-	<entry key="setup-account-label">xxxx</entry>
+	<entry key="name-label">Name</entry>
+	<entry key="email-address-label">Email-Adresse</entry>
+	<entry key="username-label">Benutzername</entry>
+	<entry key="password-label">Passwort</entry>
+	<entry key="setup-account-label">Benutzeraccount editieren</entry>
 	
-	<entry key="missing-name-message">xxxx</entry>	
-	<entry key="save-success-message">xxxx</entry>
--->	
+	<entry key="missing-name-message">Name fehlt</entry>	
+	<entry key="save-success-message">Änderungen gespeichert</entry>
+
 </properties>
 

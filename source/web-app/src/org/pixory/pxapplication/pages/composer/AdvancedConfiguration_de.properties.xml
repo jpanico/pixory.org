@@ -2,27 +2,26 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	<entry key="save-label">speichern</entry>
-	<entry key="network-label">netzwerk</entry>
-	<entry key="wan-hostname-label">WAN servername</entry>
-	<entry key="mask-wan-port-label">maskiere WAN port</entry>
-	<entry key="application-port-label">programm port</entry>
-	<entry key="ftp-port-label">ftp port</entry>
-	<entry key="allow-wan-login-label">erlaube WAN login</entry>
-	<entry key="scaled-images-label">bildskalierung</entry>
-<!--	<entry key="background-thumbnailing-label">xxxx</entry> -->
-	<entry key="indexing-label">indizierung</entry>
-	<entry key="rebuild-label">neuindizierung</entry>
+	<entry key="save-label">Speichern</entry>
+	<entry key="network-label">Netzwerk</entry>
+	<entry key="wan-hostname-label">WAN Servername</entry>
+	<entry key="mask-wan-port-label">Maskiere WAN port</entry>
+	<entry key="application-port-label">Programm Port</entry>
+	<entry key="ftp-port-label">FTP Port</entry>
+	<entry key="allow-wan-login-label">Erlaube WAN Login</entry>
+	<entry key="scaled-images-label">Bildskalierung</entry>
+	<entry key="background-thumbnailing-label">Bildskalierung im Hintergrund</entry>
+	<entry key="indexing-label">Indizierung</entry>
+	<entry key="rebuild-label">Neuindizierung</entry>
 	<entry key="now">jetzt</entry>
-	<entry key="ignore-directories-label">verzeichnisse ignorieren</entry>
-	<entry key="ignore-directories-names-label">verzeichnisnamen ignorieren</entry>
-	<entry key="required">erforderlich</entry>
-	<entry key="comma-separated-list">komma separierte liste</entry>
-<!--	
-	<entry key="rebuilding-message">xxxx</entry>
-	<entry key="rebuilding-done-message">xxxx</entry>
-	<entry key="rebuilding-error-message">xxxx</entry>
-	<entry key="save-success-message">xxxx</entry>
--->	
+	<entry key="ignore-directories-label">Verzeichnisse ignorieren</entry>
+	<entry key="ignore-directories-names-label">Folgende Verzeichnisse ignorieren</entry>
+	<entry key="required">Erforderlich</entry>
+	<entry key="comma-separated-list">Komma separierte Liste</entry>
+	<entry key="rebuilding-message">Neuindizierung</entry>
+	<entry key="rebuilding-done-message">Neuindizierung abgeschlossen</entry>
+	<entry key="rebuilding-error-message">Fehler bei Neuindizierung</entry>
+	<entry key="save-success-message">Änderungen gespeichert</entry>
+
 </properties>
 

@@ -2,8 +2,8 @@
 <!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
 
 <properties>
-	<entry key="home">xxxx</entry>
-	<entry key="download-all-pictures">xxxx</entry>
+	<entry key="home">Album-Index</entry>
+	<entry key="download-all-pictures">Alle Bilder downloaden</entry>
 	<entry key="of">von</entry>
 </properties>
 

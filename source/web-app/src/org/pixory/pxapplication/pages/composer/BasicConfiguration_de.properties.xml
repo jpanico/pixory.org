@@ -3,27 +3,25 @@
 
 <properties>
 	
-	<entry key="save-label">speichern</entry>
-	<entry key="image-root-label">bild-ablage</entry>
-	<entry key="image-directory-label">bild-verzeichnis</entry>
-	<entry key="your-identity-label">ihre daten</entry>
-	<entry key="username-label">benutzername</entry>
-	<entry key="password-label">passwort</entry>
-	<entry key="your-name-label">ihr name</entry>
-	<entry key="email-address-label">email-adresse</entry>
-	<entry key="email-server-label">email-server</entry>
-	<entry key="smtp-host-label">smtp-server</entry>
-	<entry key="authenticate-label">anmelden</entry>
-	<entry key="smtp-username-label">smtp benutzername</entry>
-	<entry key="smtp-password-label">smtp passwort</entry>
-	<entry key="required">erforderlich</entry>
-
-<!--	
+	<entry key="save-label">Speichern</entry>
+	<entry key="image-root-label">Bildablage</entry>
+	<entry key="image-directory-label">Bildverzeichnis</entry>
+	<entry key="your-identity-label">Ihre Daten</entry>
+	<entry key="username-label">Benutzername</entry>
+	<entry key="password-label">Passwort</entry>
+	<entry key="your-name-label">Ihr Name</entry>
+	<entry key="email-address-label">Email-Adresse</entry>
+	<entry key="email-server-label">Email-Server</entry>
+	<entry key="smtp-host-label">SMTP-Server</entry>
+	<entry key="authenticate-label">Anmelden</entry>
+	<entry key="smtp-username-label">SMTP Benutzername</entry>
+	<entry key="smtp-password-label">SMTP Passwort</entry>
+	<entry key="required">Erforderlich</entry>
 	<entry key="smtp-authentication-requires-message">
-		xxxx
+		Anmeldung erforderlich
 	</entry>
--->
-	<entry key="save-success-message">Your changes have been saved</entry>
+
+	<entry key="save-success-message">Änderungen gespeichert</entry>
 	
 </properties>
 

@@ -3,10 +3,10 @@
 
 <properties>
 	
-	<entry key="cover-label">cover</entry>
-<!--	<entry key="missing-image-message">xxxx</entry> -->
-	<entry key="cover-selection-label">benutze bild als cover</entry>
-	<entry key="cover-text-label">beschreibung</entry>
+	<entry key="cover-label">Titelbild</entry>
+	<entry key="missing-image-message">Fehlendes Bild</entry>
+	<entry key="cover-selection-label">Als Titelbild verwenden</entry>
+	<entry key="cover-text-label">Beschreibung</entry>
 	
 </properties>
 
