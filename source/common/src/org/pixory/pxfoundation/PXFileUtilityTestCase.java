@@ -1,4 +1,4 @@
-// $Id: PXFileUtilityTestCase.java,v 1.6 2004/11/20 16:14:19 jpanico Exp $
+// $Id: PXFileUtilityTestCase.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -53,11 +53,9 @@ public class PXFileUtilityTestCase extends PXTestCase
 
 	protected void setUp()
 	{
-		String aTestFilePath = PXPathUtility.pathByAppendingPathComponent(
-			".",
-			TEST_FILE_NAME);
+		File currentDir = PXFileUtility.getCurrentDirectory();
 
-		_testFile = new File( aTestFilePath);
+		_testFile = new File(currentDir, TEST_FILE_NAME);
 
 		Random aRandom = new Random();
 
@@ -96,6 +94,18 @@ public class PXFileUtilityTestCase extends PXTestCase
 		this.testEnsureHidden();
 	}
 
+//	public void testLinks() throws IOException
+//	{
+//		Runtime.getRuntime().exec("ln -s /Users/joe/Develope/albums .");
+//		File currentDir = PXFileUtility.getCurrentDirectory();
+//		File albumsDir = new File(currentDir, "albums");
+//		
+//		LOG.debug("path: " + albumsDir.getPath());
+//		LOG.debug("absolutePath: " + albumsDir.getAbsolutePath());
+//		LOG.debug("canonical path: " + albumsDir.getCanonicalPath());
+//		
+//	}
+	
 	public void testReadContents() throws IOException
 	{
 		try

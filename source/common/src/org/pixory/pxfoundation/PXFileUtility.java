@@ -1,4 +1,4 @@
-// $Id: PXFileUtility.java,v 1.7 2004/11/21 01:56:15 jpanico Exp $
+// $Id: PXFileUtility.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -647,20 +647,20 @@ public class PXFileUtility extends Object
 	/**
 	 * @return true if the target is a parent path of the source
 	 */
-	public static boolean isParent(File source, File target)
+	public static boolean isParent(File source_, File target_)
 	{
 		boolean isParent = false;
 
-		if (source != null)
+		if (source_ != null)
 		{
-			if (target != null)
+			if (target_ != null)
 			{
 				try
 				{
-					String aSourcePath = source.getCanonicalPath();
-					String aTargetPath = target.getCanonicalPath();
+					String sourcePath = source_.getAbsolutePath();
+					String targetPath = target_.getAbsolutePath();
 
-					if (aSourcePath.startsWith( aTargetPath))
+					if (sourcePath.startsWith( targetPath))
 					{
 						isParent = true;
 					}
@@ -674,7 +674,7 @@ public class PXFileUtility extends Object
 		}
 		else
 		{
-			if (target == null)
+			if (target_ == null)
 			{
 				isParent = true;
 			}
