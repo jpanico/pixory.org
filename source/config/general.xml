@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: general.xml,v 1.7 2004/11/16 15:29:39 jpanico Exp $
+ $Id: general.xml,v 1.1 2004/11/23 03:49:01 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -80,6 +80,7 @@
 		<include name="**/*.jwc"/>
 		<include name="**/*.script"/>
 		<include name="**/*.html"/>
+		<include name="**/*.txt"/>
 		<include name="**/*.css"/>
 		<include name="**/*.xml"/>
 		<include name="**/*.mf"/>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
- $Id: log.configuration.deploy.xml,v 1.3 2004/11/17 21:52:24 jpanico Exp $
+ $Id: log.configuration.deploy.xml,v 1.1 2004/11/23 03:49:01 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -28,11 +28,9 @@
 		<param name="File"   value="${log4j.config.dir}/pixory.log" />
 		<param name="DatePattern"   value="'.'yyyy-MM-dd" />
 		<param name="Append" value="false" />	    
-			<layout class="org.apache.log4j.PatternLayout">
-				<param name="ConversionPattern"
-					value="%d{HH:mm:ss,SSS} (%t) [%p:%c{2} -- %m]%n"
-				/>
-			</layout>	    
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %p (%t) [%C{2} %M] - %m%n"/>
+		</layout>
 	</appender>
 		
 	<category name="org.pixory" additivity="false">
