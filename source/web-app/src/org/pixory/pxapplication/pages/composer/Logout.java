@@ -1,4 +1,4 @@
-// $Id: Logout.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+// $Id: Logout.java,v 1.2 2004/11/28 23:33:49 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -126,7 +126,7 @@ public class Logout extends ApplicationComposerPage
 				&& actionValue.equals( SHUTDOWN_OPTION_VALUE))
 			{
 				cycle_.activate( GOODBYE_PAGE_NAME);
-				PXApplication.getApplication().shutdown();
+				PXApplication.getApplication().shutdown(cycle_);
 			}
 		}
 	}

@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.2 2004/11/28 23:33:51 jpanico Exp $
+// $Id: PXApplication.java,v 1.3 2004/11/29 16:02:09 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -34,6 +34,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.multipart.DefaultMultipartDecoder;
 
 import org.pixory.pxfoundation.PXFilePath;
@@ -66,11 +67,13 @@ public class PXApplication extends PXApplicationServlet implements
 	private static final String BACKGROUND_THUMBNAILER_JOB_KEY = "backgroundThumbnailer";
 
 	private static final String NOTIFICATION_NAME_SHUTDOWN = "shutdown";
+	private static final String NOTIFICATION_NAME_STOP_ACCEPTING = "stop-accepting";
 
 	private PXApplicationConfiguration _configuration;
 	private PXFtpServer _ftpServer;
 	private final Map _jobs = Collections.synchronizedMap( new HashMap());
-
+	private HttpServletRequest _stopAfterRequest;
+	
 	/**
 	 * equivalent to PXApplicationServlet.getInstance, but properly typed
 	 */
@@ -284,18 +287,25 @@ public class PXApplication extends PXApplicationServlet implements
 		return (PXJob) _jobs.remove( key);
 	}
 
-	public void service(HttpServletRequest request, HttpServletResponse response)
+	public void service(HttpServletRequest request_, HttpServletResponse response_)
 		throws ServletException, IOException
 	{
-		String aRequestDescription = PXServletUtility.getRequestDescription( request);
+		String aRequestDescription = PXServletUtility.getRequestDescription( request_);
 
 		LOG.debug( "servicing request " + aRequestDescription);
 
 		this.checkBackgroundThumbnailer();
 
-		super.service( request, response);
+		super.service( request_, response_);
 
 		LOG.debug( "done servicing request " + aRequestDescription);
+		
+		if((_stopAfterRequest != null) && (_stopAfterRequest == request_))
+		{
+			LOG.debug("_stopAfterRequest matches current request");
+			
+			this.stop();
+		}
 	}
 
 	/**
@@ -327,15 +337,30 @@ public class PXApplication extends PXApplicationServlet implements
 	}
 
 	/**
-	 * The user wants to shut down pixory. So we send a shutdown notification,
-	 * which is picked up by the servlet container to stop the Jetty HTTP server.
+	 * The user wants to shut down standalone pixory. Shutdown is a two-stage proces.
+	 * In the first stage, the app server stops accepting connections, but will continue
+	 * to service already accepted requests. This allows the RequestCycle that is calling
+	 * this method to finish. This method also sets a flag that tells the main processing
+	 * loop to call the second stage of the shutdown after it has serviced the request in cycle_.  
 	 */
-	public void shutdown()
+	public void shutdown(IRequestCycle cycle_)
+	{		
+		_stopAfterRequest = cycle_.getRequestContext().getRequest();
+	}
+
+	private void stop()
 	{
+		LOG.debug("stopping application");
+		
+		PXObjectStore.getInstance().teardown();
+
+		this.getFtpServer().stopServer();
+		
 		SZNotification.Center defaultCenter = SZNotification.Center.defaultCenter();
 
 		if (defaultCenter != null)
 		{
+			// tell the ServletContainer shutdown
 			SZNotification notification = new SZNotification(
 				NOTIFICATION_NAME_SHUTDOWN,
 				null,
@@ -343,13 +368,8 @@ public class PXApplication extends PXApplicationServlet implements
 
 			defaultCenter.postNotification( notification);
 		}
-
-		PXObjectStore.getInstance().teardown();
-
-		this.getFtpServer().stopServer();
-
 	}
-
+	
 	public static class Context extends Object
 	{
 		public static boolean JETTY;

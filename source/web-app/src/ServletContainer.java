@@ -1,4 +1,4 @@
-// $Id: ServletContainer.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+// $Id: ServletContainer.java,v 1.2 2004/11/28 23:33:53 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -255,24 +255,27 @@ public class ServletContainer extends Object implements Observer
 
 	private void startServer() throws Exception
 	{
-		Server server = getServer();
-
-		if (server != null)
-		{
-			server.start();
-		}
+		this.getServer().start();
 	}
 
-	private void stopServer() throws Exception
+	private void stopServer()
 	{
-		Server server = getServer();
-
-		if (server != null)
+		LOG.info("stopping app server");
+		
+		try
 		{
-			server.stop();
+			this.getServer().stop(true);
+		}
+		catch (InterruptedException e)
+		{
+			LOG.debug(null, e);
+		}
+		catch (Exception e)
+		{
+			LOG.warn(null, e);
 		}
 	}
-
+	
 	/**
 	 * this is a hard termination; it goes through the motions of a graceful
 	 * stop, but then kills the VM for good measure; used in rare cases where
@@ -283,13 +286,7 @@ public class ServletContainer extends Object implements Observer
 	{
 		try
 		{
-			Server server = getServer();
-
-			if (server != null)
-			{
-				server.stop();
-			}
-
+			this.getServer().stop();
 			Thread.sleep( 7000);
 		}
 		catch (Exception e)
@@ -299,11 +296,6 @@ public class ServletContainer extends Object implements Observer
 		System.exit( 0);
 	}
 
-	/**
-	 * Register this instance of ServletContainer with SZNotification. We are
-	 * interested in receiving Server shutdown notifications.
-	 *  
-	 */
 	private void registerObserver()
 	{
 		Center defaultCenter = Center.defaultCenter();
@@ -314,14 +306,6 @@ public class ServletContainer extends Object implements Observer
 		}
 	}
 
-	/**
-	 * Implementation of the SZNotification.Observer interface. This method is
-	 * called when a notification occurs.
-	 * 
-	 * @param notification_
-	 *           the received notification
-	 *  
-	 */
 	public void notify(SZNotification notification_)
 	{
 		LOG.info( "received notification: " + notification_);
@@ -330,9 +314,9 @@ public class ServletContainer extends Object implements Observer
 		{
 			if (notification_.name().equals( NOTIFICATION_NAME_SHUTDOWN))
 			{
-				LOG.info( "received shutdown notification, starting shutdown thread");
+				LOG.info( "received shutdown notification");
 
-				new ShutdownThread().start();
+				this.stopServer();
 			}
 		}
 	}
@@ -517,27 +501,6 @@ public class ServletContainer extends Object implements Observer
 				}
 			}
 			return _isBrowserLaunchEnabled.booleanValue();
-		}
-	}
-
-	/**
-	 * Inner class used for stopping the Jetty server. This needs to be done in a
-	 * separate thread so that the current request cycle can finish.
-	 *  
-	 */
-	private class ShutdownThread extends Thread
-	{
-
-		public void run()
-		{
-			try
-			{
-				ServletContainer.this.stopServer();
-			}
-			catch (Throwable t)
-			{
-				LOG.error( null, t);
-			}
 		}
 	}
 
