@@ -6,8 +6,9 @@
 	<entry key="sharing-label">the following sharing with contacts is in effect</entry>
 	<entry key="no-sharing-label">there is no sharing with contacts in effect</entry>
 	
-	<entry key="album-label">album</entry>
-	<entry key="contact-label">contact</entry>
+	<entry key="album">album</entry>
+	<entry key="contact">contact</entry>
+	<entry key="date">date</entry>
 	
 </properties>
 

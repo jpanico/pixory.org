@@ -1,4 +1,4 @@
-// $Id: Sharing.java,v 1.6 2004/11/17 21:52:23 jpanico Exp $
+// $Id: Sharing.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -43,7 +43,7 @@ public class Sharing extends ApplicationComposerPage
 
 	private List _tableRows;
 	/**
-	 * this guy is pushed-pulled by the PXTable
+	 * this guy is pushed-pulled by the Table
 	 */
 	private PXShare _tableRow;
 
@@ -79,64 +79,64 @@ public class Sharing extends ApplicationComposerPage
 		_tableRow = tableRow;
 	}
 
-	public void selectAlbum(IRequestCycle cycle)
+	public void selectAlbum(IRequestCycle cycle_)
 	{
 		LOG.debug( "row: " + _tableRow);
 
-		PXAlbumFace anAlbumFace = _tableRow.getAlbum();
-		File anAlbumPath = anAlbumFace.getAlbumPath();
+		PXAlbumFace albumFace = _tableRow.getAlbum();
+		File albumPath = albumFace.getAlbumPath();
 
-		if (anAlbumPath != null)
+		if (albumPath != null)
 		{
-			PXFilePath aFilePath = new PXFilePath( anAlbumPath);
-			String aTargetPath = PXNavigator.getTargetPathForFilePath( aFilePath);
-			PXNavigator aNavigator = this.getNavigator();
+			PXFilePath filePath = new PXFilePath( albumPath);
+			String targetPath = PXNavigator.getTargetPathForFilePath( filePath);
+			PXNavigator navigator = this.getNavigator();
 
-			aNavigator.selectNodeAtPath( PXNavigationTree.PHOTOS_ROOT_NODE_NAME
+			navigator.selectNodeAtPath( PXNavigationTree.PHOTOS_ROOT_NODE_NAME
 				+ PXNavigationNode.PATH_SEPARATOR
 				+ PXNavigationTree.BYALBUM_NODE_NAME
 				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.SHARING_NODE_NAME, aTargetPath, cycle);
+				+ PXNavigationTree.SHARING_NODE_NAME, targetPath, cycle_);
 		}
 	}
 
-	public void selectContact(IRequestCycle cycle)
+	public void selectContact(IRequestCycle cycle_)
 	{
 		LOG.debug( "row: " + _tableRow);
-		PXIdentity aContact = _tableRow.getSharee();
-		String aContactName = aContact.getName();
+		PXIdentity contact = _tableRow.getSharee();
+		String contactName = contact.getName();
 
-		if (aContactName != null)
+		if (contactName != null)
 		{
-			String aNavigationPath = null;
-			String aTargetPath = null;
+			String navigationPath = null;
+			String targetPath = null;
 
-			if (aContact instanceof PXPerson)
+			if (contact instanceof PXPerson)
 			{
-				aNavigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
+				navigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
 					+ PXNavigationNode.PATH_SEPARATOR
 					+ PXNavigationTree.INDIVIDUALS_NODE_NAME
 					+ PXNavigationNode.PATH_SEPARATOR
 					+ PXNavigationTree.SHARING_NODE_NAME;
 
-				aTargetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-					+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
+				targetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
+					+ PXNavigator.TARGET_PATH_DELIMETER + contactName;
 			}
-			else if (aContact instanceof PXGroup)
+			else if (contact instanceof PXGroup)
 			{
-				aNavigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
+				navigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
 					+ PXNavigationNode.PATH_SEPARATOR
 					+ PXNavigationTree.GROUPS_NODE_NAME
 					+ PXNavigationNode.PATH_SEPARATOR
 					+ PXNavigationTree.SHARING_NODE_NAME;
 
-				aTargetPath = PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-					+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
+				targetPath = PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
+					+ PXNavigator.TARGET_PATH_DELIMETER + contactName;
 			}
 
-			PXNavigator aNavigator = this.getNavigator();
+			PXNavigator navigator = this.getNavigator();
 
-			aNavigator.selectNodeAtPath( aNavigationPath, aTargetPath, cycle);
+			navigator.selectNodeAtPath( navigationPath, targetPath, cycle_);
 		}
 	}
 

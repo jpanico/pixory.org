@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: Sharing.page,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+ $Id: Sharing.page,v 1.1 2004/11/23 04:10:20 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -27,6 +27,8 @@
   
 	<component id="pageDecorator" type="ComposerDecorator"/>
 	
+	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+	
 	<component id="hasShares" type="Conditional">
 		<binding name="condition" expression="hasShares"/>
 	</component>
@@ -35,23 +37,22 @@
 		<binding name="condition" expression="! hasShares"/>
 	</component>
 	
-	<component id="sharesTable" type="PXTable">
-		<binding name="rows" expression="tableRows"/>
+	<component id="sharesTable" type="contrib:Table">
+		<binding name="columns">
+            'album:album.displayName, contact:sharee.name, date:shareDate'
+		</binding>
+		<binding name="source" expression="tableRows"/>
 		<binding name="row" expression="tableRow"/>
+		<binding name="rowsClass" expression="beans.rowClass.next"/>
+		<static-binding name="pageSize" value="20"/>
+		<static-binding name="initialSortColumn" value="date"/>
+		<static-binding name="pagesClass" value="table_pages"/>
+		<static-binding name="valuesClass" value="value_cell"/>
 	</component>
 	
-	<component id="albumColumn" type="PXTableColumn">
-		<message-binding name="name" key="album-label"/>
-		<static-binding name="sortKey">album.displayName</static-binding>		
-		<static-binding name="headerCssClass">column_header</static-binding>		
-	</component>
-	
-	<component id="contactColumn" type="PXTableColumn">
-		<message-binding name="name" key="contact-label"/>
-		<static-binding name="sortKey">sharee.name</static-binding>		
-		<static-binding name="headerCssClass">column_header</static-binding>		
- 	</component>
-	
+	<component id="albumColumnValue" type="Block"/>
+	<component id="contactColumnValue" type="Block"/>
+
 	<component id="selectAlbumLink" type="ActionLink">
 		<binding name="listener" expression="listeners.selectAlbum"/>
 	</component>
