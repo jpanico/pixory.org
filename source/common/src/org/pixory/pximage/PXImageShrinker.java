@@ -1,4 +1,4 @@
-// $Id: PXImageShrinker.java,v 1.4 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXImageShrinker.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -55,24 +55,6 @@ public class PXImageShrinker extends Object
 	private static final int DEFAULT_INTERPOLATION_TYPE = AffineTransformOp.TYPE_BILINEAR;
 	/** we are willing to wait up to a minute for a buffer */
 	private static final long BUFFER_ACQUISITION_TIMEOUT = 60000;
-
-	private static final float NINTH = 1.0f / 9.0f;
-	private static final float[] BOX_MATRIX = {
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH,
-		NINTH };
-
-	private static final Kernel BOX_KERNEL = new Kernel( 3, 3, BOX_MATRIX);
-	private static final BufferedImageOp BOX_BLUR_OP = new ConvolveOp(
-		BOX_KERNEL,
-		ConvolveOp.EDGE_NO_OP,
-		null);
 
 	private static final float[] GAUSSIAN3_MATRIX = {
 		0.055f,

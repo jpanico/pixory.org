@@ -36,33 +36,33 @@ public class PXApplicationVirtualDirectory extends PXVirtualDirectory
 {
 	private static final Log LOG = LogFactory.getLog( PXApplicationVirtualDirectory.class);
 
-	protected File[] getFiles(String argument)
+	protected File[] getFiles(String argument_)
 	{
 		File[] getFiles = null;
-		File aCurrentDirectory = this.getCurrentDirectoryFile();
-		FileFilter anAlbumFilter = PXFileFilters.getPXAlbumFileFilter();
+		File currentDirectory = this.getCurrentDirectoryFile();
+		FileFilter albumFilter = PXFileFilters.getPXAlbumFileFilter();
 
-		if (anAlbumFilter.accept( aCurrentDirectory))
+		if (albumFilter.accept( currentDirectory))
 		{
 			// it's an album
-			FileFilter anImageFilter = PXFileFilters.getPXImageFileFilter();
+			FileFilter imageFilter = PXFileFilters.getPXImageFileFilter();
 
-			getFiles = aCurrentDirectory.listFiles( anImageFilter);
+			getFiles = currentDirectory.listFiles( imageFilter);
 		}
 		else
 		{
-			FileFilter aDirectoryFilter = PXFileFilters.getPXDirectoryFileFilter();
-			if (aDirectoryFilter.accept( aCurrentDirectory))
+			FileFilter directoryFilter = PXFileFilters.getPXDirectoryFileFilter();
+			if (directoryFilter.accept( currentDirectory))
 			{
 				// it's a 'directory'
-				List aFileList = new ArrayList();
-				File[] someDirectories = aCurrentDirectory.listFiles( aDirectoryFilter);
-				File[] someAlbums = aCurrentDirectory.listFiles( anAlbumFilter);
+				List fileList = new ArrayList();
+				File[] directories = currentDirectory.listFiles( directoryFilter);
+				File[] albums = currentDirectory.listFiles( albumFilter);
 
-				CollectionUtils.addAll( aFileList, someDirectories);
-				CollectionUtils.addAll( aFileList, someAlbums);
+				CollectionUtils.addAll( fileList, directories);
+				CollectionUtils.addAll( fileList, albums);
 
-				getFiles = (File[]) aFileList.toArray( new File[aFileList.size()]);
+				getFiles = (File[]) fileList.toArray( new File[fileList.size()]);
 			}
 		}
 		return getFiles;
