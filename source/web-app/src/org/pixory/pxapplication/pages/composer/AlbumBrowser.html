@@ -1,7 +1,7 @@
 <span jwcid="$content$">
 		
 	<span jwcid="$remove$">
-	 $Id: AlbumBrowser.html,v 1.2 2004/11/16 15:29:39 jpanico Exp $
+	 $Id: AlbumBrowser.html,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 	
 	 Pixory - the personal image server
 	 Copyright 2004 Joe Panico
@@ -24,29 +24,24 @@
 	
 		<table class="browser_table">
 			<tr>
-				<td class="user_block_cell">
+				<td class="display_table_content_cell"> 
 					<span jwcid="ftpPageLink">ftp</span>
-				</td>
-			</tr>
-			<tr>
-				<td> 
-					<table class="row_table">
-						<span jwcid="rowIterator">
-								<td class="icon_cell">
-									<a jwcid="selectRow0">
-										<span jwcid="insertRowIcon"/>
-									</a>
-								</td>
-								<td class="label_cell">
-									<a jwcid="selectRow1">
-										<span jwcid="insertRowLabel"/>
-									</a>
-								</td>
-								<td class="empty_cell">
-									&nbsp;
-								</td>
+					
+					<span jwcid="rowTable" class="display_table">
+						
+						<span jwcid="typeColumnValue" >
+							<span jwcid="selectIcon">
+								<span jwcid="rowIcon"/>
+							</span>
 						</span>
-					</table>
+						
+						<span jwcid="nameColumnValue">
+							<span jwcid="selectName">
+								<span jwcid="rowName" />
+							</span>
+						</span>
+					
+					</span> 					
 				</td>
 			</tr>
 		</table>

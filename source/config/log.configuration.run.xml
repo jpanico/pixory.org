@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
- $Id: log.configuration.run.xml,v 1.5 2004/12/17 21:12:28 jpanico Exp $
+ $Id: log.configuration.run.xml,v 1.6 2004/12/18 22:18:15 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -30,7 +30,7 @@
 	</appender>
 
 	<category name="org.pixory" additivity="false">
-		<priority value="info" />
+		<priority value="debug" />
 		<appender-ref ref="stdout" />
 	</category>
 	

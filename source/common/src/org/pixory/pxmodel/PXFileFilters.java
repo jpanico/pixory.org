@@ -1,4 +1,4 @@
-// $Id: PXFileFilters.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXFileFilters.java,v 1.2 2004/12/20 16:38:11 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -166,6 +166,11 @@ public class PXFileFilters extends Object
 		return isAlbum;
 	}
 
+	public static boolean isAlbum(File file_)
+	{
+		return getPXAlbumFileFilter().accept( file_);
+	}
+	
 	public static boolean isNode(File file_)
 	{
 		return getPXNodeFileFilter().accept( file_);

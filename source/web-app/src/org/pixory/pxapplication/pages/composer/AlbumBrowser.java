@@ -1,4 +1,4 @@
-// $Id: AlbumBrowser.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: AlbumBrowser.java,v 1.2 2004/12/02 15:53:28 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -18,15 +18,21 @@
 
 package org.pixory.pxapplication.pages.composer;
 
+import java.io.File;
 import java.io.FileFilter;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IAsset;
 import org.apache.tapestry.IRequestCycle;
-import org.apache.tapestry.bean.EvenOdd;
+import org.apache.tapestry.contrib.table.model.ITableColumn;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXFilePath;
 import org.pixory.pxfoundation.PXPathUtility;
@@ -38,28 +44,49 @@ import org.pixory.pxapplication.PXNavigationNode;
 import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
-public class AlbumBrowser extends ApplicationComposerPage
+public class AlbumBrowser extends ApplicationComposerPage implements
+	PageRenderListener
 {
+	private static final String ALBUM_ICON_ASSET_NAME = "albumIcon";
+	private static final String DIRECTORY_ICON_ASSET_NAME = "folderIcon";
+	
+	private static final String TYPE_COLUMN_NAME = "type";
+	private static final String NAME_COLUMN_NAME = "name";
+	
+	/**
+	 * css classes
+	 */
+	private static final String ICON_CELL_CLASS = "icon_cell";
+	private static final String NAME_CELL_CLASS = "name_cell";
+	
 	private static final Log LOG = LogFactory.getLog( AlbumBrowser.class);
-
-	private static final String EVENODD_BEAN_NAME = "rowClass";
 
 	private PXFilePath _currentFilePath;
 	private List _rows;
 	/**
-	 * this value is pushed and pulled by the row Iterator
+	 * pushed and pulled by the Table
 	 */
 	private Row _row;
+	/**
+	 * currently rendering column, pushed by the Table
+	 */
+	private ITableColumn _column;
 
-	protected void firePageBeginRender()
+	public void pageBeginRender(PageEvent event)
 	{
+	}
+
+	/**
+	 * a PageRenderListener method
+	 * 
+	 * this happens after a rewind
+	 */
+	public void pageEndRender(PageEvent event)
+	{
+		LOG.debug("pageEndRender");
+		
 		_currentFilePath = null;
 		_rows = null;
-		// reset the evenOdd so that we are always starting at
-		// same place
-		this.resetEvenOdd();
-
-		super.firePageBeginRender();
 	}
 
 	private PXFilePath getCurrentFilePath()
@@ -109,54 +136,28 @@ public class AlbumBrowser extends ApplicationComposerPage
 	}
 
 	/**
-	 * 
 	 * @return a Lis of Row
 	 */
 	public List getRows()
 	{
-
 		if (_rows == null)
 		{
-			_rows = new ArrayList();
+			PXFilePath currentPath = this.getCurrentFilePath();
 
-			PXComposerVisit aVisit = (PXComposerVisit) this.getVisit();
-			PXFilePath aFilePath = aVisit.getCurrentPathUnderAlbums();
-
-			if (aFilePath != null)
+			if (currentPath != null)
 			{
-				FileFilter aFolderFileFilter = null;
-
-				if (!aFilePath.isRoot())
+				File currentDirectory = currentPath.getFile();
+				File[] displayFiles = currentDirectory.listFiles( PXFileFilters.getPXNodeFileFilter());
+				
+				if(displayFiles != null)
 				{
-					aFolderFileFilter = PXFileFilters.getPXDirectoryFileFilter();
-				}
-
-				String[] someFolderNames = aFilePath.listFileNames( aFolderFileFilter);
-				if (someFolderNames != null)
-				{
-					IAsset aFolderIcon = this.getAsset( "folderIcon");
-					for (int i = 0; i < someFolderNames.length; i++)
+					_rows = new ArrayList(displayFiles.length);
+					
+					for(int i=0;i<displayFiles.length;i++)
 					{
-						Row aRow = new Row( someFolderNames[i], aFolderIcon);
-						_rows.add( aRow);
-					}
-				}
-
-				FileFilter anAlbumFileFilter = PXFileFilters.getPXNoneFileFilter();
-
-				if (!aFilePath.isRoot())
-				{
-					anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
-				}
-
-				String[] someAlbumNames = aFilePath.listFileNames( anAlbumFileFilter);
-				if (someAlbumNames != null)
-				{
-					IAsset anAlbumIcon = this.getAsset( "albumIcon");
-					for (int i = 0; i < someAlbumNames.length; i++)
-					{
-						Row aRow = new Row( someAlbumNames[i], anAlbumIcon);
-						_rows.add( aRow);
+						Row row = new Row( displayFiles[i]);
+						
+						_rows.add(row);
 					}
 				}
 			}
@@ -175,6 +176,40 @@ public class AlbumBrowser extends ApplicationComposerPage
 		_row = row;
 	}
 
+	public ITableColumn getColumn()
+	{
+		return _column;
+	}
+	
+	public void setColumn(ITableColumn column_)
+	{
+		_column = column_;
+	}
+	
+	/**
+	 * @return the CSS class that should be applied to the currently rendering
+	 * Table cell (value)
+	 */
+	public String getValueCellClass()
+	{
+		String getValueCellClass = null;
+		ITableColumn currentColumn = this.getColumn();
+		
+		if( currentColumn != null)
+		{
+			String currentColumnName = currentColumn.getColumnName();
+			if( TYPE_COLUMN_NAME.equals( currentColumnName))
+			{
+				getValueCellClass = ICON_CELL_CLASS;
+			}
+			else if( NAME_COLUMN_NAME.equals( currentColumnName))
+			{
+				getValueCellClass = NAME_CELL_CLASS;
+			}
+		}
+		return getValueCellClass;
+	}
+	
 	public String getFtpUrl()
 	{
 		String getFtpUrl = ApplicationComposerPage.getFtpUrlForCurrentAlbum( this.getRequestCycle());
@@ -182,15 +217,6 @@ public class AlbumBrowser extends ApplicationComposerPage
 		LOG.debug( "url: " + getFtpUrl);
 
 		return getFtpUrl;
-	}
-
-	private void resetEvenOdd()
-	{
-		EvenOdd aBean = (EvenOdd) this.getBeans().getBean( EVENODD_BEAN_NAME);
-		if (aBean != null)
-		{
-			aBean.setEven( true);
-		}
 	}
 
 	/**
@@ -240,25 +266,176 @@ public class AlbumBrowser extends ApplicationComposerPage
 		super.detach();
 	}
 
-	public static class Row
+	public class Row extends Object implements Comparable
 	{
-		private String _label;
-		private IAsset _icon;
+		private RowType _type;
+		private File _file;
 
-		public Row(String label, IAsset icon)
+		public Row(File file_)
 		{
-			_label = label;
-			_icon = icon;
+			_file = file_;
 		}
-
+		
+		public RowType getType()
+		{
+			if( (_type == null) && (_file != null) )
+			{
+				if( PXFileFilters.isDirectory( _file))
+				{
+					_type = RowType.DIRECTORY;
+				}
+				else if( PXFileFilters.isAlbum(_file))
+				{
+					_type = RowType.ALBUM;
+				}
+			}
+			return _type;
+		}
+		
 		public String getLabel()
 		{
-			return _label;
+			String getLabel = null;
+			
+			if( _file != null)
+			{
+				getLabel = _file.getName();
+			}
+			return getLabel;
 		}
 
 		public IAsset getIcon()
 		{
-			return _icon;
+			IAsset getIcon = null;
+			RowType type = this.getType();
+			
+			LOG.debug("type: " + type);
+			
+			if( type == RowType.DIRECTORY )
+			{
+				getIcon = AlbumBrowser.this.getAsset( DIRECTORY_ICON_ASSET_NAME);				
+			}
+			else if( type == RowType.ALBUM )
+			{
+				getIcon = AlbumBrowser.this.getAsset( ALBUM_ICON_ASSET_NAME);								
+			}
+			LOG.debug("getIcon: " + getIcon);
+			
+			return getIcon;
+		}
+		
+		public boolean equals(Object target_)
+		{
+			boolean equals = false;
+
+			if (target_ instanceof Row)
+			{
+				Row targetRow = (Row) target_;
+				EqualsBuilder builder = new EqualsBuilder();
+
+				builder.append( _file, targetRow._file);
+
+				equals = builder.isEquals();
+			}
+			return equals;
+		}
+		
+		public int hashCode()
+		{
+			HashCodeBuilder builder = new HashCodeBuilder( 23, 43);
+
+			builder.append( _file);
+
+			return builder.toHashCode();
+		}
+
+		public String toString()
+		{
+			ToStringBuilder builder = new ToStringBuilder( this);
+
+			builder.append( "file", _file);
+
+			return builder.toString();
+		}
+
+		public int compareTo(Object target_)
+		{
+			int compareTo = 0;
+			Row targetRow = (Row)target_;
+			RowType thisType = this.getType();
+			RowType targetType = targetRow.getType();
+			
+			compareTo = thisType.compareTo(targetType);
+			if( compareTo == 0)
+			{				
+				compareTo = _file.compareTo(targetRow._file);
+			}
+			return compareTo;
+		}
+		
+	}
+	
+	private static class RowType extends Object implements Comparable
+	{
+		private static final RowType DIRECTORY = new RowType("directory", (byte)0);
+		private static final RowType ALBUM = new RowType("album", (byte)1);
+		
+		private String _description;
+		private byte _ordinator;
+		
+		private RowType(String description_, byte ordinator_ )
+		{
+			_description = description_;
+			_ordinator = ordinator_;
+		}
+		
+		public boolean equals(Object target_)
+		{
+			boolean equals = false;
+
+			if (target_ instanceof RowType)
+			{
+				RowType targetType = (RowType) target_;
+				EqualsBuilder builder = new EqualsBuilder();
+
+				builder.append( _ordinator, targetType._ordinator);
+
+				equals = builder.isEquals();
+			}
+			return equals;
+		}
+		
+		public int hashCode()
+		{
+			HashCodeBuilder builder = new HashCodeBuilder( 29, 51);
+
+			builder.append( _ordinator);
+
+			return builder.toHashCode();
+		}
+
+		public String toString()
+		{
+			ToStringBuilder builder = new ToStringBuilder( this);
+
+			builder.append( "description", _description);
+
+			return builder.toString();
+		}
+		
+		public int compareTo(Object target_)
+		{
+			int compareTo = 0;
+			RowType targetType = (RowType)target_;
+			
+			if( _ordinator < targetType._ordinator  )
+			{
+				compareTo = -1;
+			}
+			else if( _ordinator > targetType._ordinator )
+			{
+				compareTo = 1;
+			}
+			return compareTo;
 		}
 	}
 }

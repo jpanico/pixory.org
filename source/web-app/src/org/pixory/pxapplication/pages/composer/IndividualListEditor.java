@@ -1,4 +1,4 @@
-// $Id: IndividualListEditor.java,v 1.3 2004/12/24 03:50:46 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.4 2004/12/27 20:16:32 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -29,7 +29,6 @@ import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.event.PageEvent;
 import org.apache.tapestry.event.PageRenderListener;
 
-import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
@@ -71,11 +70,11 @@ public class IndividualListEditor extends ApplicationComposerFormPage implements
 		{
 			LOG.info("generating rows");
 			
-			PXPerson aUser = this.getUser();
+			PXPerson user = this.getUser();
 
-			if (aUser != null)
+			if (user != null)
 			{
-				_rows = aUser.getPersonContacts();
+				_rows = user.getPersonContacts();
 			}
 		}
 		return _rows;
@@ -89,24 +88,6 @@ public class IndividualListEditor extends ApplicationComposerFormPage implements
 	public void setRow(PXIdentity row)
 	{
 		_row = row;
-	}
-
-	public String getContactDescription()
-	{
-		String getContactDescription = null;
-		
-		if( _row != null)
-		{
-			if( _row instanceof PXPerson)
-			{
-				getContactDescription = ((PXPerson)_row).getPrimaryAddressString();
-			}
-			else if( _row instanceof PXGroup)
-			{
-				getContactDescription = Integer.toString( ((PXGroup)_row).getMemberCount() );
-			}
-		}
-		return getContactDescription;
 	}
 	
 	/**

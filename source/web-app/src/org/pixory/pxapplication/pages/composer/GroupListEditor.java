@@ -1,4 +1,4 @@
-// $Id: GroupListEditor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: GroupListEditor.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -18,9 +18,6 @@
 
 package org.pixory.pxapplication.pages.composer;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 import java.util.Set;
 
 import net.sf.hibernate.Session;
@@ -29,9 +26,8 @@ import net.sf.hibernate.Transaction;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
-import org.apache.tapestry.bean.EvenOdd;
-
-import org.pixory.pxfoundation.SZKeyValue;
+import org.apache.tapestry.event.PageEvent;
+import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXObjectStore;
@@ -41,52 +37,44 @@ import org.pixory.pxapplication.PXNavigationNode;
 import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
-public class GroupListEditor extends ApplicationComposerFormPage
+public class GroupListEditor extends ApplicationComposerFormPage implements
+	PageRenderListener
 {
 	private static final Log LOG = LogFactory.getLog( GroupListEditor.class);
 
 	private static final String NEW_KEY = "new-label";
-	private static final String EVENODD_BEAN_NAME = "rowClass";
-	private static final SZKeyValue.Comparator NAME_COMPARATOR = new SZKeyValue.Comparator(
-		"name",
-		false);
 
-	private List _rows;
+	private Set _rows;
 	private PXGroup _row;
 
-	protected void firePageBeginRender()
+   
+	public void pageBeginRender(PageEvent event)
 	{
-		// reset the evenOdd so that we are always starting at
-		// same place
-		this.resetEvenOdd();
-
-		super.firePageBeginRender();
 	}
 
 	/**
+	 * a PageRenderListener method
+	 * 
 	 * this happens after a rewind
 	 */
-	public void endPageRender()
+	public void pageEndRender(PageEvent event)
 	{
+		LOG.debug("pageEndRender");
+		
 		_rows = null;
-
-		super.endPageRender();
 	}
 
-	public List getRows()
+	public Set getRows()
 	{
 		if (_rows == null)
 		{
-			PXPerson aUser = this.getUser();
+			LOG.info("generating rows");
+			
+			PXPerson user = this.getUser();
 
-			if (aUser != null)
+			if (user != null)
 			{
-				Set someRows = aUser.getGroupContacts();
-				if (someRows != null)
-				{
-					_rows = new ArrayList( someRows);
-					Collections.sort( _rows, NAME_COMPARATOR);
-				}
+				_rows = user.getGroupContacts();
 			}
 		}
 		return _rows;
@@ -175,15 +163,6 @@ public class GroupListEditor extends ApplicationComposerFormPage
 	 */
 	public void submitForm(IRequestCycle cycle)
 	{
-	}
-
-	private void resetEvenOdd()
-	{
-		EvenOdd aBean = (EvenOdd) this.getBeans().getBean( EVENODD_BEAN_NAME);
-		if (aBean != null)
-		{
-			aBean.setEven( true);
-		}
 	}
 
 	public void detach()

@@ -1,5 +1,5 @@
 /*
- $Id: PXApplicationComposer.css,v 1.3 2004/12/24 03:50:46 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.4 2004/12/27 20:16:34 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -108,17 +108,13 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 .path_bar_table path_element {font-size: smaller;  }
 .path_bar_table .selected_path_element {font-weight: bold;  }
 
-.browser_table { border: none; width: 100%;  margin-top: 0px; margin-bottom: auto; padding: 0px; }
-.browser_table .path_cell { width: 100%; text-align: left; border: 1px solid black; background-color: #fffffb; }
-.browser_table .path_table { margin-left: 0px; margin-right: auto; }
-
 /* AlbumBrowser only */
-.browser_table .user_block_cell { width: 100%; text-align: left; border: 1px solid black; font-size: xx-small; padding: 3px; }
-.browser_table .row_table { width: 100%; border: none; border-collapse: collapse; text-align: left; }
-	/* this applies to the tr elements */
-.browser_table .row_table .even { background-color: #ccb; }
-.browser_table .row_table .icon_cell { border: none; width: 1px; padding: 3px 5px 3px 2px; white-space: nowrap;}
-.browser_table .row_table .label_cell { border: none; padding: 3px 5px 3px 2px; white-space: nowrap;}
+.browser_table { border: none; width: 100%;  margin-top: 0px; margin-bottom: auto; padding: 0px; }
+/* column headers */
+.display_table .typeColumnHeader { text-align: center; border: 1px solid black; width: 10% }
+.display_table .nameColumnHeader { text-align: center; border: 1px solid black; width: 90% }
+.display_table .icon_cell { border: none; text-align: right; padding: 3px 5px 3px 0px; white-space: nowrap;}
+.display_table .name_cell { border: none; text-align: left; padding: 3px 0px 3px 5px; white-space: nowrap;}
 
 /* header that appears on Lightbox, AlbumPageEditor, PhotoInfoEditor, etc. */
 .header { border: 1px solid black; width: 100%; text-align: left; margin-top: 0px; margin-bottom: auto; color: #606091; background-color: #fffffb; font-size: xx-small; border-collapse: collapse; padding: 0px; }
@@ -197,7 +193,7 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 .display_table .contactColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 40% }
 .display_table .dateColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 20% }
 
-/* IndividualListEditor */
+/* IndividualListEditor, GroupsListEditor */
 .display_table .contactNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
 .display_table .contactDescriptionColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
 .display_table .buttonColumnHeader {  text-align: center; border: none; width: 6% }
