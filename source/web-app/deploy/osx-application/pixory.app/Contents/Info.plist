@@ -33,35 +33,33 @@
 		<key>ClassPath</key>
 			<array>
 			<string>$JAVAROOT/pixory.jar</string>
+			<string>$JAVAROOT/lib/pxcommon.jar</string>
 			<string>$JAVAROOT/lib/activation-1.0.1.jar</string>
-			<string>$JAVAROOT/lib/castor-0.9.4.3-xml.jar</string>
-			<string>$JAVAROOT/lib/cglib.jar</string>
-			<string>$JAVAROOT/lib/commons-beanutils.jar</string>
-			<string>$JAVAROOT/lib/commons-collections.jar</string>
-			<string>$JAVAROOT/lib/commons-fileupload-1.0-beta-1.jar</string>
-			<string>$JAVAROOT/lib/commons-lang.jar</string>
-			<string>$JAVAROOT/lib/commons-logging.jar</string>
-			<string>$JAVAROOT/lib/dom4j.jar</string>
-			<string>$JAVAROOT/lib/hibernate2.jar</string>
-			<string>$JAVAROOT/lib/hsqldb-1.7.1.jar</string>
-			<string>$JAVAROOT/lib/hsqldb-plugin.jar</string>
 			<string>$JAVAROOT/lib/jakarta-oro-2.0.6.jar</string>
 			<string>$JAVAROOT/lib/jetty-4.1.1.jar</string>
-			<string>$JAVAROOT/lib/lizard.jar</string>
-			<string>$JAVAROOT/lib/log4j-1.2.7.jar</string>
 			<string>$JAVAROOT/lib/mail-1.2.jar</string>
-			<string>$JAVAROOT/lib/net.sf.tapestry-2.3.jar</string>
-			<string>$JAVAROOT/lib/odmg.jar</string>
-			<string>$JAVAROOT/lib/ognl-2.3.3.jar</string>
-			<string>$JAVAROOT/lib/pxfoundation.jar</string>
-			<string>$JAVAROOT/lib/pxftp.jar</string>
-			<string>$JAVAROOT/lib/pximage.jar</string>
-			<string>$JAVAROOT/lib/pxjetty.jar</string>
-			<string>$JAVAROOT/lib/pxmodel.jar</string>
-			<string>$JAVAROOT/lib/pxnet.jar</string>
-			<string>$JAVAROOT/lib/pxtapestry.jar</string>
 			<string>$JAVAROOT/lib/servlet-2.3.jar</string>
+			<string>$JAVAROOT/lib/castor-0.9.4.3-xml.jar</string>
 			<string>$JAVAROOT/lib/xmlserializer.jar</string>
+			<string>$JAVAROOT/lib/hsqldb-1.7.1.jar</string>
+			<string>$JAVAROOT/lib/hibernate-2.1.2.jar</string>
+			<string>$JAVAROOT/lib/odmg-3.0.jar</string>
+			<string>$JAVAROOT/lib/dom4j-1.4.jar</string>
+			<string>$JAVAROOT/lib/cglib-2.0-rc2.jar</string>
+			<string>$JAVAROOT/lib/jta.jar</string>
+			<string>$JAVAROOT/lib/ognl-2.6.3.jar</string>
+			<string>$JAVAROOT/lib/commons-digester-1.5.jar</string>
+			<string>$JAVAROOT/lib/commons-fileupload-1.0.jar</string>
+			<string>$JAVAROOT/lib/javassist-2.5.1.jar</string>
+			<string>$JAVAROOT/lib/bsf-2.3.0.jar</string>
+			<string>$JAVAROOT/lib/commons-codec-1.2.jar</string>
+			<string>$JAVAROOT/lib/commons-beanutils-1.6.1.jar</string>
+			<string>$JAVAROOT/lib/tapestry-3.0.jar</string>
+			<string>$JAVAROOT/lib/commons-lang-2.0.jar</string>
+			<string>$JAVAROOT/lib/log4j-1.2.9.jar</string>
+			<string>$JAVAROOT/lib/commons-logging-1.0.4.jar</string>
+			<string>$JAVAROOT/lib/commons-collections-3.1.jar</string>
+			<string>$JAVAROOT/lib/ant-zip.jar</string>
 			<!-- classpath to the NSWorkSpace for BrowserLauncher -->
 			<string>/System/Library/Java</string>
 			</array>
