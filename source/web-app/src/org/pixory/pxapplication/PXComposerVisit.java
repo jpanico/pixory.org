@@ -1,4 +1,4 @@
-// $Id: PXComposerVisit.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXComposerVisit.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -20,7 +20,6 @@ package org.pixory.pxapplication;
 
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.logging.Log;
@@ -202,15 +201,7 @@ public class PXComposerVisit extends PXApplicationVisit implements
 	 */
 	public PXFilePath getCurrentPathUnderAlbums()
 	{
-		PXFilePath getCurrent = null;
-		PXNavigator aNavigator = this.getNavigator();
-		List someTargetPathElements = aNavigator.getCurrentTargetPathElements();
-
-		if (someTargetPathElements != null)
-		{
-			getCurrent = PXNavigator.getFilePathForTargetPath( someTargetPathElements);
-		}
-		return getCurrent;
+		return this.getNavigator().getPathUnderImageRoot();
 	}
 
 	/**

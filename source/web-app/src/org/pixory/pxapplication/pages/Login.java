@@ -1,4 +1,4 @@
-// $Id: Login.java,v 1.7 2004/11/17 21:52:23 jpanico Exp $
+// $Id: Login.java,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -23,17 +23,13 @@ import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.callback.ICallback;
 import org.apache.tapestry.valid.ValidationDelegate;
 
-import org.pixory.pxfoundation.PXFilePath;
-
 import org.pixory.pxtapestry.PXRequestCycleUtility;
 
-import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationEngine;
 import org.pixory.pxapplication.PXApplicationVisit;
 import org.pixory.pxapplication.PXComposerVisit;
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
+import org.pixory.pxapplication.PXSubject;
 
 /**
  * N.B. try to avoid instantiating Visit object until after successful login
@@ -112,14 +108,9 @@ public class Login extends ApplicationPage implements ApplicationFormPage
 			else if (visit instanceof PXComposerVisit)
 			{
 				PXComposerVisit composerVisit = (PXComposerVisit) visit;
-				String navigationStartPath = PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.BYALBUM_NODE_NAME;
-				PXFilePath imageRootPath = PXApplication.getApplication().getConfiguration().getImageRoot();
-				String targePath = PXNavigator.getTargetPathForFilePath( imageRootPath);
 				PXNavigator navigator = composerVisit.getNavigator();
-
-				navigator.selectNodeAtPath( navigationStartPath, targePath, cycle_);
+				
+				navigator.selectArea(PXSubject.PHOTO_AREA, cycle_);
 			}
 			else
 			{

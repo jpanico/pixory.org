@@ -1,4 +1,4 @@
-// $Id: PXAlbumContent.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXAlbumContent.java,v 1.2 2004/11/29 16:02:08 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -191,15 +191,15 @@ public final class PXAlbumContent extends PhotoAlbum implements PXAlbum
 	 * N.B. this is the only valid way to get an album-- do not use the
 	 * constructor
 	 */
-	static PXAlbumContent albumAtPath(File albumPath) throws PXAlbumException
+	static PXAlbumContent albumAtPath(File albumPath_) throws PXAlbumException
 	{
 		PXAlbumContent albumAtPath = null;
 
-		if (albumPath != null)
+		if (albumPath_ != null)
 		{
-			if (isValidAlbumPath( albumPath))
+			if (isValidAlbumPath( albumPath_))
 			{
-				File aMetaFile = albumMetaFileForAlbumPath( albumPath);
+				File aMetaFile = albumMetaFileForAlbumPath( albumPath_);
 				if (aMetaFile != null)
 				{
 					albumAtPath = albumFromMetaFile( aMetaFile);
@@ -209,13 +209,13 @@ public final class PXAlbumContent extends PhotoAlbum implements PXAlbum
 					albumAtPath = new PXAlbumContent();
 				}
 
-				albumAtPath.setAlbumPath( albumPath);
+				albumAtPath.setAlbumPath( albumPath_);
 				albumAtPath.ensureSynchronized();
 			}
 			else
 			{
 				IllegalArgumentException aBaseException = new IllegalArgumentException(
-					albumPath + " is not a valid album path");
+					albumPath_ + " is not a valid album path");
 				throw new PXAlbumException( aBaseException);
 			}
 		}
@@ -250,20 +250,17 @@ public final class PXAlbumContent extends PhotoAlbum implements PXAlbum
 		return albumPath;
 	}
 
-	private static boolean isValidAlbumPath(File path)
+	private static boolean isValidAlbumPath(File path_)
 	{
 		boolean isValidAlbumPath = false;
 
-		if (path != null)
+		if (path_ != null)
 		{
-			FileFilter anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
+			FileFilter nodeFileFilter = PXFileFilters.getPXNodeFileFilter();
 
-			if (anAlbumFileFilter != null)
+			if (nodeFileFilter.accept( path_))
 			{
-				if (anAlbumFileFilter.accept( path))
-				{
-					isValidAlbumPath = true;
-				}
+				isValidAlbumPath = true;
 			}
 		}
 		return isValidAlbumPath;

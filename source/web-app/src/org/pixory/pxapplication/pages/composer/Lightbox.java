@@ -1,4 +1,4 @@
-// $Id: Lightbox.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
+// $Id: Lightbox.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -23,7 +23,7 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 
-import org.pixory.pxfoundation.PXPathUtility;
+import org.pixory.pxfoundation.PXFilePath;
 
 import org.pixory.pximage.PXImage;
 
@@ -34,8 +34,6 @@ import org.pixory.pxmodel.types.PageOrdering;
 
 import org.pixory.pxapplication.PXApplicationConstants;
 import org.pixory.pxapplication.PXComposerVisit;
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.pages.viewer.AlbumPage;
 import org.pixory.pxapplication.pages.viewer.ViewerAlbumPage;
@@ -314,47 +312,44 @@ public class Lightbox extends EditorComposerPage
 	/**
 	 * an action method
 	 */
-	public void selectPageText(IRequestCycle cycle)
+	public void selectPageText(IRequestCycle cycle_)
 	{
-		PXPhoto aPhoto = this.getCurrentPhoto();
-		String aPhotoName = aPhoto.getName();
-		PXNavigator aNavigator = this.getNavigator();
-		String anAlbumPath = aNavigator.getCurrentTargetPath();
-		String aPhotoPath = PXPathUtility.pathByAppendingPathComponent(
-			anAlbumPath,
-			aPhotoName,
-			PXNavigator.TARGET_PATH_DELIMETER);
-
-		aNavigator.selectNodeAtPath( PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR + PXNavigationTree.BYALBUM_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR
-			+ PXNavigationTree.LIGHTBOX_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR
-			+ PXNavigationTree.PAGE_TEXT_NODE_NAME, aPhotoPath, cycle);
+		PXFilePath newPath = this.getSelectedPath();
+		PXNavigator navigator = this.getNavigator();
+		
+		navigator.selectSubjectAndPage(newPath,"AlbumPageEditor", cycle_ );
 	}
 
 	/**
 	 * an action method
 	 */
-	public void selectPhotoInfo(IRequestCycle cycle)
+	public void selectPhotoInfo(IRequestCycle cycle_)
 	{
-		PXPhoto aPhoto = this.getCurrentPhoto();
-		String aPhotoName = aPhoto.getName();
-		PXNavigator aNavigator = this.getNavigator();
-		String anAlbumPath = aNavigator.getCurrentTargetPath();
-		String aPhotoPath = PXPathUtility.pathByAppendingPathComponent(
-			anAlbumPath,
-			aPhotoName,
-			PXNavigator.TARGET_PATH_DELIMETER);
-
-		aNavigator.selectNodeAtPath( PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR + PXNavigationTree.BYALBUM_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR
-			+ PXNavigationTree.LIGHTBOX_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR
-			+ PXNavigationTree.PHOTO_INFO_NODE_NAME, aPhotoPath, cycle);
+		PXFilePath newPath = this.getSelectedPath();
+		PXNavigator navigator = this.getNavigator();
+		
+		navigator.selectSubjectAndPage(newPath,"PhotoInfoEditor", cycle_ );
 	}
+	
+	private PXFilePath getSelectedPath()
+	{
+		PXFilePath getSelectedPath = null;
+		PXPhoto selectedPhoto = this.getCurrentPhoto();
 
+		LOG.debug( "seletedPhoto: " + selectedPhoto);
+
+		if (selectedPhoto != null)
+		{
+			String selectedPhotoName = selectedPhoto.getName();
+			PXFilePath currentPath = this.getAlbumFilePath();
+
+			getSelectedPath = currentPath.pathByAppendingPathElement( selectedPhotoName);
+		}
+
+		LOG.debug( "getSelectedPath: " + getSelectedPath);
+		return getSelectedPath;
+	}
+	
 	public void detach()
 	{
 		_startIndex = -1;

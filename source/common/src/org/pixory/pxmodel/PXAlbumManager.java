@@ -1,4 +1,4 @@
-// $Id: PXAlbumManager.java,v 1.2 2004/12/02 15:53:30 jpanico Exp $
+// $Id: PXAlbumManager.java,v 1.3 2004/12/20 03:55:02 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -494,27 +494,27 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		return lockAlbumContent;
 	}
 
-	public PXAlbumContent lockAlbumContentAtPath(File albumPath)
+	public PXAlbumContent lockAlbumContentAtPath(File albumPath_)
 	{
 		PXAlbumContent lockAlbumContent = null;
 
-		if (albumPath != null)
+		if (albumPath_ != null)
 		{
 			try
 			{
-				if (_albumLocks.lock( albumPath, LOCK_TIMEOUT))
+				if (_albumLocks.lock( albumPath_, LOCK_TIMEOUT))
 				{
 					synchronized (_albumCache)
 					{
-						LOG.debug( "locked album at path: " + albumPath);
+						LOG.debug( "locked album at path: " + albumPath_);
 
-						lockAlbumContent = (PXAlbumContent) _albumCache.get( albumPath);
+						lockAlbumContent = (PXAlbumContent) _albumCache.get( albumPath_);
 
 						if (lockAlbumContent == null)
 						{
 							try
 							{
-								lockAlbumContent = PXAlbumContent.albumAtPath( albumPath);
+								lockAlbumContent = PXAlbumContent.albumAtPath( albumPath_);
 							}
 							catch (Exception anException)
 							{
@@ -524,30 +524,30 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 							if (lockAlbumContent != null)
 							{
 								LOG.debug( "created albumContent for path: "
-									+ albumPath);
-								_albumCache.put( albumPath, lockAlbumContent);
+									+ albumPath_);
+								_albumCache.put( albumPath_, lockAlbumContent);
 							}
 							else
 							{
 								LOG.warn( "could not create Album for path: "
-									+ albumPath);
+									+ albumPath_);
 							}
 						}
 						else
 						{
-							LOG.debug( "cached album found for path: " + albumPath);
+							LOG.debug( "cached album found for path: " + albumPath_);
 							lockAlbumContent.ensureSynchronized();
 						}
 					}
 
 					if (lockAlbumContent == null)
 					{
-						_albumLocks.unlock( albumPath);
+						_albumLocks.unlock( albumPath_);
 					}
 				}
 				else
 				{
-					LOG.warn( "could not acquire lock on albumPath: " + albumPath);
+					LOG.warn( "could not acquire lock on albumPath: " + albumPath_);
 				}
 			}
 			catch (Exception anException)

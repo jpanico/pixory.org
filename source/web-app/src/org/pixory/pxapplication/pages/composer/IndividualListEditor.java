@@ -1,4 +1,4 @@
-// $Id: IndividualListEditor.java,v 1.4 2004/12/27 20:16:32 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.5 2004/12/29 01:07:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -33,8 +33,6 @@ import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
 public class IndividualListEditor extends ApplicationComposerFormPage implements
@@ -99,43 +97,25 @@ public class IndividualListEditor extends ApplicationComposerFormPage implements
 
 		String newString = this.getMessage(NEW_KEY);
 		PXNavigator navigator = this.getNavigator();
-
-		navigator.selectNodeAtPath(
-			PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.INDIVIDUALS_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.INDIVIDUAL_INFO_NODE_NAME,
-			PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-				+ PXNavigator.TARGET_PATH_DELIMETER + "*" + newString + "*",
-			cycle_);
+		PXPerson newPerson = new PXPerson();
+		
+		newPerson.setName(newString);
+		
+		navigator.selectSubject(newPerson, cycle_);
 	}
 
 	/**
 	 * a listener method
 	 */
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
-		LOG.debug( "selecting...");
+		LOG.debug( "selecting _row: " + _row);
 
 		if (_row != null)
 		{
-			String aContactName = _row.getName();
-
-			if (aContactName != null)
-			{
-				PXNavigator aNavigator = this.getNavigator();
-
-				aNavigator.selectNodeAtPath(
-					PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.INDIVIDUALS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.INDIVIDUAL_INFO_NODE_NAME,
-					PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName,
-					cycle);
-			}
+			PXNavigator navigator = this.getNavigator();
+			
+			navigator.selectSubject(_row, cycle_);
 		}
 	}
 

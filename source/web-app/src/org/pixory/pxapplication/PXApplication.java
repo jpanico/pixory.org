@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.3 2004/11/29 16:02:09 jpanico Exp $
+// $Id: PXApplication.java,v 1.4 2004/11/29 22:57:12 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -132,16 +132,16 @@ public class PXApplication extends PXApplicationServlet implements
 				AdvancedConfiguration.DID_CHANGE_NOTIFICATION_NAME,
 				null);
 
-			File aTempUploadDir = aConfiguration.getTempUploadDirectory();
-			if (aTempUploadDir != null)
+			File tempUploadDir = aConfiguration.getTempUploadDirectory();
+			if (tempUploadDir != null)
 			{
-				if (!aTempUploadDir.exists())
+				if (!tempUploadDir.exists())
 				{
-					aTempUploadDir.mkdirs();
+					tempUploadDir.mkdirs();
 				}
 
 				DefaultMultipartDecoder.getSharedInstance().setRepositoryPath(
-					aTempUploadDir.getAbsolutePath());
+					tempUploadDir.getAbsolutePath());
 			}
 
 			DefaultMultipartDecoder.getSharedInstance().setMaxSize(

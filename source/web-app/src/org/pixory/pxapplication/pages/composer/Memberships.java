@@ -1,4 +1,4 @@
-// $Id: Memberships.java,v 1.6 2004/11/17 21:52:23 jpanico Exp $
+// $Id: Memberships.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -25,25 +25,19 @@ import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
 
-import org.pixory.pxfoundation.PXPathUtility;
-
 import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
-import org.pixory.pxmodel.PXPerson;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
-public class Memberships extends ApplicationComposerPage
+public class Memberships extends ContactComposerPage
 {
 	private static final Log LOG = LogFactory.getLog( Memberships.class);
 
 	private static final String EVENODD_BEAN_NAME = "rowClass";
 
 	private String _targetPath;
-	private String _contactName;
-	private PXIdentity _contact;
+
 	/**
 	 * this guy is pushed-pulled by the Foreach
 	 */
@@ -57,65 +51,10 @@ public class Memberships extends ApplicationComposerPage
 		this.resetEvenOdd();
 
 		_targetPath = null;
-		_contactName = null;
-		_contact = null;
 		_rows = null;
 		_row = null;
 
 		super.firePageBeginRender();
-	}
-
-	private String getTargetPath()
-	{
-		if (_targetPath == null)
-		{
-			PXNavigator aNavigator = this.getNavigator();
-
-			if (aNavigator != null)
-			{
-				_targetPath = aNavigator.getCurrentTargetPath();
-			}
-		}
-		return _targetPath;
-	}
-
-	public String getContactName()
-	{
-		if (_contactName == null)
-		{
-			String aTargetPath = this.getTargetPath();
-			if (aTargetPath != null)
-			{
-				_contactName = PXPathUtility.lastPathComponent(
-					aTargetPath,
-					PXNavigator.TARGET_PATH_DELIMETER);
-			}
-		}
-		return _contactName;
-	}
-
-	private PXIdentity getContact()
-	{
-		if (_contact == null)
-		{
-			PXPerson anUser = this.getUser();
-			String aTargetPath = this.getTargetPath();
-			String aContactName = this.getContactName();
-
-			if ((anUser != null) && (aTargetPath != null)
-				&& (aContactName != null))
-			{
-				if (aTargetPath.startsWith( PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY))
-				{
-					_contact = anUser.getPersonContactForName( aContactName);
-				}
-				else if (aTargetPath.startsWith( PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY))
-				{
-					_contact = anUser.getGroupContactForName( aContactName);
-				}
-			}
-		}
-		return _contact;
 	}
 
 	public boolean getHasMemberships()
@@ -154,28 +93,15 @@ public class Memberships extends ApplicationComposerPage
 		_row = row;
 	}
 
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
-		LOG.debug( "selecting...");
+		LOG.debug( "selecting _row: " + _row);
 
 		if (_row != null)
 		{
-			String aContactName = _row.getName();
-
-			if (aContactName != null)
-			{
-				PXNavigator aNavigator = this.getNavigator();
-
-				aNavigator.selectNodeAtPath(
-					PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUPS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUP_INFO_NODE_NAME,
-					PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName,
-					cycle);
-			}
+			PXNavigator navigator = this.getNavigator();
+			
+			navigator.selectSubject(_row, cycle_);
 		}
 	}
 
@@ -191,8 +117,6 @@ public class Memberships extends ApplicationComposerPage
 	public void detach()
 	{
 		_targetPath = null;
-		_contactName = null;
-		_contact = null;
 		_rows = null;
 		_row = null;
 

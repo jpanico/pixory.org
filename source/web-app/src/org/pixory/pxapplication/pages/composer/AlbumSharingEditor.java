@@ -1,4 +1,4 @@
-// $Id: AlbumSharingEditor.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+// $Id: AlbumSharingEditor.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -43,8 +43,6 @@ import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXPerson;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.classes.ShareMethodSelectionModel;
 
@@ -200,46 +198,15 @@ public class AlbumSharingEditor extends EditorComposerPage implements
 		return getRowTypeIcon;
 	}
 
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
-		LOG.debug( "selecting...");
+		LOG.debug( "selecting _row: " + _row);
 
 		if (_row != null)
 		{
-			String aContactName = _row.getName();
-
-			if (aContactName != null)
-			{
-				String aNavigationPath = null;
-				String aTargetPath = null;
-
-				if (_row instanceof PXPerson)
-				{
-					aNavigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.INDIVIDUALS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.SHARING_NODE_NAME;
-
-					aTargetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
-				}
-				else if (_row instanceof PXGroup)
-				{
-					aNavigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUPS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.SHARING_NODE_NAME;
-
-					aTargetPath = PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
-				}
-
-				PXNavigator aNavigator = this.getNavigator();
-
-				aNavigator.selectNodeAtPath( aNavigationPath, aTargetPath, cycle);
-			}
+			PXNavigator navigator = this.getNavigator();
+			
+			navigator.selectSubject(_row, cycle_);
 		}
 	}
 

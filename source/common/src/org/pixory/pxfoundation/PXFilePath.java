@@ -1,4 +1,4 @@
-// $Id: PXFilePath.java,v 1.5 2004/11/17 23:27:06 jpanico Exp $
+// $Id: PXFilePath.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang.SystemUtils;
+import org.apache.commons.lang.Validate;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -231,29 +232,26 @@ public final class PXFilePath extends Object implements Serializable
 	}
 
 	/**
-	 * @param target--
-	 *           the PXFilePath to be tested for parenthood
-	 * @return true if target is a <em>proper</em> parent path of the receiver
-	 *         (proper means != ). The comparison is based on nominal paths, not
-	 *         conversion to canonical paths.
+	 * @return true if target_ is a subpath of the receiver, or in other words
+	 * the receiver's path starts with target_ path. The comparison is based on 
+	 * nominal paths, not conversion to canonical paths.
 	 */
-	public boolean isParent(PXFilePath target)
+	public boolean isSubPath(PXFilePath target_)
 	{
-		boolean isParent = false;
+		boolean isSubPath = false;
 
-		if (target != null)
+		if (target_ != null)
 		{
-			String aReceiverPath = this.getPath();
-			String aTargetPath = target.getPath();
+			String receiverPath = this.getPath();
+			String targetPath = target_.getPath();
 
-			if ((aReceiverPath != null) && (aTargetPath != null)
-				&& (aReceiverPath.length() > aTargetPath.length())
-				&& (aReceiverPath.startsWith( aTargetPath)))
+			if ((receiverPath != null) && (targetPath != null)
+				&& (receiverPath.startsWith( targetPath)))
 			{
-				isParent = true;
+				isSubPath = true;
 			}
 		}
-		return isParent;
+		return isSubPath;
 	}
 
 	/**
@@ -356,7 +354,7 @@ public final class PXFilePath extends Object implements Serializable
 	}
 
 	/**
-	 * returns a new PXFilePath whose pathElements are the receiver's path
+	 * @return a new PXFilePath whose pathElements are the receiver's path
 	 * elements + the pathElements in the argument
 	 */
 	public PXFilePath pathByAppendingPathElements(List pathElements)
@@ -380,27 +378,72 @@ public final class PXFilePath extends Object implements Serializable
 		return pathByAppending;
 	}
 
+	public PXFilePath pathByAppendingPathElement(String element_)
+	{
+		PXFilePath pathByAppending = this;
+		
+		if( element_ != null)
+		{
+			List elementsToAppend = new ArrayList();
+			
+			elementsToAppend.add( element_);
+			
+			pathByAppending = this.pathByAppendingPathElements(elementsToAppend);
+		}
+		return pathByAppending;
+	}
+	
 	/**
-	 * @returns a new PXFilePath
+	 * @return a new PXFilePath
 	 */
 	public PXFilePath pathByRemovingLastPathElement()
 	{
-		PXFilePath pathByRemoving = null;
-		List someReceiverElements = this.getPathElements();
-
-		if (someReceiverElements != null)
-		{
-			if (someReceiverElements.size() > 1)
-			{
-				pathByRemoving = new PXFilePath( someReceiverElements.subList(
-					0,
-					someReceiverElements.size() - 1));
-			}
-		}
-
-		return pathByRemoving;
+		return this.pathByTruncatingPathElements(1);
 	}
 
+	/**
+	 * @return a new PXFilePath formed by removing extent_ path elements
+	 * from the receiver
+	 */
+	public PXFilePath pathByTruncatingPathElements(int extent_)
+	{
+		List receiverElements = this.getPathElements();
+		int receiverSize = receiverElements.size();
+		int newSize = receiverSize - extent_;
+		
+		// any PXFilePath must contain at least 1 element, because of this
+		// constraint checking in the init()
+		Validate.isTrue(newSize > 0);
+		
+		// create new Collection to be independent of old one
+		List newElements = new ArrayList(receiverElements);
+		
+		newElements = newElements.subList(0, newSize);
+
+		return new PXFilePath( newElements);
+	}
+	/**
+	 * @return a new PXFilePath
+	 */
+	public PXFilePath pathByReplacingLastPathElement(String lastElement_)
+	{
+		List currentElements = this.getPathElements();
+		List newElements = null;
+		
+		if( currentElements != null)
+		{
+			newElements = new ArrayList(currentElements);
+		}
+		
+		if ( (newElements != null) && (newElements.size() > 0) )
+		{
+			newElements.remove(newElements.size() -1);
+			newElements.add(lastElement_);
+		}
+
+		return new PXFilePath(newElements);
+	}
+	
 	public boolean equals(Object object)
 	{
 		boolean equals = false;

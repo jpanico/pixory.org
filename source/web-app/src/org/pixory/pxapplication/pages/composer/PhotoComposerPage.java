@@ -1,4 +1,4 @@
-// $Id: PhotoComposerPage.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PhotoComposerPage.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -25,7 +25,6 @@ import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 
 import org.pixory.pxfoundation.PXFilePath;
-import org.pixory.pxfoundation.PXPathUtility;
 
 import org.pixory.pxtapestry.PXListTraversorDelegate;
 
@@ -38,8 +37,6 @@ import org.pixory.pxmodel.PXPhoto;
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationConstants;
 import org.pixory.pxapplication.PXComposerVisit;
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.pages.viewer.AlbumPage;
 import org.pixory.pxapplication.pages.viewer.ViewerAlbumPage;
@@ -283,105 +280,80 @@ public abstract class PhotoComposerPage extends AlbumComposerPage implements
 	 * changes the targetPath to supplied photoName, in the same album as the
 	 * current targetPath. leaves the navigationNodePath same
 	 */
-	protected void selectPhotoInNavigator(String photoName, IRequestCycle cycle)
+	protected void selectPhotoInNavigator(String photoName_, IRequestCycle cycle_)
 	{
-		PXNavigator aNavigator = this.getNavigator();
-
-		if (aNavigator != null)
-		{
-			String anOldTargetPath = aNavigator.getCurrentTargetPath();
-			String aNavigationNodePath = aNavigator.getCurrentNavigationNodePath();
-			String aNewTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
-				anOldTargetPath,
-				photoName,
-				PXNavigator.TARGET_PATH_DELIMETER);
-
-			aNavigator.selectNodeAtPath(
-				aNavigationNodePath,
-				aNewTargetPath,
-				cycle);
-		}
+		PXNavigator navigator = this.getNavigator();
+		PXFilePath oldPhotoPath = navigator.getPathUnderImageRoot();
+		PXFilePath newPhotoPath = oldPhotoPath.pathByReplacingLastPathElement(photoName_);
+		
+		navigator.selectSubject(newPhotoPath, cycle_);
 	}
 
 	/**
 	 * extend the super implementation to recover gracefully from user
 	 * shenannigans on the filesystem
 	 */
-	public void validate(IRequestCycle cycle)
+	public void validate(IRequestCycle cycle_)
 	{
-		super.validate( cycle);
+		super.validate( cycle_);
 
-		PXComposerVisit aVisit = (PXComposerVisit) this.getVisit();
+		PXComposerVisit visit = (PXComposerVisit) this.getVisit();
 
-		if (aVisit != null)
+		if (visit != null)
 		{
-			PXFilePath aCurrentFilePath = aVisit.getCurrentPathUnderAlbums();
+			PXFilePath currentFilePath = visit.getCurrentPathUnderAlbums();
 
-			LOG.debug( "validating aCurrentFilePath: " + aCurrentFilePath);
+			LOG.debug( "validating aCurrentFilePath: " + currentFilePath);
 
-			if (aCurrentFilePath != null)
+			if (currentFilePath != null)
 			{
-				FileFilter anImageFileFilter = PXFileFilters.getPXImageFileFilter();
-				// the photo path disappeared, so deal with it
-				if (!aCurrentFilePath.isAcceptedBy( anImageFileFilter))
+				PXFilePath newFilePath = null;
+				PXFilePath imageRootPath = PXApplication.getApplication().getConfiguration().getImageRoot();
+
+				LOG.debug( "imageRootPath: " + imageRootPath);
+				// make sure currentPath is still under the imageRoot
+				if (currentFilePath.isSubPath( imageRootPath))
 				{
-					LOG.debug( "aCurrentFilePath is not accepted by ImageFileFilter");
+					FileFilter imageFileFilter = PXFileFilters.getPXImageFileFilter();
 
-					PXFilePath aNewFilePath = null;
-					String aNewNodePath = null;
-					PXFilePath aImageRootPath = PXApplication.getApplication().getConfiguration().getImageRoot();
-
-					LOG.debug( "checking whether aCurrentFilePath is under aImageRootPath: "
-						+ aImageRootPath);
-
-					// is the current path *below* the image root?
-					if (aCurrentFilePath.isParent( aImageRootPath))
+					if (!currentFilePath.isAcceptedBy( imageFileFilter))
 					{
-						// try the parent out
-						PXFilePath aParentPath = aCurrentFilePath.getParent();
-						if (aParentPath != null)
-						{
-							FileFilter anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
+						LOG.info( "current path is not an image");
 
-							if (aParentPath.isAcceptedBy( anAlbumFileFilter))
-							{
-								aNewFilePath = aParentPath;
-								aNewNodePath = "Photos.By Album.Lightbox";
-							}
+						// try the parent out
+						PXFilePath parentPath = currentFilePath.getParent();
+						FileFilter anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
+
+						if (parentPath.isSubPath( imageRootPath)
+							&& (parentPath.isAcceptedBy( anAlbumFileFilter)))
+						{
+							newFilePath = parentPath;
+						}
+						else
+						{
+							newFilePath = imageRootPath;
 						}
 					}
-
-					// ok, if still couldn't figure out a decent place to go, fall
-					// back
-					//to the image root-- it's good enough for M$ ;)
-					if ((aNewFilePath == null) && (aImageRootPath != null))
-					{
-						aNewFilePath = aImageRootPath;
-						aNewNodePath = PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-							+ PXNavigationNode.PATH_SEPARATOR
-							+ PXNavigationTree.BYALBUM_NODE_NAME;
-					}
-
-					if ((aNewFilePath != null) && (aNewNodePath != null))
-					{
-						String aMessage = "Album path is no longer valid. Redirecting to path: "
-							+ aNewFilePath.getNativePath();
-
-						String aNewTargetPath = PXNavigator.getTargetPathForFilePath( aNewFilePath);
-						PXNavigator aNavigator = this.getNavigator();
-
-						aNavigator.redirectToNodeAtPath(
-							aNewNodePath,
-							aNewTargetPath,
-							aMessage,
-							cycle);
-					}
+				}
+				else
+				{
+					LOG.info("current path is not under image root");
+					newFilePath = imageRootPath;
+				}
+				
+				if (newFilePath != null)
+				{
+					String message = "Album path is no longer valid. Redirecting to path: "
+						+ newFilePath.getNativePath();
+					PXNavigator navigator = this.getNavigator();
+					
+					navigator.selectSubject(newFilePath, cycle_);
 				}
 			}
 			// this shouldn't really be possible
 			else
 			{
-				LOG.warn( "aCurrentPath is *null*");
+				LOG.warn( "currentPath is *null*");
 			}
 		}
 	}

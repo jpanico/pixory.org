@@ -1,4 +1,4 @@
-// $Id: GroupInfoEditor.java,v 1.8 2004/11/18 21:42:33 jpanico Exp $
+// $Id: GroupInfoEditor.java,v 1.1 2004/11/23 04:10:20 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -33,7 +33,6 @@ import org.apache.tapestry.IAsset;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
 
-import org.pixory.pxfoundation.PXPathUtility;
 import org.pixory.pxfoundation.PXStringUtility;
 
 import org.pixory.pxtapestry.PXMultipleSelectionModel;
@@ -44,11 +43,9 @@ import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
-public class GroupInfoEditor extends ApplicationComposerFormPage implements
+public class GroupInfoEditor extends ContactComposerPage implements
 	PXMultipleSelectionSource
 {
 	private static final Log LOG = LogFactory.getLog( GroupInfoEditor.class);
@@ -71,11 +68,9 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 	private static final String MISSING_NAME_MESSAGE_KEY = "missing-name-message";
 	private static final String SAVE_SUCCESS_MESSAGE_KEY = "save-success-message";
 
-	private PXGroup _group;
 	private String _contactsString;
 	private List _rows;
 	private PXIdentity _row;
-	private String _groupName;
 
 	protected void firePageBeginRender()
 	{
@@ -83,89 +78,42 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 		// same place
 		this.resetEvenOdd();
 
-		_group = null;
 		_contactsString = null;
 		_rows = null;
 		_row = null;
-		_groupName = null;
 
 		super.firePageBeginRender();
-	}
-
-	public String getGroupName()
-	{
-		if (_groupName == null)
-		{
-			_groupName = this.getTargetGroupName();
-		}
-		return _groupName;
-	}
-
-	private String getTargetGroupName()
-	{
-		String getTargetGroupName = null;
-		PXNavigator aNavigator = this.getNavigator();
-
-		if (aNavigator != null)
-		{
-			String aTargetPath = aNavigator.getCurrentTargetPath();
-			if (aTargetPath != null)
-			{
-				getTargetGroupName = PXPathUtility.lastPathComponent(
-					aTargetPath,
-					PXNavigator.TARGET_PATH_DELIMETER);
-			}
-		}
-
-		return getTargetGroupName;
-	}
-
-	public void setGroupName(String groupName)
-	{
-		_groupName = groupName;
-	}
-
-	private PXGroup getGroup()
-	{
-		if (_group == null)
-		{
-			PXPerson aUser = this.getUser();
-			String aGroupName = this.getTargetGroupName();
-
-			_group = aUser.getGroupContactForName( aGroupName);
-		}
-		return _group;
 	}
 
 	public String getContactsString()
 	{
 		if (_contactsString == null)
 		{
-			PXGroup aGroup = this.getGroup();
-			if (aGroup != null)
+			PXGroup group = (PXGroup)this.getContact();
+			if (group != null)
 			{
-				Set someMembers = aGroup.getMembers();
-				if ((someMembers != null) && (someMembers.size() > 0))
+				Set members = group.getMembers();
+				if ((members != null) && (members.size() > 0))
 				{
-					StringBuffer aBuffer = new StringBuffer();
+					StringBuffer buffer = new StringBuffer();
 
-					Iterator aMemberIterator = someMembers.iterator();
-					while (aMemberIterator.hasNext())
+					Iterator memberIterator = members.iterator();
+					while (memberIterator.hasNext())
 					{
-						PXIdentity aMember = (PXIdentity) aMemberIterator.next();
-						String aMemberName = aMember.getName();
+						PXIdentity member = (PXIdentity) memberIterator.next();
+						String memberName = member.getName();
 
-						if (aMemberName != null)
+						if (memberName != null)
 						{
-							aBuffer.append( aMemberName);
+							buffer.append( memberName);
 						}
 
-						if (aMemberIterator.hasNext())
+						if (memberIterator.hasNext())
 						{
-							aBuffer.append( CONTACTS_STRING_SEPARATOR);
+							buffer.append( CONTACTS_STRING_SEPARATOR);
 						}
 					}
-					_contactsString = aBuffer.toString();
+					_contactsString = buffer.toString();
 				}
 			}
 		}
@@ -181,11 +129,11 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 	{
 		if (_rows == null)
 		{
-			PXGroup aGroup = this.getGroup();
+			PXGroup group = (PXGroup)this.getContact();
 
-			if (aGroup != null)
+			if (group != null)
 			{
-				_rows = aGroup.getAlphabetizedMembers();
+				_rows = group.getAlphabetizedMembers();
 			}
 		}
 		return _rows;
@@ -264,33 +212,33 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 	public PXMultipleSelectionModel getSelectionModel()
 	{
 		PXMultipleSelectionModel getSelectionModel = null;
-		PXPerson aUser = this.getUser();
+		PXPerson user = this.getUser();
 
-		if (aUser != null)
+		if (user != null)
 		{
-			List someContacts = aUser.getAlphabetizedContacts();
+			List contacts = user.getAlphabetizedContacts();
 
-			if ((someContacts != null) && (someContacts.size() > 0))
+			if ((contacts != null) && (contacts.size() > 0))
 			{
 				getSelectionModel = new PXMultipleSelectionModel();
 
-				PXGroup aGroup = this.getGroup();
-				Iterator aContactIterator = someContacts.iterator();
-				while (aContactIterator.hasNext())
+				PXGroup group = (PXGroup)this.getContact();
+				Iterator contactIterator = contacts.iterator();
+				while (contactIterator.hasNext())
 				{
-					PXIdentity aContact = (PXIdentity) aContactIterator.next();
+					PXIdentity contact = (PXIdentity) contactIterator.next();
 
 					// group cannot be a member of itself
-					if ((aGroup == null) || (!aContact.equals( aGroup)))
+					if ((group == null) || (!contact.equals( group)))
 					{
 						boolean isSelected = false;
 
-						if ((aGroup != null) && (aGroup.containsMember( aContact)))
+						if ((group != null) && (group.containsMember( contact)))
 						{
 							isSelected = true;
 						}
 
-						getSelectionModel.addChoice( aContact.getName(), isSelected);
+						getSelectionModel.addChoice( contact.getName(), isSelected);
 					}
 				}
 			}
@@ -309,7 +257,7 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 	public String validateName(IRequestCycle cycle_)
 	{
 		String validateName = null;
-		String updateName = StringUtils.trimToNull( this.getGroupName());
+		String updateName = StringUtils.trimToNull( this.getContactName());
 
 		if (updateName == null)
 		{
@@ -329,50 +277,15 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 		return validateFormValues;
 	}
 
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
-		LOG.debug( "selecting...");
+		LOG.debug( "selecting _row: " + _row);
 
 		if (_row != null)
 		{
-			String aContactName = _row.getName();
-
-			if (aContactName != null)
-			{
-				String aNodePath = null;
-				String aTargetPath = null;
-
-				if (_row instanceof PXPerson)
-				{
-					aNodePath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.INDIVIDUALS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.MEMBERSHIPS_NODE_NAME;
-
-					aTargetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
-				}
-				else if (_row instanceof PXGroup)
-				{
-					aNodePath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUPS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.MEMBERSHIPS_NODE_NAME;
-
-					aTargetPath = PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aContactName;
-				}
-
-				if ((aNodePath != null) && (aTargetPath != null))
-				{
-
-					PXNavigator aNavigator = this.getNavigator();
-
-					aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
-				}
-			}
+			PXNavigator navigator = this.getNavigator();
+			
+			navigator.selectSubject(_row, cycle_);
 		}
 	}
 
@@ -387,26 +300,26 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 		{
 			try
 			{
-				PXPerson aUser = this.getUser();
-				PXGroup aGroup = this.getGroup();
+				PXPerson user = this.getUser();
+				PXGroup group = (PXGroup)this.getContact();
 
 				LOG.debug( "contactsString: " + this.getContactsString());
 
-				Session aSession = PXObjectStore.getInstance().getThreadSession();
-				Transaction aTransaction = aSession.beginTransaction();
+				Session session = PXObjectStore.getInstance().getThreadSession();
+				Transaction transaction = session.beginTransaction();
 
-				if (aGroup == null)
+				if (group == null)
 				{
-					aGroup = new PXGroup( null);
-					aUser.addContact( aGroup);
+					group = new PXGroup( null);
+					user.addContact( group);
 				}
 
-				String aName = this.getGroupName();
+				String name = this.getContactName();
 
-				aGroup.setName( aName);
-				aGroup.setMembersFromNames( this.getMemberNames(), aUser);
+				group.setName( name);
+				group.setMembersFromNames( this.getMemberNames(), user);
 
-				aTransaction.commit();
+				transaction.commit();
 
 				String successMessage = this.getMessage( SAVE_SUCCESS_MESSAGE_KEY);
 
@@ -415,16 +328,16 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 
 				// the targetPath might have changed as a result of the editing
 				// operation, so set the new targetPath into navigator
-				PXNavigator aNavigator = this.getNavigator();
-				String aNodePath = aNavigator.getCurrentNavigationNodePath();
-				String aTargetPath = aNavigator.getCurrentTargetPath();
-
-				aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
-					aTargetPath,
-					aName,
-					PXNavigator.TARGET_PATH_DELIMETER);
-
-				aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
+//				PXNavigator aNavigator = this.getNavigator();
+//				String aNodePath = aNavigator.getCurrentNavigationNodePath();
+//				String aTargetPath = aNavigator.getCurrentTargetPath();
+//
+//				aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
+//					aTargetPath,
+//					aName,
+//					PXNavigator.TARGET_PATH_DELIMETER);
+//
+//				aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
 
 			}
 			catch (Exception e)
@@ -450,8 +363,6 @@ public class GroupInfoEditor extends ApplicationComposerFormPage implements
 
 	public void detach()
 	{
-		_groupName = null;
-		_group = null;
 		_contactsString = null;
 		_rows = null;
 		_row = null;

@@ -1,4 +1,4 @@
-// $Id: Logout.java,v 1.2 2004/11/28 23:33:49 jpanico Exp $
+// $Id: Logout.java,v 1.3 2004/11/29 22:57:12 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -30,6 +30,7 @@ import org.pixory.pxtapestry.PXEnumeratedSelectionModel;
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationEngine;
 import org.pixory.pxapplication.PXNavigator;
+import org.pixory.pxapplication.PXSubject;
 
 public class Logout extends ApplicationComposerPage
 {
@@ -139,11 +140,11 @@ public class Logout extends ApplicationComposerPage
 		super.detach();
 	}
 
-	private void cancel(IRequestCycle cycle)
+	private void cancel(IRequestCycle cycle_)
 	{
-		PXNavigator aNavigator = this.getNavigator();
+		PXNavigator navigator = this.getNavigator();
 
-		aNavigator.selectRoot( 0, cycle);
+		navigator.selectArea(PXSubject.PHOTO_AREA, cycle_);
 	}
 
 	private void logout(IRequestCycle cycle)

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: GroupInfoEditor.page,v 1.3 2004/11/18 21:42:33 jpanico Exp $
+ $Id: GroupInfoEditor.page,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -50,7 +50,7 @@
 	</component>
 	
 	<component id="nameField" type="TextField">
-		<binding name="value" expression="groupName"/>
+		<binding name="value" expression="contactName"/>
 	</component>
 	
 	<component id="popoutContactsLink" type="pxtapestry:PXPopoutLink">		

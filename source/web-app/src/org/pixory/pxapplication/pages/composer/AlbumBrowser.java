@@ -1,4 +1,4 @@
-// $Id: AlbumBrowser.java,v 1.2 2004/12/02 15:53:28 jpanico Exp $
+// $Id: AlbumBrowser.java,v 1.3 2004/12/29 01:07:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -35,13 +35,10 @@ import org.apache.tapestry.event.PageEvent;
 import org.apache.tapestry.event.PageRenderListener;
 
 import org.pixory.pxfoundation.PXFilePath;
-import org.pixory.pxfoundation.PXPathUtility;
 
 import org.pixory.pxmodel.PXFileFilters;
 
 import org.pixory.pxapplication.PXComposerVisit;
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
 public class AlbumBrowser extends ApplicationComposerPage implements
@@ -104,33 +101,31 @@ public class AlbumBrowser extends ApplicationComposerPage implements
 	}
 
 	/**
+	 * XXX needs TESTING !!!
 	 * extend the super implementation to deal with bookmark applied to
 	 * non-expired session, where we arrive at home page, but existing path is
 	 * for an Album
 	 */
-	public void validate(IRequestCycle cycle)
+	public void validate(IRequestCycle cycle_)
 	{
-		super.validate( cycle);
+		super.validate( cycle_);
 
-		PXFilePath aCurrentFilePath = this.getCurrentFilePath();
-		if (aCurrentFilePath != null)
+		PXFilePath currentFilePath = this.getCurrentFilePath();
+		if (currentFilePath != null)
 		{
-			FileFilter anAlbumFileFilter = PXFileFilters.getPXAlbumFileFilter();
+			FileFilter albumFileFilter = PXFileFilters.getPXAlbumFileFilter();
 			// current path is that for an album
-			if (aCurrentFilePath.isAcceptedBy( anAlbumFileFilter))
+			if (currentFilePath.isAcceptedBy( albumFileFilter))
 			{
-				PXComposerVisit aVisit = (PXComposerVisit) this.getVisit();
-				PXNavigator aNavigator = aVisit.getNavigator();
-
 				LOG.warn( "Current path is to album");
 
-				aNavigator.redirectToNodeAtPath(
-					PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-						+ PXNavigationTree.BYALBUM_NODE_NAME
-						+ PXNavigationTree.LIGHTBOX_NODE_NAME,
-					aNavigator.getCurrentTargetPath(),
+				PXComposerVisit visit = (PXComposerVisit) this.getVisit();
+				PXNavigator navigator = visit.getNavigator();
+
+				navigator.redirectToPage(
+					"Lightbox",
 					"Current path is to album",
-					cycle);
+					cycle_);
 			}
 		}
 	}
@@ -222,38 +217,15 @@ public class AlbumBrowser extends ApplicationComposerPage implements
 	/**
 	 * an action method
 	 */
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
 		if (_row != null)
 		{
-			PXNavigator aNavigator = this.getNavigator();
-			String aCurrentTargetpath = aNavigator.getCurrentTargetPath();
-			String aNewTargetPath = PXPathUtility.pathByAppendingPathComponent(
-				aCurrentTargetpath,
-				_row.getLabel(),
-				PXNavigator.TARGET_PATH_DELIMETER);
-
-			PXFilePath aCurrentFilePath = this.getCurrentFilePath();
-			List someNewPathElements = new ArrayList();
-
-			someNewPathElements.add( _row.getLabel());
-
-			PXFilePath aNewFilePath = aCurrentFilePath.pathByAppendingPathElements( someNewPathElements);
-			String aNewNodePath = aNavigator.getCurrentNavigationNodePath();
-
-			if (aNewFilePath.isAcceptedBy( PXFileFilters.getPXAlbumFileFilter()))
-			{
-				aNewNodePath = PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.BYALBUM_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.LIGHTBOX_NODE_NAME;
-
-				PXComposerVisit aVisit = (PXComposerVisit) this.getVisit();
-				aVisit.setLightboxSelectionIndex( 0);
-			}
-
-			aNavigator.selectNodeAtPath( aNewNodePath, aNewTargetPath, cycle);
+			PXNavigator navigator = this.getNavigator();
+			File selectedFile = _row.getFile();
+			PXFilePath selectedPath = new PXFilePath(selectedFile);
+			
+			navigator.selectSubject(selectedPath, cycle_);
 		}
 	}
 
@@ -274,6 +246,11 @@ public class AlbumBrowser extends ApplicationComposerPage implements
 		public Row(File file_)
 		{
 			_file = file_;
+		}
+		
+		public File getFile()
+		{
+			return _file;
 		}
 		
 		public RowType getType()

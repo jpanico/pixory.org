@@ -1,4 +1,4 @@
-// $Id: Sharing.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: Sharing.java,v 1.2 2004/12/22 22:04:33 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -28,13 +28,9 @@ import org.apache.tapestry.IRequestCycle;
 import org.pixory.pxfoundation.PXFilePath;
 
 import org.pixory.pxmodel.PXAlbumFace;
-import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
-import org.pixory.pxmodel.PXPerson;
 import org.pixory.pxmodel.PXShare;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
 public class Sharing extends ApplicationComposerPage
@@ -89,14 +85,9 @@ public class Sharing extends ApplicationComposerPage
 		if (albumPath != null)
 		{
 			PXFilePath filePath = new PXFilePath( albumPath);
-			String targetPath = PXNavigator.getTargetPathForFilePath( filePath);
 			PXNavigator navigator = this.getNavigator();
-
-			navigator.selectNodeAtPath( PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.BYALBUM_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.SHARING_NODE_NAME, targetPath, cycle_);
+			
+			navigator.selectSubject(filePath, cycle_);
 		}
 	}
 
@@ -104,39 +95,12 @@ public class Sharing extends ApplicationComposerPage
 	{
 		LOG.debug( "row: " + _tableRow);
 		PXIdentity contact = _tableRow.getSharee();
-		String contactName = contact.getName();
-
-		if (contactName != null)
+	
+		if (contact != null)
 		{
-			String navigationPath = null;
-			String targetPath = null;
-
-			if (contact instanceof PXPerson)
-			{
-				navigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.INDIVIDUALS_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.SHARING_NODE_NAME;
-
-				targetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY
-					+ PXNavigator.TARGET_PATH_DELIMETER + contactName;
-			}
-			else if (contact instanceof PXGroup)
-			{
-				navigationPath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.GROUPS_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.SHARING_NODE_NAME;
-
-				targetPath = PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-					+ PXNavigator.TARGET_PATH_DELIMETER + contactName;
-			}
-
 			PXNavigator navigator = this.getNavigator();
 
-			navigator.selectNodeAtPath( navigationPath, targetPath, cycle_);
+			navigator.selectSubject(contact, cycle_);
 		}
 	}
 

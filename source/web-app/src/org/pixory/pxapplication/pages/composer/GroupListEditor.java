@@ -1,4 +1,4 @@
-// $Id: GroupListEditor.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
+// $Id: GroupListEditor.java,v 1.3 2004/12/29 01:07:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -33,8 +33,6 @@ import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
 
 public class GroupListEditor extends ApplicationComposerFormPage implements
@@ -99,40 +97,22 @@ public class GroupListEditor extends ApplicationComposerFormPage implements
 
 		String newString = this.getMessage(NEW_KEY);
 		PXNavigator navigator = this.getNavigator();
-
-		navigator.selectNodeAtPath(
-			PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.GROUPS_NODE_NAME
-				+ PXNavigationNode.PATH_SEPARATOR
-				+ PXNavigationTree.GROUP_INFO_NODE_NAME,
-			PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-				+ PXNavigator.TARGET_PATH_DELIMETER + "*" + newString + "*",
-			cycle_);
+		PXGroup newGroup = new PXGroup();
+		
+		newGroup.setName(newString);
+		
+		navigator.selectSubject(newGroup, cycle_);
 	}
 
-	public void selectRow(IRequestCycle cycle)
+	public void selectRow(IRequestCycle cycle_)
 	{
-		LOG.debug( "selecting...");
+		LOG.debug( "selecting _row: " + _row);
 
 		if (_row != null)
 		{
-			String aGroupName = _row.getName();
-
-			if (aGroupName != null)
-			{
-				PXNavigator aNavigator = this.getNavigator();
-
-				aNavigator.selectNodeAtPath(
-					PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUPS_NODE_NAME
-						+ PXNavigationNode.PATH_SEPARATOR
-						+ PXNavigationTree.GROUP_INFO_NODE_NAME,
-					PXNavigationTree.GROUPS_PATH_ROOT_LABEL_KEY
-						+ PXNavigator.TARGET_PATH_DELIMETER + aGroupName,
-					cycle);
-			}
+			PXNavigator navigator = this.getNavigator();
+			
+			navigator.selectSubject(_row, cycle_);
 		}
 	}
 

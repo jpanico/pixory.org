@@ -1,4 +1,4 @@
-// $Id: ApplicationComposerPage.java,v 1.2 2004/12/13 21:30:12 jpanico Exp $
+// $Id: ApplicationComposerPage.java,v 1.3 2004/12/18 22:18:15 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -87,6 +87,7 @@ public abstract class ApplicationComposerPage extends ApplicationPage implements
 		}
 	}
 
+	// XXX TEST ME!!!
 	public static String getFtpUrlForCurrentAlbum(IRequestCycle cycle_)
 	{
 		String getUrl = null;
@@ -101,34 +102,31 @@ public abstract class ApplicationComposerPage extends ApplicationPage implements
 
 				if ((username != null) && (sessionId != null))
 				{
-					List targetPathElements = visit.getNavigator().getCurrentTargetPathElements();
+					PXNavigator navigator = visit.getNavigator();
+					PXFilePath currentFilePath = navigator.getPathUnderImageRoot();
+					PXFilePath imageRoot = PXApplication.getApplication().getConfiguration().getImageRoot();
+					List ftpPathElements = imageRoot.getDifference( currentFilePath);
 
-					if ((targetPathElements != null))
+					if (ftpPathElements == null)
 					{
-						if (targetPathElements.size() > 1)
-						{
-							targetPathElements = targetPathElements.subList(
-								1,
-								targetPathElements.size());
-						}
-						else
-						{
-							targetPathElements = new ArrayList();
-							targetPathElements.add( "/");
-						}
-						
-						PXFilePath urlPath = new PXFilePath(targetPathElements);
-						RequestContext requestContext = cycle_.getRequestContext();
-						PXFtpServer ftpServer = PXApplication.getApplication().getFtpServer();
-						String serverName = requestContext.getServerName();
-						String port = Integer.toString( ftpServer.getPort());
-
-						LOG.debug("urlPath: " + urlPath);
-						
-						getUrl = "ftp://" + username + ":" + sessionId + "@"
-							+ requestContext.getServerName() + ":" + port + urlPath.getPath();
-						
+						ftpPathElements = new ArrayList();
 					}
+
+					PXFilePath urlPath = new PXFilePath( ftpPathElements);
+
+					LOG.debug( "urlPath: " + urlPath);
+
+					RequestContext requestContext = cycle_.getRequestContext();
+					PXFtpServer ftpServer = PXApplication.getApplication().getFtpServer();
+					String serverName = requestContext.getServerName();
+					String port = Integer.toString( ftpServer.getPort());
+
+					LOG.debug( "urlPath: " + urlPath);
+
+					getUrl = "ftp://" + username + ":" + sessionId + "@"
+						+ requestContext.getServerName() + ":" + port
+						+ urlPath.getPath();
+
 				}
 			}
 		}

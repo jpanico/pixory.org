@@ -1,4 +1,4 @@
-// $Id: PXFoundationTestSuite.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXFoundationTestSuite.java,v 1.2 2004/12/20 02:18:26 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -21,6 +21,10 @@ package org.pixory.pxfoundation;
 import junit.framework.Test;
 import junit.framework.TestSuite;
 
+import org.pixory.pxfoundation.concurrent.PXLockManagerTestCase;
+import org.pixory.pxfoundation.concurrent.PXPoolTestCase;
+import org.pixory.pxfoundation.concurrent.PXSemaphoreTestCase;
+
 public class PXFoundationTestSuite extends TestSuite
 {
 	public static final String TEST_DATA_DIR_NAME = "test.data";
@@ -36,42 +40,42 @@ public class PXFoundationTestSuite extends TestSuite
 		
 		TestSuite suite = new TestSuite();
 		
-//		suite.addTestSuite( PXTemplateTestCase.class);
-//		suite.addTestSuite( PXResourceLocatorTestCase.class);
-//		suite.addTestSuite( PXStringBundleTestCase.class);
-//		suite.addTestSuite( PXXmlPropertiesTestCase.class);
-//		suite.addTestSuite( PXConfigurationTestCase.class);
+		suite.addTestSuite( PXTemplateTestCase.class);
+		suite.addTestSuite( PXResourceLocatorTestCase.class);
+		suite.addTestSuite( PXStringBundleTestCase.class);
+		suite.addTestSuite( PXXmlPropertiesTestCase.class);
+		suite.addTestSuite( PXConfigurationTestCase.class);
 		suite.addTest( new PXFileUtilityTestCase());
-//		suite.addTestSuite( PXObjectUtilityTestCase.class);
-//		suite.addTest( new PXPathUtilityTestCase());
-//		suite.addTestSuite( PXStringUtilityTestCase.class);
-//		suite.addTestSuite( PXArrayUtilityTestCase.class);
-//		suite.addTestSuite( PXFilePathTestCase.class);
-//		suite.addTestSuite( PXCipherTestCase.class);
-//		suite.addTestSuite( PXStreamUtilityTestCase.class);
-//		suite.addTestSuite( SZNotificationTestCase.class);
-//		suite.addTestSuite( PXExtensionFileFilterTestCase.class);
-//		suite.addTestSuite( PXCacheMapTestCase.class);
-//		suite.addTestSuite( PXFixedDepthListTestCase.class);
-//		suite.addTestSuite( PXRationalTestCase.class);
-//		suite.addTestSuite( PXDateUtilityTestCase.class);
-//		suite.addTestSuite( SZRuntimeTestCase.class);
-//		suite.addTestSuite( SZPrivilegedTestCase.class);
-//		suite.addTestSuite( SZKeyValueTestCase.class);
-//		suite.addTestSuite( PXKeyValueUtilityTestCase.class);
-//		suite.addTestSuite( PXRegexFilenameFilterTestCase.class);
-//		suite.addTestSuite( PXZipTestCase.class);
-//		suite.addTestSuite( PXJobTestCase.class);
-//		suite.addTestSuite( PXComparableUtilityTestCase.class);
-//		suite.addTestSuite( SZQualifierTestCase.class);
-//		suite.addTestSuite( PXIntegerIteratorTestCase.class);
-//		suite.addTestSuite( PXPasswordGeneratorTestCase.class);
-//		suite.addTestSuite( PXListUtilityTestCase.class);
-//		suite.addTestSuite( PXBooleanUtilityTestCase.class);
-//
-//		suite.addTestSuite( PXLockManagerTestCase.class);
-//		suite.addTestSuite( PXSemaphoreTestCase.class);
-//		suite.addTestSuite( PXPoolTestCase.class);
+		suite.addTestSuite( PXObjectUtilityTestCase.class);
+		suite.addTest( new PXPathUtilityTestCase());
+		suite.addTestSuite( PXStringUtilityTestCase.class);
+		suite.addTestSuite( PXArrayUtilityTestCase.class);
+		suite.addTestSuite( PXFilePathTestCase.class);
+		suite.addTestSuite( PXCipherTestCase.class);
+		suite.addTestSuite( PXStreamUtilityTestCase.class);
+		suite.addTestSuite( SZNotificationTestCase.class);
+		suite.addTestSuite( PXExtensionFileFilterTestCase.class);
+		suite.addTestSuite( PXCacheMapTestCase.class);
+		suite.addTestSuite( PXFixedDepthListTestCase.class);
+		suite.addTestSuite( PXRationalTestCase.class);
+		suite.addTestSuite( PXDateUtilityTestCase.class);
+		suite.addTestSuite( SZRuntimeTestCase.class);
+		suite.addTestSuite( SZPrivilegedTestCase.class);
+		suite.addTestSuite( SZKeyValueTestCase.class);
+		suite.addTestSuite( PXKeyValueUtilityTestCase.class);
+		suite.addTestSuite( PXRegexFilenameFilterTestCase.class);
+		suite.addTestSuite( PXZipTestCase.class);
+		suite.addTestSuite( PXJobTestCase.class);
+		suite.addTestSuite( PXComparableUtilityTestCase.class);
+		suite.addTestSuite( SZQualifierTestCase.class);
+		suite.addTestSuite( PXIntegerIteratorTestCase.class);
+		suite.addTestSuite( PXPasswordGeneratorTestCase.class);
+		suite.addTestSuite( PXListUtilityTestCase.class);
+		suite.addTestSuite( PXBooleanUtilityTestCase.class);
+
+		suite.addTestSuite( PXLockManagerTestCase.class);
+		suite.addTestSuite( PXSemaphoreTestCase.class);
+		suite.addTestSuite( PXPoolTestCase.class);
 
 		return suite;
 	}

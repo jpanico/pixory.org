@@ -1,4 +1,4 @@
-// $Id: PXImageMetadataTestCase.java,v 1.5 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXImageMetadataTestCase.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -123,6 +123,6 @@ public class PXImageMetadataTestCase extends TestCase
 		LOG.debug( "extendedDisplayMap: " + extendedDisplayMap);
 
 		assertEquals( "sRGB", extendedDisplayMap.get( "Farbraum"));
-		assertEquals( "144", extendedDisplayMap.get( "X Auflšsun"));
+		assertEquals( "4.50", extendedDisplayMap.get( "Brennweite"));
 	}
 }

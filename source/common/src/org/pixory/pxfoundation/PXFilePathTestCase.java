@@ -1,4 +1,4 @@
-// $Id: PXFilePathTestCase.java,v 1.5 2004/11/17 23:27:06 jpanico Exp $
+// $Id: PXFilePathTestCase.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -153,7 +153,7 @@ public class PXFilePathTestCase extends TestCase
 		assertEquals( aDifference, aSourcePath.getDifference( aTargetPath));
 	}
 
-	public void testPathByAppending()
+	public void testPathByAppendingElements()
 	{
 		String aSourcePathString = null;
 		String aTargetPathString = null;
@@ -219,59 +219,126 @@ public class PXFilePathTestCase extends TestCase
 			aSourcePath.pathByAppendingPathElements( someElements));
 	}
 
+	public void testPathByAppendingElement()
+	{
+		String sourcePathString = "/aaaa/bbbb";
+		PXFilePath sourcePath = new PXFilePath(sourcePathString);
+		PXFilePath resultPath = sourcePath.pathByAppendingPathElement(null);
+		
+		assertEquals(sourcePath, resultPath);
+		
+		resultPath = sourcePath.pathByAppendingPathElement("cccc");
+		
+		assertEquals("/aaaa/bbbb/cccc", resultPath.getPath());
+	}
+	
+	public void testPathByReplacing()
+	{
+		PXFilePath sourcePath = new PXFilePath("aaaa");
+		PXFilePath resultPath = sourcePath.pathByReplacingLastPathElement("bbbb");
+		PXFilePath referencePath = new PXFilePath("bbbb");
+		
+		assertEquals(referencePath, resultPath);
+		
+		sourcePath = new PXFilePath("/aaaaa");
+		resultPath = sourcePath.pathByReplacingLastPathElement("bbbb");
+		assertEquals(referencePath, resultPath);
+		
+		sourcePath = new PXFilePath("/aaaaa/bbbb");
+		resultPath = sourcePath.pathByReplacingLastPathElement("cccc");
+		referencePath = new PXFilePath("/aaaaa/cccc");
+		assertEquals(referencePath, resultPath);
+		
+	}
+	
 	public void testPathByRemoving()
 	{
-		String aSourcePathString = null;
-		String aTargetPathString = null;
+		String sourcePathString = null;
+		String targetPathString = null;
 
 		if (SystemUtils.IS_OS_WINDOWS)
 		{
-			aSourcePathString = "c:\\aaaa\\bbbb";
-			aTargetPathString = "c:\\aaaa\\";
+			sourcePathString = "c:\\aaaa\\bbbb";
+			targetPathString = "c:\\aaaa\\";
 		}
 		else
 		{
-			aSourcePathString = "/aaaa/bbbb";
-			aTargetPathString = "/aaaa/";
+			sourcePathString = "/aaaa/bbbb";
+			targetPathString = "/aaaa/";
 		}
 
-		PXFilePath aSourcePath = new PXFilePath( aSourcePathString);
-		PXFilePath aTargetPath = new PXFilePath( aTargetPathString);
+		PXFilePath sourcePath = new PXFilePath( sourcePathString);
+		PXFilePath targetPath = new PXFilePath( targetPathString);
 
-		assertEquals( aTargetPath, aSourcePath.pathByRemovingLastPathElement());
+		assertEquals( targetPath, sourcePath.pathByRemovingLastPathElement());
 
-		aSourcePathString = "/";
+		sourcePathString = "/";
 
-		aSourcePath = new PXFilePath( aSourcePathString);
+		sourcePath = new PXFilePath( sourcePathString);
 
-		assertNull( aSourcePath.pathByRemovingLastPathElement());
+		try
+		{
+			sourcePath.pathByRemovingLastPathElement();
+			fail( "Expected IllegalArgumentException");
+		}
+		catch (IllegalArgumentException anException)
+		{
+		}
 	}
 
-	public void testIsParent()
+	public void testPathByTruncating()
 	{
-		PXFilePath aCurrentPath = PXFilePath.getCurrentFilePath();
-		PXFilePath aTestPath = null;
+		PXFilePath sourcePath = new PXFilePath("/aaaa/bbbb/cccc/dddd/eeee");
+		PXFilePath targetPath = new PXFilePath("/aaaa/bbbb/cccc/");
+		PXFilePath resultPath = sourcePath.pathByTruncatingPathElements(2);
+		
+		assertEquals( targetPath, resultPath);
+		
+		targetPath = new PXFilePath("/aaaa/bbbb/cccc/dddd/eeee");
+		resultPath = sourcePath.pathByTruncatingPathElements(0);
+		
+		assertEquals( targetPath, resultPath);
+		
+		targetPath = new PXFilePath("/aaaa");
+		resultPath = sourcePath.pathByTruncatingPathElements(4);
+		
+		assertEquals( targetPath, resultPath);
+		
+		try
+		{
+			sourcePath.pathByTruncatingPathElements(6);
+			fail( "Expected IllegalArgumentException");
+		}
+		catch (IllegalArgumentException anException)
+		{
+		}
+	}
+	
+	public void testIsSubPath()
+	{
+		PXFilePath currentPath = PXFilePath.getCurrentFilePath();
+		PXFilePath testPath = null;
 
-		assertTrue( !aCurrentPath.isParent( aTestPath));
+		assertTrue( !currentPath.isSubPath( testPath));
 
-		File aCurrentFile = aCurrentPath.getFile();
+		File currentFile = currentPath.getFile();
 
-		aTestPath = new PXFilePath( aCurrentFile);
+		testPath = new PXFilePath( currentFile);
 
-		assertTrue( !aCurrentPath.isParent( aTestPath));
+		assertTrue( currentPath.isSubPath( testPath));
 
-		File aParentFile = aCurrentFile.getParentFile();
+		File parentFile = currentFile.getParentFile();
 
-		aTestPath = new PXFilePath( aParentFile);
+		testPath = new PXFilePath( parentFile);
 
-		assertTrue( aCurrentPath.isParent( aTestPath));
+		assertTrue( currentPath.isSubPath( testPath));
 
-		File aTempDirectory = PXFileUtility.getTempDirectory();
+		File tempDirectory = PXFileUtility.getTempDirectory();
 
-		aTestPath = new PXFilePath( aTempDirectory);
+		testPath = new PXFilePath( tempDirectory);
 
-		assertTrue( !aCurrentPath.isParent( aTestPath));
-		assertTrue( !aTestPath.isParent( aCurrentPath));
+		assertTrue( !currentPath.isSubPath( testPath));
+		assertTrue( !testPath.isSubPath( currentPath));
 
 	}
 

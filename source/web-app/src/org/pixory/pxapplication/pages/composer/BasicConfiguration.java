@@ -1,4 +1,4 @@
-// $Id: BasicConfiguration.java,v 1.6 2004/11/17 21:52:23 jpanico Exp $
+// $Id: BasicConfiguration.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -41,8 +41,6 @@ import org.pixory.pxmodel.PXUserAccount;
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationConfiguration;
 import org.pixory.pxapplication.PXApplicationVisit;
-import org.pixory.pxapplication.PXNavigationTree;
-import org.pixory.pxapplication.PXNavigator;
 import org.pixory.pxapplication.pages.Message;
 
 public class BasicConfiguration extends ApplicationComposerFormPage
@@ -314,42 +312,42 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 		_smtpPassword = smtpPassword;
 	}
 
-	public void submitForm(IRequestCycle cycle)
+	public void submitForm(IRequestCycle cycle_)
 	{
-		String aValidationFailure = this.validateFormValues( cycle);
+		String validationFailure = this.validateFormValues( cycle_);
 
-		if (aValidationFailure == null)
+		if (validationFailure == null)
 		{
-			PXUserAccount anAccount = this.getAdminAccount();
+			PXUserAccount account = this.getAdminAccount();
 
-			anAccount.setConfiguration(
+			account.setConfiguration(
 				PXConfigurationAttribute.IMAGE_ROOT,
 				this.getImageRoot());
-			anAccount.setUsername( this.getUsername());
+			account.setUsername( this.getUsername());
 
-			String aPassword = this.getPassword();
-			if ((aPassword != null) && (!aPassword.equals( DUMMY_PASSWORD)))
+			String password = this.getPassword();
+			if ((password != null) && (!password.equals( DUMMY_PASSWORD)))
 			{
-				anAccount.setPasswordFromClear( aPassword);
+				account.setPasswordFromClear( password);
 			}
-			PXPerson aPerson = anAccount.getPerson();
-			if (aPerson != null)
+			PXPerson person = account.getPerson();
+			if (person != null)
 			{
-				aPerson.setName( this.getPersonName());
-				aPerson.setPrimaryAddressString( this.getEmailAddress());
+				person.setName( this.getPersonName());
+				person.setPrimaryAddressString( this.getEmailAddress());
 			}
 
-			PXUserAccount.saveAccount( anAccount);
+			PXUserAccount.saveAccount( account);
 
-			PXApplicationConfiguration theApplicationConfiguration = this.getApplicationConfiguration();
+			PXApplicationConfiguration applicationConfiguration = this.getApplicationConfiguration();
 
-			theApplicationConfiguration.setSmtpHost( _smtpHost);
-			theApplicationConfiguration.setSmtpAuth( _smtpAuthenticate);
-			theApplicationConfiguration.setSmtpAuthUsername( _smtpUsername);
-			theApplicationConfiguration.setSmtpAuthPassword( _smtpPassword);
+			applicationConfiguration.setSmtpHost( _smtpHost);
+			applicationConfiguration.setSmtpAuth( _smtpAuthenticate);
+			applicationConfiguration.setSmtpAuthUsername( _smtpUsername);
+			applicationConfiguration.setSmtpAuthPassword( _smtpPassword);
 
-			PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
-			aVisit.setUserAccount( anAccount);
+			PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
+			visit.setUserAccount( account);
 
 			this.notifyChangeListeners();
 
@@ -359,15 +357,15 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 			// HACK ALERT!! we may have just changed the imageRoot, in which
 			// case the selectedPath might no longer be valid. So make sure
 			// that the user goes back to the top of the NavigationTree
-			PXNavigator aNavigator = this.getNavigator();
+//			PXNavigator aNavigator = this.getNavigator();
 
-			aNavigator.clearSelectionUnderRoot(
-				PXNavigationTree.PHOTOS_ROOT_NODE_NAME,
-				cycle);
+//			aNavigator.clearSelectionUnderRoot(
+//				PXNavigationTree.PHOTOS_ROOT_NODE_NAME,
+//				cycle);
 		}
 		else
 		{
-			this.addErrorMessage( aValidationFailure);
+			this.addErrorMessage( validationFailure);
 		}
 	}
 

@@ -1,4 +1,4 @@
-// $Id: ApplicationPage.java,v 1.7 2004/11/18 02:58:31 jpanico Exp $
+// $Id: ApplicationPage.java,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -40,9 +40,8 @@ import org.pixory.pxapplication.PXApplicationConfiguration;
 import org.pixory.pxapplication.PXApplicationEngine;
 import org.pixory.pxapplication.PXApplicationVisit;
 import org.pixory.pxapplication.PXComposerVisit;
-import org.pixory.pxapplication.PXNavigationNode;
-import org.pixory.pxapplication.PXNavigationTree;
 import org.pixory.pxapplication.PXNavigator;
+import org.pixory.pxapplication.PXSubject;
 
 /**
  * The base class for all pages in the application
@@ -98,74 +97,71 @@ public abstract class ApplicationPage extends PXBasePage
 	 * check that the application is configured, if not, send to BasicConfig
 	 * check that the visitor has the requisite AccessType for the requested page
 	 */
-	public void validate(IRequestCycle cycle)
+	public void validate(IRequestCycle cycle_)
 	{
-		super.validate( cycle);
+		super.validate( cycle_);
 
 		// no application page is accessible if app isn't configured
 		if (!PXApplicationConfiguration.getInstance().isConfigured())
 		{
-			PXApplicationEngine anEngine = (PXApplicationEngine) cycle.getEngine();
+			PXApplicationEngine engine = (PXApplicationEngine) cycle_.getEngine();
 
 			// dummy login just to get us through the setup process
-			anEngine.login( null, null, cycle);
+			engine.login( null, null, cycle_);
 
-			PXComposerVisit aVisit = (PXComposerVisit) this.getVisit();
-			PXNavigator aNavigator = aVisit.getNavigator();
+			PXComposerVisit visit = (PXComposerVisit) this.getVisit();
+			PXNavigator navigator = visit.getNavigator();
 
-			aNavigator.redirectToNodeAtPath(
-				PXNavigationTree.CONFIG_ROOT_NODE_NAME
-					+ PXNavigationNode.PATH_SEPARATOR
-					+ PXNavigationTree.BASIC_NODE_NAME,
-				PXNavigationTree.BASIC_PATH_ROOT_LABEL_KEY,
+			// XXX NEEDS TESTING !!!
+			navigator.redirectToSubject(
+				PXSubject.BASIC_CONFIGURATION_SUBJECT,
 				"The application is not configured",
-				cycle);
-
+				cycle_);
 		}
 
-		PXUserAccount.Type[] someRequiredTypes = this.getAccessTypes();
+		PXUserAccount.Type[] requiredTypes = this.getAccessTypes();
 
 		// if there are no required types, then access is automatic
-		if ((someRequiredTypes != null) && (someRequiredTypes.length > 0))
+		if ((requiredTypes != null) && (requiredTypes.length > 0))
 		{
-			PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
+			PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
 
-			PXUserAccount.Type aVisitorType = null;
+			PXUserAccount.Type visitorType = null;
 
-			if (aVisit != null)
+			if (visit != null)
 			{
-				aVisitorType = aVisit.getUserAccountType();
+				visitorType = visit.getUserAccountType();
 			}
 
-			if (aVisitorType != null)
+			if (visitorType != null)
 			{
-				if (!ArrayUtils.contains( someRequiredTypes, aVisitorType))
+				if (!ArrayUtils.contains( requiredTypes, visitorType))
 				{
-					String aRedirectPageName = "Message";
-					Message aRedirectPage = (Message) cycle.getPage( aRedirectPageName);
+					String redirectPageName = "Message";
+					Message redirectPage = (Message) cycle_.getPage( redirectPageName);
 
-					aRedirectPage.setMessageSelector( Message.PAGE_ACCESS_DENIED_MESSAGE);
+					redirectPage.setMessageSelector( Message.PAGE_ACCESS_DENIED_MESSAGE);
 
 					throw new PageRedirectException(
 						null,
 						this,
 						null,
-						aRedirectPageName);
+						redirectPageName);
 				}
 			}
 			// the user is not logged in, so try to send to login page,
 			// unless login is disabled, in which case they pass
 			else
 			{
-				RequestContext aRequestContext = cycle.getRequestContext();
+				RequestContext requestContext = cycle_.getRequestContext();
 
 				if (PXApplicationConfiguration.getInstance().isLoginDisabled()
-					&& (PXRequestContextUtility.isRequestFromLan( aRequestContext)))
+					&& (PXRequestContextUtility.isRequestFromLan( requestContext)))
 				{
-					PXApplicationEngine anEngine = (PXApplicationEngine) cycle.getEngine();
+					PXApplicationEngine engine = (PXApplicationEngine) cycle_.getEngine();
 
 					// should trigger an automagic Composer login
-					anEngine.login( null, null, cycle);
+					engine.login( null, null, cycle_);
 					// this page may have already cached an initial Visit object
 					// which needs to be decached after our login has established
 					// the real login
@@ -173,7 +169,7 @@ public abstract class ApplicationPage extends PXBasePage
 				}
 				else
 				{
-					Login loginPage = (Login) cycle.getPage( "Login");
+					Login loginPage = (Login) cycle_.getPage( "Login");
 
 					throw new PageRedirectException( loginPage);
 				}

@@ -1,4 +1,4 @@
-// $Id: IndividualInfoEditor.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: IndividualInfoEditor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -26,75 +26,30 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 
-import org.pixory.pxfoundation.PXPathUtility;
-
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 import org.pixory.pxmodel.PXUserAccount;
 
-import org.pixory.pxapplication.PXNavigator;
-
-public class IndividualInfoEditor extends ApplicationComposerFormPage
+public class IndividualInfoEditor extends ContactComposerPage
 {
 	private static final Log LOG = LogFactory.getLog( IndividualInfoEditor.class);
 
 	private static final String SAVE_SUCCESS_MESSAGE_KEY = "save-success-message";
 	private static final String MISSING_NAME_MESSAGE_KEY = "missing-name-message";
 
-	private String _contactName;
 	private String _contactAddress;
-	private PXPerson _contact;
 	private PXUserAccount _account;
 	private String _accountClearPassword;
-
-	public String getContactName()
-	{
-		if (_contactName == null)
-		{
-			PXNavigator aNavigator = this.getNavigator();
-
-			if (aNavigator != null)
-			{
-				String aTargetPath = aNavigator.getCurrentTargetPath();
-				if (aTargetPath != null)
-				{
-					_contactName = PXPathUtility.lastPathComponent(
-						aTargetPath,
-						PXNavigator.TARGET_PATH_DELIMETER);
-				}
-			}
-		}
-		return _contactName;
-	}
-
-	public void setContactName(String contactName)
-	{
-		_contactName = contactName;
-	}
-
-	public PXPerson getContact()
-	{
-		if (_contact == null)
-		{
-			PXPerson aUser = this.getUser();
-
-			if (aUser != null)
-			{
-				_contact = aUser.getPersonContactForName( this.getContactName());
-			}
-		}
-		return _contact;
-	}
 
 	public String getContactAddress()
 	{
 		if (_contactAddress == null)
 		{
-			PXPerson aContact = this.getContact();
+			PXPerson contact = (PXPerson)this.getContact();
 
-			if (aContact != null)
+			if (contact != null)
 			{
-				_contactAddress = aContact.getPrimaryAddressString();
+				_contactAddress = contact.getPrimaryAddressString();
 			}
 		}
 		return _contactAddress;
@@ -248,16 +203,16 @@ public class IndividualInfoEditor extends ApplicationComposerFormPage
 
 					// the targetPath might have changed as a result of the editing
 					// operation, so set the new targetPath into navigator
-					PXNavigator aNavigator = this.getNavigator();
-					String aNodePath = aNavigator.getCurrentNavigationNodePath();
-					String aTargetPath = aNavigator.getCurrentTargetPath();
-
-					aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
-						aTargetPath,
-						aName,
-						PXNavigator.TARGET_PATH_DELIMETER);
-
-					aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
+//					PXNavigator aNavigator = this.getNavigator();
+//					String aNodePath = aNavigator.getCurrentNavigationNodePath();
+//					String aTargetPath = aNavigator.getCurrentTargetPath();
+//
+//					aTargetPath = PXPathUtility.pathByReplacingLastPathComponent(
+//						aTargetPath,
+//						aName,
+//						PXNavigator.TARGET_PATH_DELIMETER);
+//
+//					aNavigator.selectNodeAtPath( aNodePath, aTargetPath, cycle);
 				}
 			}
 			catch (Exception e)
@@ -274,9 +229,7 @@ public class IndividualInfoEditor extends ApplicationComposerFormPage
 
 	public void detach()
 	{
-		_contactName = null;
 		_contactAddress = null;
-		_contact = null;
 		_account = null;
 		_accountClearPassword = null;
 

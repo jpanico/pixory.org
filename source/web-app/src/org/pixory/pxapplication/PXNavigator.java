@@ -1,4 +1,4 @@
-// $Id: PXNavigator.java,v 1.7 2004/11/17 21:52:24 jpanico Exp $
+//$Id: PXNavigator.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -24,433 +24,328 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.commons.lang.Validate;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.PageRedirectException;
 
 import org.pixory.pxfoundation.PXFilePath;
-import org.pixory.pxfoundation.PXStringUtility;
+import org.pixory.pxfoundation.PXListUtility;
 
 import org.pixory.pxtapestry.PXBasePage;
 import org.pixory.pxtapestry.PXMenuBarDelegate;
 import org.pixory.pxtapestry.PXMenuPaneDelegate;
 import org.pixory.pxtapestry.PXPathBarDelegate;
 
-/**
- * This guy stores all of the session navigational state for Composer. It's
- * stored in the Visit, so it potentially gets serialized
- */
 public class PXNavigator extends Object implements PXMenuBarDelegate,
 	PXMenuPaneDelegate, PXPathBarDelegate, Serializable
 {
+	private static final String ROOT_SUBJECT_PATH_ELEMENT = "/";
+	
 	private static final Log LOG = LogFactory.getLog( PXNavigator.class);
-
-	public static final String TARGET_PATH_DELIMETER = ">";
-
+	
 	/**
-	 * initial values, before user has made any selections
+	 * remember last selection for each Area
 	 */
-	private static SelectionRecord[] _startingSelectionRecords;
-
-	private int _currentSelectionRecordIndex;
-	/**
-	 * one SelectionRecord for each root
-	 */
-	private SelectionRecord[] _selectionRecords = new SelectionRecord[PXNavigationTree.getRoots().size()];
-
-	static
-	{
-		_startingSelectionRecords = new SelectionRecord[PXNavigationTree.getRoots().size()];
-
-		// set up a starting SelectionRecord for each root
-		String aStartingTargetPath = PXNavigationTree.ALBUMS_PATH_ROOT_LABEL_KEY;
-		String aStartingNodePath = PXNavigationTree.PHOTOS_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR + PXNavigationTree.BYALBUM_NODE_NAME;
-		int aRootIndex = PXNavigationTree.getRootIndexForPath( aStartingNodePath);
-
-		_startingSelectionRecords[aRootIndex] = new SelectionRecord(
-			aStartingNodePath,
-			aStartingTargetPath);
-
-		aStartingTargetPath = PXNavigationTree.INDIVIDUALS_PATH_ROOT_LABEL_KEY;
-		aStartingNodePath = PXNavigationTree.CONTACTS_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR
-			+ PXNavigationTree.INDIVIDUALS_NODE_NAME;
-		aRootIndex = PXNavigationTree.getRootIndexForPath( aStartingNodePath);
-
-		_startingSelectionRecords[aRootIndex] = new SelectionRecord(
-			aStartingNodePath,
-			aStartingTargetPath);
-
-		aStartingTargetPath = PXNavigationTree.SHARING_PATH_ROOT_LABEL_KEY;
-		aStartingNodePath = PXNavigationTree.SHARING_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR + PXNavigationTree.SHARING_NODE_NAME;
-		aRootIndex = PXNavigationTree.getRootIndexForPath( aStartingNodePath);
-
-		_startingSelectionRecords[aRootIndex] = new SelectionRecord(
-			aStartingNodePath,
-			aStartingTargetPath);
-
-		aStartingTargetPath = PXNavigationTree.BASIC_PATH_ROOT_LABEL_KEY;
-		aStartingNodePath = PXNavigationTree.CONFIG_ROOT_NODE_NAME
-			+ PXNavigationNode.PATH_SEPARATOR + PXNavigationTree.BASIC_NODE_NAME;
-		aRootIndex = PXNavigationTree.getRootIndexForPath( aStartingNodePath);
-
-		_startingSelectionRecords[aRootIndex] = new SelectionRecord(
-			aStartingNodePath,
-			aStartingTargetPath);
-
-		aStartingTargetPath = null;
-		aStartingNodePath = PXNavigationTree.LOGOUT_ROOT_NODE_NAME;
-		aRootIndex = PXNavigationTree.getRootIndexForPath( aStartingNodePath);
-
-		_startingSelectionRecords[aRootIndex] = new SelectionRecord(
-			aStartingNodePath,
-			aStartingTargetPath);
-	}
-
+	private Selection[] _selections = new Selection[PXSubject.AREAS.length];
+	private int _currentSelectionIndex;
+	private List _menuBarLabels;
+	
 	public PXNavigator()
 	{
-		for (int i = (_selectionRecords.length - 1); i >= 0; i--)
+	}
+	
+	public void selectArea(PXSubject.Area area_, IRequestCycle cycle_)
+	{
+		LOG.debug("area_: " + area_);
+		
+		if( area_ != null)
 		{
-			SelectionRecord aStartingRecord = _startingSelectionRecords[i];
-			this.recordSelection(
-				aStartingRecord.getNavigationNodePath(),
-				aStartingRecord.getTargetPath());
+			int areaIndex = PXSubject.getIndexForArea(area_);
+			
+			this.selectAreaAtIndex(areaIndex, cycle_);
 		}
 	}
 
-	public PXNavigationNode getCurrentNode()
+	private void selectAreaAtIndex(int areaIndex_, IRequestCycle cycle_)
 	{
-		PXNavigationNode getCurrentNode = null;
-		SelectionRecord aSelectionRecord = this.getCurrentSelectionRecord();
-
-		if (aSelectionRecord != null)
-		{
-			getCurrentNode = PXNavigationTree.getNodeAtPath( aSelectionRecord.getNavigationNodePath());
-		}
-		return getCurrentNode;
+		LOG.debug("areaIndex: " + areaIndex_);
+		
+		_currentSelectionIndex = areaIndex_;
+		
+		Selection selection = this.getSelection()	;	
+		
+		this.activatePage(selection.getPage(), cycle_);
 	}
-
-	public String getCurrentNavigationNodePath()
+	
+	public void selectSection(PXSubject.Section section_, IRequestCycle cycle_)
 	{
-		String getCurrent = null;
-		SelectionRecord aSelectionRecord = this.getCurrentSelectionRecord();
+		LOG.debug("section_: " + section_);
 
-		if (aSelectionRecord != null)
+		if( section_ != null)
 		{
-			getCurrent = aSelectionRecord.getNavigationNodePath();
+			int areaIndex = PXSubject.getIndexForArea(section_.getArea());
+			
+			LOG.debug("areaIndex: " + areaIndex);
+			PXSubject subject = section_.getDefaultSubject();
+			String selectedPage = subject.getStartingPage();
+			Selection selection = new Selection(subject, selectedPage);
+			
+			_selections[areaIndex] = selection;
+			_currentSelectionIndex = areaIndex;
+			this.activatePage(selection.getPage(), cycle_);
 		}
-		return getCurrent;
-	}
-
-	public String getCurrentTargetPath()
-	{
-		String getCurrentTargetPath = null;
-		SelectionRecord aSelectionRecord = this.getCurrentSelectionRecord();
-
-		if (aSelectionRecord != null)
-		{
-			getCurrentTargetPath = aSelectionRecord.getTargetPath();
-		}
-		return getCurrentTargetPath;
-	}
-
-	public List getCurrentTargetPathElements()
-	{
-		List getCurrent = null;
-		SelectionRecord aSelectionRecord = this.getCurrentSelectionRecord();
-
-		if (aSelectionRecord != null)
-		{
-			getCurrent = aSelectionRecord.getTargetPathElements();
-		}
-		return getCurrent;
 	}
 
 	/**
-	 * @return a List PXNavigationNodes that are siblings of the currentNode(),
-	 *         including the currentNode itself
+	 * select subject_ and whatever default page that implies
 	 */
-	public List getCurrentPeers()
+	public void selectSubject(Object subject_, IRequestCycle cycle_)
 	{
-		List getCurrentPeers = null;
-		PXNavigationNode theCurrentNode = this.getCurrentNode();
+		LOG.debug("subject_: " + subject_);
+		
+		this.selectSubjectAndPage(subject_, null, cycle_);
+	}
 
-		if (theCurrentNode != null)
+	/**
+	 * select page named pageName_, leaving the subject unchanged
+	 */
+	public void selectPage(String pageName_, IRequestCycle cycle_)
+	{
+		if (pageName_ != null)
 		{
-			PXNavigationNode theParent = theCurrentNode.getParent();
-			if (theParent != null)
+			Selection currentSelection = this.getSelection();
+			PXSubject currentSubject = currentSelection.getSubject();
+
+			Validate.isTrue( currentSubject.hasPage( pageName_));
+
+			Selection newSelection = new Selection( currentSubject, pageName_);
+
+			_selections[_currentSelectionIndex] = newSelection;
+			this.activatePage( pageName_, cycle_);
+		}
+	}
+
+	public void selectSubjectAndPage(
+		Object subject_,
+		String pageName_,
+		IRequestCycle cycle_)
+	{
+		LOG.debug("subject_: " + subject_);
+		
+		if( subject_ != null)
+		{
+			PXSubject subject = getSubjectForTarget(subject_);
+			
+			LOG.debug("subject: " + subject);
+			
+			int areaIndex = PXSubject.getIndexForArea(subject.getArea());	
+			LOG.debug("areaIndex: " + areaIndex);
+			String selectedPage = pageName_;
+			
+			if( selectedPage == null)
 			{
-				getCurrentPeers = theParent.getChildren();
+				selectedPage = subject.getStartingPage();
+			}
+			
+			Validate.isTrue( subject.hasPage( selectedPage));
+			
+			Selection selection = new Selection(subject, selectedPage);
+			
+			_selections[areaIndex] = selection;
+			_currentSelectionIndex = areaIndex;
+			
+			if( cycle_ != null)
+			{
+				this.activatePage(selection.getPage(), cycle_);
+			}
+		}
+	}
+	
+	public String getLastPathElementForCurrentSubject(IRequestCycle cycle_)
+	{
+		String getLast = null;
+		Selection selection = this.getSelection();
+		PXSubject currentSubject = selection.getSubject();
+		
+		if( currentSubject != null)
+		{		
+			Locale locale = cycle_.getEngine().getLocale();
+			List pathElements = currentSubject.getSubjectPathElements(locale);
+			
+			getLast = (String)PXListUtility.getLast(pathElements);
+		}
+		
+		return getLast;
+	}
+	
+	/**
+	 * @param target_ can be either a PXSubject or a target for a 
+	 * PXSubject
+	 */
+	private static PXSubject getSubjectForTarget(Object target_)
+	{
+		PXSubject getSubjectForTarget = null;
+		
+		if( target_ != null)
+		{
+			if( target_ instanceof PXSubject)
+			{
+				getSubjectForTarget = (PXSubject)target_;
 			}
 			else
 			{
-				getCurrentPeers = new ArrayList( 1);
-				getCurrentPeers.add( theCurrentNode);
-			}
+				getSubjectForTarget = PXSubject.createSubjectForTarget(target_);
+			}			
 		}
-
-		return getCurrentPeers;
+		return getSubjectForTarget;
 	}
-
-	/**
-	 * selects the peer, of current node, having label; peers use the same
-	 * targetPath, except at TopLevel Nodes, where the targetPath changes
-	 */
-	private void selectPeerLabelled(String label_, IRequestCycle cycle_)
+	
+	// XXX NEEDS TESTING!!!
+	public void redirectToSubject(
+		Object subject_,
+		String message_,
+		IRequestCycle cycle_)
 	{
-		Locale locale = cycle_.getEngine().getLocale();
-		PXNavigationNode currentNode = this.getCurrentNode();
-		PXNavigationNode peerNode = currentNode.getPeerLabelled( label_, locale);
-		SelectionRecord currentRecord = this.getCurrentSelectionRecord();
-		String newTargetPath = currentRecord.getTargetPath();
-		String newNavigationPath = peerNode.getNodePath();
+		PXSubject subject = getSubjectForTarget(subject_);
+				
+		LOG.debug("subject: " + subject);
+		
+		this.selectSubject( subject, cycle_);
 
-		if (peerNode instanceof PXNavigationNode.TopLevel)
-		{
-			newTargetPath = ((PXNavigationNode.TopLevel) peerNode).getTargetPathRoot();
-		}
-
-		this.selectNodeAtPath( newNavigationPath, newTargetPath, cycle_);
+		throw new PageRedirectException(
+			message_,
+			null,
+			null,
+			subject.getStartingPage());
 	}
-
-	public void redirectToNodeAtPath(
-		String navigationNodePath,
-		String targetPath,
-		String message,
-		IRequestCycle cycle)
+	
+	// XXX NEEDS TESTING!!!
+	public void redirectToPage(
+		String pageName_,
+		String message_,
+		IRequestCycle cycle_)
 	{
-		this.selectNodeAtPath( navigationNodePath, targetPath, cycle);
+		this.selectPage( pageName_, cycle_);
 
-		PXNavigationNode aNode = PXNavigationTree.getNodeAtPath( navigationNodePath);
-
-		if (aNode != null)
-		{
-			throw new PageRedirectException(
-				message,
-				null,
-				null,
-				aNode.getPageName());
-		}
+		throw new PageRedirectException(
+			message_,
+			null,
+			null,
+			pageName_);
 	}
-
-	/**
-	 * select root at index and use whatever previously recorded selection
-	 * information is there
-	 */
-	public void selectRoot(int index, IRequestCycle cycle)
+	
+	public PXSubject getCurrentSubject()
 	{
-		SelectionRecord aSelectionRecord = this.getSelectionRecord( index);
-
-		// this implementation just re-records the already recorded ;)
-		if (aSelectionRecord != null)
-		{
-			this.selectNodeAtPath(
-				aSelectionRecord.getNavigationNodePath(),
-				aSelectionRecord.getTargetPath(),
-				cycle);
-		}
+		Selection currentSelection = this.getSelection();
+		
+		return currentSelection.getSubject();
 	}
-
+	
 	/**
-	 * this is node selection primitive that all node selection methods should go
-	 * through
+	 * primitive method that knows how to ensure that there are default values for 
+	 * the returned selection. Higher level methods should go through this whereever
+	 * possible
 	 */
-	public void selectNodeAtPath(
-		String navigationNodePath,
-		String targetPath,
-		IRequestCycle cycle)
+	private Selection getSelection()
 	{
-		LOG.debug( "navigationNodePath: " + navigationNodePath + " targetPath: "
-			+ targetPath);
+		Selection getSelection = _selections[_currentSelectionIndex];
 
-		if (navigationNodePath != null)
+		LOG.debug("getSelection: " + getSelection);
+		
+		if (getSelection == null)
 		{
-			PXNavigationNode aNode = this.recordSelection(
-				navigationNodePath,
-				targetPath);
+			PXSubject selectedSubject = PXSubject.AREAS[_currentSelectionIndex].getStartingSection().getDefaultSubject();		
+			LOG.debug("selectedSubject: " + selectedSubject);
+			
+			String selectedPage = selectedSubject.getStartingPage();
+			LOG.debug("selectedPage: " + selectedPage);
 
-			PXBasePage aPage = null;
-
-			try
-			{
-				aPage = (PXBasePage) cycle.getPage( aNode.getPageName());
-
-				cycle.activate( aPage);
-			}
-			catch (PageRedirectException e)
-			{
-				LOG.info( e);
-				cycle.activate( e.getTargetPageName());
-			}
+			getSelection = new Selection( selectedSubject, selectedPage);
+			_selections[_currentSelectionIndex] = getSelection;
 		}
-		else
-		{
-			LOG.warn( "null node");
-		}
+		return getSelection;
 	}
-
-	/**
-	 * resets selction state under specified root to its starting value, without
-	 * changing the currentSelectionIndex
-	 */
-	public void clearSelectionUnderRoot(String rootName, IRequestCycle cycle)
-	{
-		if (rootName != null)
-		{
-			int aCurrentIndex = _currentSelectionRecordIndex;
-			int aClearIndex = PXNavigationTree.getRootIndexForPath( rootName);
-			SelectionRecord aStartingRecord = _startingSelectionRecords[aClearIndex];
-
-			this.recordSelection(
-				aStartingRecord.getNavigationNodePath(),
-				aStartingRecord.getTargetPath());
-
-			_currentSelectionRecordIndex = aCurrentIndex;
-		}
-	}
-
-	/**
-	 */
-	private SelectionRecord getCurrentSelectionRecord()
-	{
-		return this.getSelectionRecord( _currentSelectionRecordIndex);
-	}
-
-	/**
-	 * ensures that record will be instantiated if it doesn't already exist
-	 */
-	private SelectionRecord getSelectionRecord(int index)
-	{
-		if (_selectionRecords[index] == null)
-		{
-			_selectionRecords[index] = new SelectionRecord( null, null);
-		}
-		return _selectionRecords[index];
-	}
-
-	/**
-	 * @return the selected Node
-	 */
-	private PXNavigationNode recordSelection(
-		String navigationNodePath,
-		String targetPath)
-	{
-		PXNavigationNode recordSelection = null;
-
-		if (navigationNodePath != null)
-		{
-			recordSelection = PXNavigationTree.getNodeAtPath( navigationNodePath);
-			if (recordSelection != null)
-			{
-				_currentSelectionRecordIndex = PXNavigationTree.getRootIndexForNode( recordSelection);
-				SelectionRecord aSelectionRecord = this.getSelectionRecord( _currentSelectionRecordIndex);
-
-				aSelectionRecord.setNavigationNodePath( navigationNodePath);
-				aSelectionRecord.setTargetPath( targetPath);
-			}
-		}
-		return recordSelection;
-	}
-
-	//	===========================================================================
-	//	PXMenuBarDelegate method(s)
-	//	---------------------------------------------------------------------------
-	/**
-	 * @return a List of Strings
-	 */
+	
 	public List getMenuBarLabels(IRequestCycle cycle_)
 	{
-		Locale locale = cycle_.getEngine().getLocale();
-
-		return PXNavigationTree.getRootLabels( locale);
+		if( _menuBarLabels == null)
+		{
+			Locale locale = cycle_.getEngine().getLocale();
+			
+			_menuBarLabels = new ArrayList();
+			
+			for(int i=0;i<PXSubject.AREAS.length;i++)
+			{
+				_menuBarLabels.add( PXSubject.AREAS[i].getLabel(locale));
+			}
+		}
+		return _menuBarLabels;
 	}
 
 	public String getSelectedMenuBarLabel(IRequestCycle cycle_)
 	{
-		String getSelectedLabel = null;
-		PXNavigationNode selectedRootNode = PXNavigationTree.getRoot( _currentSelectionRecordIndex);
 		Locale locale = cycle_.getEngine().getLocale();
-
-		if (selectedRootNode != null)
-		{
-			getSelectedLabel = PXNavigationTree.getLabelForNode(
-				selectedRootNode,
-				locale);
-		}
-
-		if (getSelectedLabel == null)
-		{
-			LOG.warn( "could not find selected label");
-
-			getSelectedLabel = (String) this.getMenuBarLabels( cycle_).get( 0);
-		}
-
-		LOG.debug( "getSelectedLabel: " + getSelectedLabel);
-
-		return getSelectedLabel;
+		
+		return PXSubject.AREAS[_currentSelectionIndex].getLabel(locale);
 	}
 
 	public void selectMenuBarLabel(String label_, IRequestCycle cycle_)
 	{
-		if (label_ != null)
+		if( label_ != null)
 		{
-			List rootLabels = this.getMenuBarLabels( cycle_);
-			int rootIndex = rootLabels.indexOf( label_);
-
-			this.selectRoot( rootIndex, cycle_);
+			List menuBarLabels = this.getMenuBarLabels(cycle_);
+			int selectionIndex = menuBarLabels.indexOf(label_);
+			
+			this.selectAreaAtIndex(selectionIndex, cycle_);
 		}
 	}
 
-	//	===========================================================================
-	//	PXMenuPaneDelegate method(s)
-	//	---------------------------------------------------------------------------
 	public List getMenuPaneLabels(IRequestCycle cycle_)
 	{
-		List getMenuPaneLabels = null;
-		List currentPeers = this.getCurrentPeers();
-
-		if ((currentPeers != null) && (currentPeers.size() > 0))
+		List getMenuPaneLabels = new ArrayList();
+		List sections = PXSubject.AREAS[_currentSelectionIndex].getSections();
+		
+		if( sections != null)
 		{
-			getMenuPaneLabels = new ArrayList( currentPeers.size());
-
 			Locale locale = cycle_.getEngine().getLocale();
-			Iterator peerIterator = currentPeers.iterator();
-
-			while (peerIterator.hasNext())
+			Iterator sectionIterator = sections.iterator();
+			while(sectionIterator.hasNext())
 			{
-				PXNavigationNode peer = (PXNavigationNode) peerIterator.next();
-				String label = PXNavigationTree.getLabelForNode( peer, locale);
-				getMenuPaneLabels.add( label);
+				PXSubject.Section section = (PXSubject.Section)sectionIterator.next();
+				String sectionLabel = section.getLabel(locale);
+				
+				getMenuPaneLabels.add(sectionLabel);
 			}
 		}
+		
+		LOG.debug("getMenuPaneLabels: " + getMenuPaneLabels);
 		return getMenuPaneLabels;
 	}
 
 	public String getSelectedMenuPaneLabel(IRequestCycle cycle_)
 	{
-		String getSelectedLabel = null;
-		PXNavigationNode currentNode = this.getCurrentNode();
-
-		if (currentNode != null)
-		{
-			Locale locale = cycle_.getEngine().getLocale();
-
-			getSelectedLabel = PXNavigationTree.getLabelForNode(
-				currentNode,
-				locale);
-		}
-
-		LOG.debug( "selected menu pane label: " + getSelectedLabel);
-
-		return getSelectedLabel;
+		Selection selection = this.getSelection();
+		PXSubject.Section selectedSection = selection.getSubject().getSection();
+		Locale locale = cycle_.getEngine().getLocale();
+		String getSelectedMenuPaneLabel = selectedSection.getLabel(locale);
+		
+		LOG.debug("getSelectedMenuPaneLabel: " +  getSelectedMenuPaneLabel);
+		return getSelectedMenuPaneLabel;
 	}
 
 	public void selectMenuPaneLabel(String label_, IRequestCycle cycle_)
 	{
-		this.selectPeerLabelled( label_, cycle_);
+		List menuPaneLabels = this.getMenuPaneLabels( cycle_);
+		int selectedSectionIndex = menuPaneLabels.indexOf( label_);
+
+		LOG.debug( "selectedSectionIndex: " + selectedSectionIndex);
+		PXSubject.Area currentArea = PXSubject.AREAS[_currentSelectionIndex];
+		List currentSections = currentArea.getSections();
+		PXSubject.Section selectedSection = (PXSubject.Section) currentSections.get( selectedSectionIndex);
+
+		this.selectSection( selectedSection, cycle_);
 	}
 
 	/**
@@ -458,193 +353,174 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 	 */
 	public List getPathElements(IRequestCycle cycle_)
 	{
-		List getPathElements = null;
-		String targetPath = this.getCurrentTargetPath();
+		Locale locale = cycle_.getEngine().getLocale();
 
-		getPathElements = PXStringUtility.tokenList(
-			targetPath,
-			TARGET_PATH_DELIMETER);
-
-		if ((getPathElements != null) && (getPathElements.size() > 0))
-		{
-			Locale locale = cycle_.getEngine().getLocale();
-			String candidateRootLabelKey = (String) getPathElements.get( 0);
-			String candidateRootLabel = PXNavigationTree.getLabel(
-				candidateRootLabelKey,
-				locale);
-
-			if (candidateRootLabel != null)
-			{
-				getPathElements.set( 0, candidateRootLabel);
-			}
-		}
-		return getPathElements;
+		return this.getSubjectPathElements(locale);
 	}
 
+	private List getSubjectPathElements(Locale locale_)
+	{
+		List getSubjectPathElements = new ArrayList();
+		Selection selection = this.getSelection();
+		PXSubject subject = selection.getSubject();
+		
+		while (subject != null)
+		{
+			LOG.debug( "subject: " + subject);
+
+			getSubjectPathElements.addAll( 0, subject.getSubjectPathElements( locale_));
+			LOG.debug("getSubjectPathElements: " + getSubjectPathElements);
+			
+			subject = subject.getParent();
+		}
+		
+		getSubjectPathElements.add(0, ROOT_SUBJECT_PATH_ELEMENT);
+		
+		return getSubjectPathElements;
+	}
+	
 	/**
-	 * PXPathBarDelegate method
+	 * perform a "rewind" in order to determine which subject the path belongs to
 	 */
 	public void selectPath(List path_, IRequestCycle cycle_)
 	{
-		if (path_ != null)
+		// we need "top-down" chain
+		List subjectChain = new ArrayList();
+		Selection selection = this.getSelection();
+		PXSubject subject = selection.getSubject();
+		
+		while (subject != null)
 		{
-			List selectedPath = new ArrayList( path_);
-			PXNavigationNode currentNode = this.getCurrentNode();
-			PXNavigationNode.TopLevel currentTopLevel = currentNode.getTopLevel();
-
-			if ((currentTopLevel != null) && (selectedPath.size() > 0))
+			LOG.debug( "subject: " + subject);
+			subjectChain.add(0, subject);
+			subject = subject.getParent();
+		}
+		
+		// now rewind
+		List pathElements = new ArrayList();
+		Locale locale = cycle_.getEngine().getLocale();
+		Iterator subjectIterator = subjectChain.iterator();
+		
+		int selectedPathSize = path_.size();
+		pathElements.add(ROOT_SUBJECT_PATH_ELEMENT);
+		subject = null;
+		while(subjectIterator.hasNext())
+		{
+			subject = (PXSubject)subjectIterator.next();
+			LOG.debug("subject: " + subject);
+			
+			pathElements.addAll( subject.getSubjectPathElements( locale));
+			LOG.debug("pathElements: " + pathElements);
+			
+			int pathElementsSize = pathElements.size();
+			int pathSizeDifference = pathElementsSize - selectedPathSize;
+			
+			if( pathSizeDifference >= 0)
 			{
-				String rootLabelKey = currentTopLevel.getTargetPathRoot();
-
-				selectedPath.set( 0, rootLabelKey);
-			}
-
-			PXNavigationNode handlingNode = currentNode;
-			while (handlingNode != null)
-			{
-				if (handlingNode.canHandleTargetPath( selectedPath))
+				if( pathSizeDifference > 0)
 				{
-					break;
+					subject.truncateSubjectPath(pathSizeDifference);
 				}
-				handlingNode = handlingNode.getParent();
+				break;
 			}
-
-			if (handlingNode != null)
-			{
-				String handlingNodePath = handlingNode.getNodePath();
-				String targetPath = PXStringUtility.stringByJoiningTokens(
-					selectedPath,
-					TARGET_PATH_DELIMETER);
-
-				this.selectNodeAtPath( handlingNodePath, targetPath, cycle_);
-			}
+		}
+		
+		if( subject != null)
+		{
+			this.selectSubject(subject, cycle_);
 		}
 	}
-
+	
 	/**
-	 * in this case, targetPath is interpreted relative to imageRoot
+	 * This is sort of a hack. It is purely a "convenience" method, not necessary for
+	 * proper functioning of the Navigator. It works only when the subject is under
+	 * the image root.
 	 */
-	public static PXFilePath getFilePathForTargetPath(List targetPath_)
+	public PXFilePath getPathUnderImageRoot()
 	{
-		PXFilePath getFilePath = null;
-		PXFilePath imageRoot = PXApplicationConfiguration.getInstance().getImageRoot();
-
-		if ((imageRoot != null) && (targetPath_ != null)
-			&& (targetPath_.size() > 0))
+		PXFilePath getPath = null;
+		Selection selection = this.getSelection();
+		
+		if (selection != null)
 		{
-			LOG.debug( "targetPath_: " + targetPath_);
+			PXSubject subject = selection.getSubject();
 
-			// the target path starts with Albums root identifier, which has to be
-			// stripped
-			List albumPathElements = targetPath_.subList( 1, targetPath_.size());
+			LOG.debug("subject: " + subject);
+			
+			if ((subject instanceof PXSubject.FolderSubject)
+				|| (subject instanceof PXSubject.AlbumSubject)
+				|| (subject instanceof PXSubject.ImageSubject))
+			{
+				// these are elements relative to the image root
+				List pathElements = this.getSubjectPathElements(null);
 
-			LOG.debug( "albumPathElements: " + albumPathElements);
-			getFilePath = imageRoot.pathByAppendingPathElements( albumPathElements);
+				LOG.debug("pathElements: " + pathElements);
+				
+				// the first element is a gratuitous '>'
+				pathElements.remove( 0);
 
-			LOG.debug( "getFilePath: " + getFilePath);
+				PXFilePath imageRoot = PXApplication.getApplication().getConfiguration().getImageRoot();
+
+				getPath = imageRoot.pathByAppendingPathElements( pathElements);
+				
+				LOG.debug("getPath: " + getPath);
+			}
 		}
-		return getFilePath;
+		return getPath;
 	}
-
+	
 	/**
-	 * the inverse of the above method
+	 * page activation primitive that all page setting methods should go through
 	 */
-	public static String getTargetPathForFilePath(PXFilePath filePath)
+	private void activatePage(String pageName_, IRequestCycle cycle_)
 	{
-		String getTargetPath = null;
-		PXFilePath anImageRoot = PXApplicationConfiguration.getInstance().getImageRoot();
+		LOG.debug("page_: " + pageName_);
+		
+		PXBasePage page = null;
 
-		LOG.debug( "filePath: " + filePath);
-
-		LOG.debug( "anImageRoot: " + anImageRoot);
-
-		if ((filePath != null) && (anImageRoot != null))
+		try
 		{
-			List someTargetPathElements = new ArrayList();
+			page = (PXBasePage) cycle_.getPage( pageName_);
 
-			someTargetPathElements.add( PXNavigationTree.ALBUMS_PATH_ROOT_LABEL_KEY);
-
-			List someDifferenceElements = filePath.getDifference( anImageRoot);
-
-			if (someDifferenceElements != null)
-			{
-				someTargetPathElements.addAll( someDifferenceElements);
-			}
-
-			getTargetPath = PXStringUtility.stringByJoiningTokens(
-				someTargetPathElements,
-				PXNavigator.TARGET_PATH_DELIMETER);
+			cycle_.activate( page);
 		}
-
-		LOG.debug( "getTargetPath: " + getTargetPath);
-
-		return getTargetPath;
+		catch (PageRedirectException e)
+		{
+			LOG.info( null, e);
+			cycle_.activate( e.getTargetPageName());
+		}
+		
 	}
-
-	/**
-	 * state needed to record selection of node
-	 */
-	private static class SelectionRecord extends Object
+	
+	private static class Selection extends Object
 	{
-		private static final Log LOG = LogFactory.getLog( SelectionRecord.class);
+		private PXSubject _subject;
+		private String _page;
 
-		private String _navigationNodePath;
-		private String _targetPath;
-
-		private SelectionRecord(String navigationNodePath, String targetPath)
+		private Selection(PXSubject subject_, String page_)
 		{
-			_navigationNodePath = navigationNodePath;
-			_targetPath = targetPath;
+			_subject = subject_;
+			_page = page_;
 		}
 
-		private String getNavigationNodePath()
+		public String getPage()
 		{
-			return _navigationNodePath;
+			return _page;
 		}
 
-		private void setNavigationNodePath(String navigationNodePath)
+		public void setPage(String page_)
 		{
-			_navigationNodePath = navigationNodePath;
+			_page = page_;
 		}
 
-		private String getTargetPath()
+		public PXSubject getSubject()
 		{
-			return _targetPath;
+			return _subject;
 		}
 
-		private List getTargetPathElements()
+		public void setSubject(PXSubject subject_)
 		{
-			List getTargetPathElements = null;
-			String aTargetPath = this.getTargetPath();
-
-			if (aTargetPath != null)
-			{
-				getTargetPathElements = PXStringUtility.tokenList(
-					aTargetPath,
-					TARGET_PATH_DELIMETER);
-			}
-			return getTargetPathElements;
-		}
-
-		private void setTargetPath(String targetPath)
-		{
-			_targetPath = targetPath;
-		}
-
-		private void setTargetPath(List pathElements)
-		{
-			if ((pathElements != null) && (pathElements.size() > 0))
-			{
-				String aTargetPath = PXStringUtility.stringByJoiningTokens(
-					pathElements,
-					TARGET_PATH_DELIMETER);
-
-				this.setTargetPath( aTargetPath);
-			}
-			else
-			{
-				this.setTargetPath( (String) null);
-			}
+			_subject = subject_;
 		}
 	}
 }
