@@ -1,4 +1,4 @@
-// $Id: PXApplicationEngine.java,v 1.7 2004/11/18 21:42:33 jpanico Exp $
+// $Id: PXApplicationEngine.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -31,6 +31,7 @@ import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IPage;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.PageRedirectException;
+import org.apache.tapestry.RedirectException;
 import org.apache.tapestry.StaleLinkException;
 import org.apache.tapestry.StaleSessionException;
 import org.apache.tapestry.engine.BaseEngine;
@@ -55,6 +56,8 @@ public class PXApplicationEngine extends BaseEngine
 
 	public static final String MISSING_USERNAMEPASSWORD = "missing-username/password";
 	public static final String INVALID_USERNAMEPASSWORD = "invalid-username/password";
+
+   private transient boolean _killSession;
 
 	public boolean service(RequestContext context) throws ServletException,
 		IOException
@@ -94,28 +97,18 @@ public class PXApplicationEngine extends BaseEngine
 		return service;
 	}
 
-	public void killSession(IRequestCycle cycle)
+	public void killSession(IRequestCycle cycle_)
 	{
+		RequestContext context = cycle_.getRequestContext();
 
-		try
-		{
-			RequestContext aContext = cycle.getRequestContext();
-			HttpSession aSession = aContext.getSession();
+		_killSession = true;
 
-			if (aSession != null)
-			{
-				aSession.invalidate();
-			}
+		// redirect to the Login page
+		String url = PXRequestCycleUtility.getPageUrl( cycle_, "Login");
 
-			// redirect to the Login page
-			String anUrl = PXRequestCycleUtility.getPageUrl( cycle, "Login");
+		LOG.debug( "redirecting to url: " + url);
 
-			aContext.redirect( anUrl);
-		}
-		catch (Exception e)
-		{
-			LOG.warn( null, e);
-		}
+		throw new RedirectException( url);
 	}
 
 	/**
@@ -182,19 +175,18 @@ public class PXApplicationEngine extends BaseEngine
 	 * extend the super method so that we can record the name of the last page
 	 * successfully rendered, for the handlestalelink hack
 	 */
-	public void renderResponse(IRequestCycle cycle, ResponseOutputStream output)
+	public void renderResponse(IRequestCycle cycle_, ResponseOutputStream output_)
 		throws ServletException, IOException
 	{
-		super.renderResponse( cycle, output);
+		super.renderResponse( cycle_, output_);
 
 		PXApplicationVisit aVisit = (PXApplicationVisit) this.getVisit();
-		IPage aPage = cycle.getPage();
+		IPage aPage = cycle_.getPage();
 
 		if ((aVisit != null) && (aPage != null))
 		{
 			aVisit.setLastPageRendered( aPage.getPageName());
 		}
-
 	}
 
 	/**
@@ -264,6 +256,23 @@ public class PXApplicationEngine extends BaseEngine
 			aVisit.cleanupAfterRequest( cycle);
 		}
 
+		if(_killSession)
+		{
+         try
+			{
+				HttpSession session = cycle.getRequestContext().getSession();
+
+				if (session != null)
+				{
+					session.invalidate();
+				}
+			}
+			catch (IllegalStateException e)
+			{
+				LOG.warn(null, e);
+			}			
+		}
+		
 		super.cleanupAfterRequest( cycle);
 	}
 

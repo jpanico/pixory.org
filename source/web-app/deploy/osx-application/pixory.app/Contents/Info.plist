@@ -36,7 +36,7 @@
 			<string>$JAVAROOT/lib/pxcommon.jar</string>
 			<string>$JAVAROOT/lib/activation-1.0.1.jar</string>
 			<string>$JAVAROOT/lib/jakarta-oro-2.0.6.jar</string>
-			<string>$JAVAROOT/lib/jetty-4.1.1.jar</string>
+			<string>$JAVAROOT/lib/jetty-5.0.0.jar</string>
 			<string>$JAVAROOT/lib/mail-1.2.jar</string>
 			<string>$JAVAROOT/lib/servlet-2.3.jar</string>
 			<string>$JAVAROOT/lib/castor-0.9.4.3-xml.jar</string>

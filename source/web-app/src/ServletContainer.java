@@ -1,4 +1,4 @@
-// $Id: ServletContainer.java,v 1.6 2004/11/17 23:27:06 jpanico Exp $
+// $Id: ServletContainer.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -76,18 +76,16 @@ public class ServletContainer extends Object implements Observer
 	private static final int CONNECTION_LINGER_TIME = -1;
 	/** to SocketListener; ms; */
 	private static final int CONNECTION_MAX_IDLE_TIME = 300000;
-	/** to SocketListener; ms; */
-	private static final int CONNECTION_MAX_STOP_TIME = 10000;
-	/** to SocketListener; */
 	private static final int CONNECTION_MAX_THREADS = 15;
 	/** to SocketListener; */
 	private static final int CONNECTION_MIN_THREADS = 5;
 
 	private static final String NOTIFICATION_NAME_SHUTDOWN = "shutdown";
-
-	private static Server _server;
+	
 	private static ServletContainer _instance;
 
+	private Server _server;
+	
 	private ServletContainer()
 	{
 	}
@@ -102,57 +100,52 @@ public class ServletContainer extends Object implements Observer
 		return _instance;
 	}
 
-	public static void main(String args[])
+	public static void main(String[] args_)
 	{
 		PXLogConfiguration.configure();
 		
-		boolean aShouldTerminate = false;
-		ServletContainer aContainer = null;
+		boolean shouldTerminate = false;
+		ServletContainer container = null;
 
 		try
 		{
 			PXApplicationInstaller.ensureInstalled();
 
-			// try to figure out why this PXDeMultiExceptionLog statement doesn't
-			// work
 			LOG.info( "starting jetty Servlet container");
 
-			aContainer = ServletContainer.getInstance();
-
-			//aContainer.configureJettyCodeLogging();
-			//aContainer.configureHttpRequestLogging();
-			aContainer.registerObserver();
+			container = ServletContainer.getInstance();
+			container.registerObserver();
 
 			try
 			{
-				aContainer.startServer();
+				container.startServer();
 			}
-			catch (Exception anException)
+			catch (Exception e)
 			{
-				if (anException instanceof MultiException)
+				if (e instanceof MultiException)
 				{
-					anException = ((MultiException) anException).getException( 0);
+					e = ((MultiException) e).getException( 0);
 				}
 
-				if ((anException instanceof BindException)
+				if ((e instanceof BindException)
 					&& (!PXApplicationConfiguration.getInstance().isRunDevelopment()))
 				{
-					String aMessage = "It appears that an instance of Pixory is already running!"
-						+ " Cannot start new instance";
-					LOG.warn( aMessage);
-					System.err.println( aMessage);
+					String message = "It appears that an instance of Pixory is already running!\nCannot start new instance!";
 
-					aShouldTerminate = true;
+					LOG.warn( message);
+					System.err.println( message);
+
+					shouldTerminate = true;
 				}
 				else
 				{
-					throw anException;
+					throw e;
 				}
 			}
 
-			if (aContainer != null)
+			if (container != null)
 			{
-				aContainer.ensureBrowserLaunch();
+				container.ensureBrowserLaunch();
 			}
 		}
 		catch (Throwable t)
@@ -160,9 +153,9 @@ public class ServletContainer extends Object implements Observer
 			LOG.error( null, t);
 		}
 
-		if (aShouldTerminate)
+		if (shouldTerminate)
 		{
-			aContainer.terminateServer();
+			container.terminateServer();
 		}
 	}
 
@@ -175,18 +168,18 @@ public class ServletContainer extends Object implements Observer
 		{
 			try
 			{
-				String aLaunchUrl = this.getLaunchUrl();
-				if (aLaunchUrl != null)
+				String launchUrl = this.getLaunchUrl();
+				if (launchUrl != null)
 				{
-					String aMessage = "Launching browser with URL: " + aLaunchUrl;
-					LOG.debug( aMessage);
+					String message = "Launching browser with URL: " + launchUrl;
+					LOG.debug( message);
 
-					BrowserLauncher.openURL( aLaunchUrl);
+					BrowserLauncher.openURL( launchUrl);
 				}
 				else
 				{
-					String aMessage = "Could not determine launch URL";
-					LOG.warn( aMessage);
+					String message = "Could not determine launch URL";
+					LOG.warn( message);
 				}
 			}
 			catch (Exception e)
@@ -198,9 +191,9 @@ public class ServletContainer extends Object implements Observer
 
 	private String getLaunchUrl()
 	{
-		Integer aServletPort = PXApplicationConfiguration.getInstance().getServletPort();
+		Integer servletPort = PXApplicationConfiguration.getInstance().getServletPort();
 
-		return "http://127.0.0.1:" + aServletPort
+		return "http://127.0.0.1:" + servletPort
 			+ "/pixory/pxapplication?service=page/AlbumBrowser";
 	}
 
@@ -208,38 +201,43 @@ public class ServletContainer extends Object implements Observer
 	{
 		if (_server == null)
 		{
-			PXApplicationConfiguration aConfiguration = PXApplicationConfiguration.getInstance();
+			PXApplicationConfiguration configuration = PXApplicationConfiguration.getInstance();
 
-			int aPort = aConfiguration.getServletPort().intValue();
-			InetAddrPort aSocketPort = new InetAddrPort( aPort);
-			SocketListener aListener = new SocketListener( aSocketPort);
-			String anApplicationPath = "lib/" + WEB_ARCHIVE_NAME;
+			int port = configuration.getServletPort().intValue();
+			InetAddrPort socketPort = new InetAddrPort( port);
+			SocketListener listener = new SocketListener( socketPort);
+			String applicationPath = "lib/" + WEB_ARCHIVE_NAME;
 
-			if (aConfiguration.isRunDevelopment())
+			LOG.debug("listener: " + listener);
+			
+			if (configuration.isRunDevelopment())
 			{
-				anApplicationPath = "../pxapplication";
+				applicationPath = ".";
+				
+				LOG.debug("applicationPath: " + new File(".").getAbsolutePath());
 			}
 
-			aListener.setLingerTimeSecs( CONNECTION_LINGER_TIME);
-			aListener.setMaxIdleTimeMs( CONNECTION_MAX_IDLE_TIME);
-			aListener.setMaxStopTimeMs( CONNECTION_MAX_STOP_TIME);
-			aListener.setMaxThreads( CONNECTION_MAX_THREADS);
-			aListener.setMinThreads( CONNECTION_MIN_THREADS);
+			listener.setLingerTimeSecs( CONNECTION_LINGER_TIME);
+			listener.setMaxIdleTimeMs( CONNECTION_MAX_IDLE_TIME);
+			listener.setMaxThreads( CONNECTION_MAX_THREADS);
+			listener.setMinThreads( CONNECTION_MIN_THREADS);
 
 			_server = new Server();
-			_server.addListener( aListener);
+			_server.addListener( listener);
 
-			WebApplicationContext anApplicationContext = _server.addWebApplication(
+			WebApplicationContext applicationContext = _server.addWebApplication(
 				APPLICATION_CONTEXT_PATH,
-				anApplicationPath);
-			ServletHandler aHandler = anApplicationContext.getServletHandler();
+				applicationPath);
+			applicationContext.setDefaultsDescriptor(null);
+			
+			ServletHandler handler = applicationContext.getServletHandler();
 
-			aHandler.addServlet( "/", "org.pixory.pxapplication.PXDefaultServlet");
-			ServletContext aServletContext = aHandler.getServletContext();
+			handler.addServlet( "/", "org.pixory.pxapplication.PXDefaultServlet");
+			ServletContext servletContext = handler.getServletContext();
 
-			if (aServletContext != null)
+			if (servletContext != null)
 			{
-				aServletContext.setAttribute(
+				servletContext.setAttribute(
 					CONTAINER_RUN_TYPE_KEY,
 					CONTAINER_RUN_TYPE_STANDALONE);
 			}
@@ -248,30 +246,30 @@ public class ServletContainer extends Object implements Observer
 				LOG.warn( "could not acquire ServletContext");
 			}
 
-			HttpContext aContext = _server.addContext( "/");
+			HttpContext context = _server.addContext( "/");
 
-			aContext.addHandler( new RedirectHandler( DEFAULT_SERVLET_PATH));
+			context.addHandler( new RedirectHandler( DEFAULT_SERVLET_PATH));
 		}
 		return _server;
 	}
 
 	private void startServer() throws Exception
 	{
-		Server aServer = getServer();
+		Server server = getServer();
 
-		if (aServer != null)
+		if (server != null)
 		{
-			aServer.start();
+			server.start();
 		}
 	}
 
 	private void stopServer() throws Exception
 	{
-		Server aServer = getServer();
+		Server server = getServer();
 
-		if (aServer != null)
+		if (server != null)
 		{
-			aServer.stop();
+			server.stop();
 		}
 	}
 
@@ -285,11 +283,11 @@ public class ServletContainer extends Object implements Observer
 	{
 		try
 		{
-			Server aServer = getServer();
+			Server server = getServer();
 
-			if (aServer != null)
+			if (server != null)
 			{
-				aServer.stop();
+				server.stop();
 			}
 
 			Thread.sleep( 7000);
@@ -300,59 +298,6 @@ public class ServletContainer extends Object implements Observer
 
 		System.exit( 0);
 	}
-
-	//	private void configureJettyCodeLogging()
-	//	{
-	//		Class theJettyLogSinkClazz = PXJettyLogSink.Log.class;
-	//		PXJettyLogSink aSink = new PXJettyLogSink(
-	//			theJettyLogSinkClazz,
-	//			PXDeMultiExceptionLog.DEBUG);
-	//		Log.instance().add( aSink);
-	//
-	//		Logger aJettyLogger = Logger.getLogger( theJettyLogSinkClazz);
-	//
-	//		if (aJettyLogger != null)
-	//		{
-	//			Level aLevel = aJettyLogger.getLevel();
-	//
-	//			if (aLevel != null)
-	//			{
-	//				if (Level.DEBUG.isGreaterOrEqual( aLevel))
-	//				{
-	//					Code.setDebug( true);
-	//
-	//					if (aLevel == Level.DEBUG)
-	//					{
-	//						Code.setVerbose( 0);
-	//					}
-	//					else if (aLevel instanceof PXJettyLogLevel)
-	//					{
-	//						if (((PXJettyLogLevel) aLevel) == PXJettyLogLevel.TRACE)
-	//						{
-	//							Code.setVerbose( 1);
-	//						}
-	//						else if (((PXJettyLogLevel) aLevel) == PXJettyLogLevel.OBSESS)
-	//						{
-	//							Code.setVerbose( 2);
-	//						}
-	//					}
-	//				}
-	//			}
-	//		}
-	//	}
-
-	//	public void configureHttpRequestLogging() throws Exception
-	//	{
-	//		Server aServer = getServer();
-	//
-	//		if (aServer != null)
-	//		{
-	//			PXRequestLog aRequestLog = new PXRequestLog(
-	//				PXDeMultiExceptionLog.DEBUG);
-	//
-	//			aServer.setRequestLog( aRequestLog);
-	//		}
-	//	}
 
 	/**
 	 * Register this instance of ServletContainer with SZNotification. We are
@@ -608,22 +553,22 @@ public class ServletContainer extends Object implements Observer
 		}
 
 		public void handle(
-			String pathInContext,
-			String pathParams,
-			HttpRequest request,
-			HttpResponse response) throws HttpException, IOException
+			String pathInContext_,
+			String pathParams_,
+			HttpRequest request_,
+			HttpResponse response_) throws HttpException, IOException
 		{
-			LOG.info( "handling pathInContext: " + pathInContext + " pathParams: "
-				+ pathParams);
+			LOG.info( "handling pathInContext: " + pathInContext_ + " pathParams: "
+				+ pathParams_);
 
-			StringBuffer aNewUrl = request.getRootURL().append( _redirectPath);
+			StringBuffer aNewUrl = request_.getRootURL().append( _redirectPath);
 
-			response.setField( HttpFields.__Location, aNewUrl.toString());
-			response.setStatus( HttpResponse.__302_Moved_Temporarily);
+			response_.setField( HttpFields.__Location, aNewUrl.toString());
+			response_.setStatus( HttpResponse.__302_Moved_Temporarily);
 			// shouldn't really need this. Workaround for bug Greg introduced
-			response.commit();
+			response_.commit();
 
-			request.setHandled( true);
+			request_.setHandled( true);
 		}
 	}
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: build.xml,v 1.9 2004/11/18 13:19:34 jpanico Exp $
+ $Id: build.xml,v 1.1 2004/11/23 04:10:39 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -85,6 +85,8 @@
 			fork="true" 
 			dir="${web-app.build.dir}" 
 			jvm="java">
+			
+			<jvmarg line="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5000" />
 			
 			<classpath refid="build-run.classpath"/>
 			

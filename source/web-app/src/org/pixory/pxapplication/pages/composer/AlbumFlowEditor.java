@@ -1,4 +1,4 @@
-// $Id: AlbumFlowEditor.java,v 1.5 2004/11/17 21:52:23 jpanico Exp $
+// $Id: AlbumFlowEditor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -125,7 +125,7 @@ public class AlbumFlowEditor extends EditorComposerPage
 			String orderMethodManualLabel = this.getMessage( METHOD_MANUAL_LABEL_KEY);
 			String[] orderMethodLabels = new String[] {
 				orderMethodAutomaticLabel,
-				orderMethodAutomaticLabel };
+				orderMethodManualLabel };
 
 			_orderMethodModel = new PXEnumeratedSelectionModel(
 				orderMethodLabels,

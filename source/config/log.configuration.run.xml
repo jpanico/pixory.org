@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
- $Id: log.configuration.run.xml,v 1.5 2004/11/22 22:44:47 jpanico Exp $
+ $Id: log.configuration.run.xml,v 1.1 2004/11/23 03:49:01 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -25,12 +25,12 @@
 
 	<appender name="stdout" class="org.apache.log4j.ConsoleAppender">
 		<layout class="org.apache.log4j.PatternLayout">
-			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %p (%t) [%C{2} %M] - %m%n"/>
+			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %p (%t) [%C{4} %M] - %m%n"/>
 		</layout>
 	</appender>
 
 	<category name="org.pixory" additivity="false">
-		<priority value="debug" />
+		<priority value="info" />
 		<appender-ref ref="stdout" />
 	</category>
 	
@@ -44,14 +44,24 @@
 		<appender-ref ref="stdout" />
 	</category>
 	
-	<category name="org.apache.tapestry" additivity="false">
+	<category name="org.mortbay" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<category name="org.apache" additivity="false">
 		<priority value="info" />
 		<appender-ref ref="stdout" />
 	</category>
 			   
+	<category name="org.apache.tapestry" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
 	<!-- this configures debugging information for the mail system -->
 	<category name="org.pixory.pxnet.PXMailSender" additivity="false">
-		<priority value="debug"/>
+		<priority value="info"/>
 		<appender-ref ref="stdout" />
 	</category>
 	

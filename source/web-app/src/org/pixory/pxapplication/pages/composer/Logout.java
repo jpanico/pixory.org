@@ -1,4 +1,4 @@
-// $Id: Logout.java,v 1.8 2004/11/17 21:52:23 jpanico Exp $
+// $Id: Logout.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -148,15 +148,8 @@ public class Logout extends ApplicationComposerPage
 
 	private void logout(IRequestCycle cycle)
 	{
-		try
-		{
-			PXApplicationEngine anEngine = (PXApplicationEngine) cycle.getEngine();
+		PXApplicationEngine anEngine = (PXApplicationEngine) cycle.getEngine();
 
-			anEngine.logout( cycle);
-		}
-		catch (Exception e)
-		{
-			LOG.warn( null, e);
-		}
+		anEngine.logout( cycle);
 	}
 }
