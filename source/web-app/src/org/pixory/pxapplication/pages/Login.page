@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: Login.page,v 1.4 2004/11/16 15:29:39 jpanico Exp $
+ $Id: Login.page,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -37,6 +37,15 @@
 		<set-property name="required" expression="true"/>
 	</bean>
 
+	<component id="homeLink" type="ExternalLink">
+		<static-binding name="page">Home</static-binding>
+		<message-binding name="title" key="home"/>
+	</component>
+	
+	<component id="homeIcon" type="Image">
+		<binding name="image" expression="assets.homeIcon"/>
+	</component>
+	
 	<component id="form" type="Form">
 		<binding name="listener" expression="listeners.submitForm"/>
 		<binding name="delegate" expression="beans.validationDelegate"/>
@@ -80,6 +89,7 @@
         <binding name="url" expression="sendCredentialsUrl"/>
     </component>
 
+	<context-asset name="homeIcon" path="/images/home.24.gif"/>
 	<context-asset name="submitIcon" path="/images/enter.24.gif"/>
 
 </page-specification>

@@ -1,5 +1,5 @@
 /*
- $Id: PXApplication.css,v 1.3 2004/11/22 22:44:47 jpanico Exp $
+ $Id: PXApplication.css,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -118,6 +118,7 @@ table.full_photo { border: none; width: 100%; height: 100%; vertical-align: midd
 #download_table { border: 1px dotted #ccc; text-align: center; font-size: small; margin: 0px 7px 0px 7px; }
 
 /* Login, SendCredentials */
+.icon_table { width: 100%; border: none; text-align: right; }
 .centering_table { width: 100%; height: 100%; vertical-align: middle; text-align: center; border: none; }
 
 #login_table { border: 2px solid orange; background-color: #ddd; margin-left: auto; margin-right:auto; text-align: left; empty-cells: show;}
