@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: GroupListEditor.page,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+ $Id: GroupListEditor.page,v 1.2 2004/12/29 01:07:47 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -37,7 +37,7 @@
 		<binding name="row" expression="row"/>
 		<binding name="rowsClass" expression="beans.rowClass.next"/>
 		<static-binding name="pageSize" value="15"/>
-		<static-binding name="initialSortColumn" value="individualName"/>
+		<static-binding name="initialSortColumn" value="contactName"/>
 		<static-binding name="initialSortOrder" value="false"/>
 		<static-binding name="pagesClass" value="display_table_pages"/>
 		<static-binding name="valuesClass" value="value_cell"/>
