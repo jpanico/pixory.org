@@ -1,4 +1,4 @@
-// $Id: ServletContainer.java,v 1.2 2004/11/28 23:33:53 jpanico Exp $
+// $Id: ServletContainer.java,v 1.3 2004/11/29 22:57:11 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -22,6 +22,7 @@ import java.net.BindException;
 
 import javax.servlet.ServletContext;
 
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.SystemUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -521,13 +522,24 @@ public class ServletContainer extends Object implements Observer
 			HttpRequest request_,
 			HttpResponse response_) throws HttpException, IOException
 		{
-			LOG.info( "handling pathInContext: " + pathInContext_ + " pathParams: "
+			LOG.debug( "handling pathInContext: " + pathInContext_ + " pathParams: "
 				+ pathParams_);
 
-			StringBuffer aNewUrl = request_.getRootURL().append( _redirectPath);
+			if( StringUtils.contains(pathInContext_, "favicon.ico"))
+			{
+				// 403 indicates a permanent condition and the spec says the client
+				// should not repeat the request, but stupidly Mozilla does. And
+				// if something stupid is being done, it's a good bet that IE
+				// will follow.
+				response_.setStatus( HttpResponse.__403_Forbidden);				
+			}
+			else
+			{
+				StringBuffer redirectUrl = request_.getRootURL().append( _redirectPath);
 
-			response_.setField( HttpFields.__Location, aNewUrl.toString());
-			response_.setStatus( HttpResponse.__302_Moved_Temporarily);
+				response_.setField( HttpFields.__Location, redirectUrl.toString());
+				response_.setStatus( HttpResponse.__302_Moved_Temporarily);
+			}
 			// shouldn't really need this. Workaround for bug Greg introduced
 			response_.commit();
 
