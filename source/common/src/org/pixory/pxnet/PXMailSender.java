@@ -1,4 +1,4 @@
-// $Id: PXMailSender.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXMailSender.java,v 1.1 2004/11/23 03:47:11 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -40,7 +40,7 @@ import org.pixory.pxfoundation.PXPropertiesUtility;
 
 /**
  * Facade over JavaMail that simplifies setup and sending very simple messages.
- * Hardwired for SMTP. PXLog is consulted before every send() to configure
+ * Hardwired for SMTP. LOG is consulted before every send() to configure
  * debugging setting. The keys that must be present in the setup properties: are
  * the constants: MAIL_TRANSPORT_KEY, MAIL_HOST_KEY, MAIL_USER_KEY,
  * MAIL_FROM_KEY Optional keys: MAIL_AUTH_KEY

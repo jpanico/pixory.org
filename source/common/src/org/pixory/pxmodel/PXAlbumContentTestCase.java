@@ -1,4 +1,4 @@
-// $Id: PXAlbumContentTestCase.java,v 1.4 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXAlbumContentTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -272,8 +272,6 @@ public class PXAlbumContentTestCase extends TestCase
 			PXAlbumContent.ALBUM_TRASH_DIRECTORY_NAME);
 
 		String[] someFileNames = aTrashDirectory.list();
-		//PXLog.log( this, "testPhotoTrash", "someFileNames: " + someFileNames,
-		// PXLog.WARN);
 
 		PXFileUtility.delete( aTemporaryAlbumDir);
 	}

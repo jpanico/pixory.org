@@ -1,4 +1,4 @@
-// $Id: PXAlbumContent.java,v 1.6 2004/11/18 10:13:36 jpanico Exp $
+// $Id: PXAlbumContent.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -1561,13 +1561,6 @@ public final class PXAlbumContent extends PhotoAlbum implements PXAlbum
 					for (int i = 0; i < theCurrentImageFiles.length; i++)
 					{
 						String aFileName = theCurrentImageFiles[i].getName();
-
-						//						PXLog.log(
-						//							this,
-						//							"ensureSynchronized",
-						//							"aFileName: "
-						//								+ PXStringUtility.getCharactersDescription( aFileName),
-						//							PXLog.DEBUG);
 						if (this.addPhotoNamed( aFileName))
 						{
 							isDirty = true;
@@ -1587,13 +1580,6 @@ public final class PXAlbumContent extends PhotoAlbum implements PXAlbum
 					{
 						PXPhoto aPhoto = (PXPhoto) somePhotos[i];
 						String aPhotoName = aPhoto.getName();
-
-						//						PXLog.log(
-						//							this,
-						//							"ensureSynchronized",
-						//							"aPhotoName: "
-						//								+ PXStringUtility.getCharactersDescription( aPhotoName),
-						//							PXLog.DEBUG);
 
 						if (aPhotoName != null)
 						{

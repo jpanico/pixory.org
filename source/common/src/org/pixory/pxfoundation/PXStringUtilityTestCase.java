@@ -1,4 +1,4 @@
-// $Id: PXStringUtilityTestCase.java,v 1.5 2004/11/18 21:42:33 jpanico Exp $
+// $Id: PXStringUtilityTestCase.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -40,17 +40,6 @@ public class PXStringUtilityTestCase extends TestCase
 	{
 		super( name);
 	}
-
-	//	public void testCharactersDescription()
-	//	{
-	//		String string = "hello world";
-	//		
-	//		PXLog.log(
-	//		this,
-	//		"testCharactersDescription",
-	//		PXStringUtility.getCharactersDescription(string),
-	//		PXLog.WARN);
-	//	}
 
 	public void testTokens()
 	{

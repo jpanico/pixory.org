@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+// $Id: PXApplication.java,v 1.2 2004/11/28 23:33:51 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -25,10 +25,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javax.servlet.ServletConfig;
+import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.multipart.DefaultMultipartDecoder;
@@ -41,6 +44,7 @@ import org.pixory.pxfoundation.SZNotification;
 import org.pixory.pxnet.PXServletUtility;
 
 import org.pixory.pxtapestry.PXApplicationServlet;
+import org.pixory.pxtapestry.PXImageService;
 
 import org.pixory.pxftp.PXFtpServer;
 
@@ -91,6 +95,9 @@ public class PXApplication extends PXApplicationServlet implements
 	public void init(ServletConfig config_) throws ServletException
 	{
 		PXLogConfiguration.configure();
+		Context.init(config_);
+		
+		LOG.info(Context.getDescription());
 		
 		PXObjectStore anObjectStore = null;
 
@@ -137,6 +144,16 @@ public class PXApplication extends PXApplicationServlet implements
 			DefaultMultipartDecoder.getSharedInstance().setMaxSize(
 				PXApplicationConstants.MAX_UPLOAD_SIZE);
 
+			// set up PXImageService for container specific hacks
+			if(Context.TOMCAT_5 || Context.JETTY_4)
+			{
+				PXImageService.setDecodeParameters(true);
+			}
+			else
+			{
+				PXImageService.setDecodeParameters(false);				
+			}
+			
 			try
 			{
 				this.getFtpServer().startServer();
@@ -333,4 +350,89 @@ public class PXApplication extends PXApplicationServlet implements
 
 	}
 
+	public static class Context extends Object
+	{
+		public static boolean JETTY;
+		public static boolean JETTY_4;
+		public static boolean JETTY_5;
+		public static boolean TOMCAT;
+		public static boolean TOMCAT_4;
+		public static boolean TOMCAT_5;
+		public static boolean UNKNOWN;
+	
+		private Context()
+		{
+		}
+		
+		public static void init(ServletConfig servletConfig_)
+		{
+			ServletContext servletContext = servletConfig_.getServletContext();
+			String serverInfo = servletContext.getServerInfo();
+			boolean matched = false;
+			
+			if( serverInfo != null)
+			{
+				String[] components = StringUtils.split(serverInfo, "/");
+				if( (components != null) && (components.length == 2))
+				{
+					String serverName = components[0].toLowerCase();
+					String versionNumber = StringUtils.trimToNull(components[1]);
+					
+					if( StringUtils.contains(serverName, "jetty"))
+					{
+						matched = true;
+						JETTY = true;
+						if( versionNumber != null)
+						{
+							if( versionNumber.startsWith("4"))
+							{
+								JETTY_4 = true;
+							}
+							else if( versionNumber.startsWith("5"))
+							{
+								JETTY_5 = true;
+							}
+						}
+					}
+					else if( StringUtils.contains(serverName, "tomcat"))
+					{
+						matched = true;
+						TOMCAT = true;
+						if( versionNumber != null)
+						{
+							if( versionNumber.startsWith("4"))
+							{
+								TOMCAT_4 = true;
+							}
+							else if( versionNumber.startsWith("5"))
+							{
+								TOMCAT_5 = true;
+							}
+						}
+					}
+				}
+			}
+			
+			if( ! matched)
+			{
+				UNKNOWN = true;
+			}
+			
+		}
+		
+		public static String getDescription()
+		{
+			ToStringBuilder builder = new ToStringBuilder(Context.class);
+			
+			builder.append("JETTY", JETTY);
+			builder.append("JETTY_4", JETTY_4);
+			builder.append("JETTY_5", JETTY_5);
+			builder.append("TOMCAT", TOMCAT);
+			builder.append("TOMCAT_4", TOMCAT_4);
+			builder.append("TOMCAT_5", TOMCAT_5);
+			builder.append("UNKNOWN", UNKNOWN);
+
+			return builder.toString();
+		}
+	}
 }

@@ -1,4 +1,4 @@
-// $Id: PXXmlPropertiesTestCase.java,v 1.5 2004/11/20 16:14:19 jpanico Exp $
+// $Id: PXXmlPropertiesTestCase.java,v 1.1 2004/11/23 03:47:02 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -56,8 +56,6 @@ public class PXXmlPropertiesTestCase extends TestCase
 		assertEquals( "baz", properties.get( "fu"));
 		assertNull( properties.get( "test"));
 
-		//PXLog.log(this, "testLoad", "loaded properties: " + properties,
-		// PXLog.DEBUG);
 	}
 
 }

@@ -19,16 +19,12 @@ provided by a number of "frameworks" (or libraries), each of which is specalized
 for a particular role.
 
 -PXFoundation provides basic "convenience" methods on top of core Java classes,
-such as Strings and Arrays. It also provides a logging Facade, PXLog, which is 
-currently using apache log4j for logging output. It also contains a configuration
+such as Strings and Arrays. It also contains a configuration
 Facade, PXConfiguration, which is implemented in terms of java.util.prefs.
 
 -PXNet provides basic "convenience" methods on top of "network" related services.
 The biggie here is PXMailSender, a Facade which simplifies setup and use
 of very basic mail sending via JavaMail.
-
--PXJetty provides somewhat generic extensions to Jetty. Right now, it's mostly 
-about adapting Jetty's custom logging facilities to the PXLog scheme.
 
 -PXTapestry provides generic extensions to Tapestry. In general, there are two
 related kinds of extensions here: UI widgets (called Components in Tapestry) and url

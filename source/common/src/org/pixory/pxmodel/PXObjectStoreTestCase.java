@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreTestCase.java,v 1.4 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXObjectStoreTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -84,9 +84,6 @@ public class PXObjectStoreTestCase extends TestCase
 	//		ResultSet aResultSet = someMetadata.getTables(null, null, null,
 	// someTypes);
 	//		List someResults = PXSqlUtility.asDictionaries( aResultSet);
-	//		
-	//		PXLog.log(this, "testHsql172bug", "someResults: " + someResults,
-	// PXLog.WARN);
 	//		
 	//		aConnection.close();
 	//	}

@@ -1,4 +1,4 @@
-// $Id: PXImageComponent.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PXImageComponent.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -107,9 +107,6 @@ public class PXImageComponent extends AbstractComponent
 			}
 
 			writer.beginEmpty( "img");
-
-			//			PXLog.log(this, "renderComponent", "anImageURL: " + anImageURL,
-			// PXLog.DEBUG);
 
 			writer.attribute( "src", anImageURL);
 

@@ -1,4 +1,4 @@
-// $Id: PXImageService.java,v 1.5 2004/11/22 22:44:47 jpanico Exp $
+// $Id: PXImageService.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -66,10 +66,17 @@ public class PXImageService extends AbstractService
 	 */
 	private static final String MUST_REVALIDATE_HEADER_VALUE = "must-revalidate";
 
+	private static boolean _decodeParameters = false;
+	
 	public PXImageService()
 	{
 	}
 
+	public static void setDecodeParameters(boolean decodeParameters_)
+	{
+		_decodeParameters = decodeParameters_;
+	}
+	
 	public String getName()
 	{
 		return SERVICE_NAME;
@@ -147,13 +154,6 @@ public class PXImageService extends AbstractService
 			Object[] parameters = this.getParameters( cycle_);
 			PXImage image = imageForURLParameters( parameters);
 			IMonitor monitor = cycle_.getMonitor();
-
-			//			PXLog.log(
-			//				this,
-			//				"service",
-			//				"parameter[1]: "
-			//					+ PXStringUtility.getCharactersDescription( (String) parameters[1]),
-			//				PXLog.DEBUG);
 
 			if (monitor != null)
 			{
@@ -325,22 +325,48 @@ public class PXImageService extends AbstractService
 		return imageForURLParameters;
 	}
 
-	/**
-	 * during URL construction, the
-	 */
 	protected Object[] getParameters(IRequestCycle cycle_)
 	{
 		Object[] getParameters = null;
+		
+		if(_decodeParameters)
+		{
+			getParameters = this.decodeParameters(cycle_);
+		}
+		else
+		{
+			getParameters = super.getParameters(cycle_);
+		}
+		
+		return getParameters;
+	}
+	
+	/**
+	 * Tapestry uses the outputEncoding to encode URL parameters. However, the reverse
+	 * leg of the trip is problematic. There is nothing in the HTTP or HTML specs or W3 notes
+	 * which allows a URL to indicate what encoding was used for parameters. So the app
+	 * servers have to make some assumptions. Some passages in the Servlet spec indicate
+	 * that the Servlet container should use the outputEncoding, but some container
+	 * Vendors are not doing that. This method assumes that the container decoded the
+	 * parameters as ASCII (single byte/character), which means that only the low bytes
+	 * in the resulting Java String are carrying the original data.
+	 * It recovers the original (undecoded bytes)
+	 * from the java String by pulling out the low bytes, and then redecodes the bytes
+	 * using the outputEncoding.
+	 */
+	protected Object[] decodeParameters(IRequestCycle cycle_)
+	{
+		Object[] decodeParameters = null;
 
 		if (cycle_ != null)
 		{
-			getParameters = super.getParameters( cycle_);
-			if ((getParameters != null) && (getParameters.length > 0))
+			decodeParameters = super.getParameters( cycle_);
+			if ((decodeParameters != null) && (decodeParameters.length > 0))
 			{
 				String encoding = cycle_.getEngine().getOutputEncoding();
-				for (int i = 0; i < getParameters.length; i++)
+				for (int i = 0; i < decodeParameters.length; i++)
 				{
-					Object parameter = getParameters[i];
+					Object parameter = decodeParameters[i];
 					if (parameter instanceof String)
 					{
 						try
@@ -351,20 +377,7 @@ public class PXImageService extends AbstractService
 								parameterBytes,
 								encoding);
 
-							//							PXLog.log( this, "getParameters", "stringParameter: "
-							//								+
-							// PXStringUtility.getCharactersDescription(stringParameter),
-							// PXLog.DEBUG);
-							//							PXLog.log( this, "getParameters", "parameterBytes: "
-							//								+
-							// PXStringUtility.getElementsDescription(parameterBytes),
-							// PXLog.DEBUG);
-							//							PXLog.log( this, "getParameters", "decodedParameter: "
-							//								+
-							// PXStringUtility.getCharactersDescription(decodedParameter),
-							// PXLog.DEBUG);
-
-							getParameters[i] = decodedParameter;
+							decodeParameters[i] = decodedParameter;
 						}
 						catch (Exception e)
 						{
@@ -374,6 +387,6 @@ public class PXImageService extends AbstractService
 				}
 			}
 		}
-		return getParameters;
+		return decodeParameters;
 	}
 }
