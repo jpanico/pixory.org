@@ -1,5 +1,5 @@
 /*
- $Id: PXApplicationComposer.css,v 1.2 2004/12/22 22:04:44 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.3 2004/12/24 03:50:46 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -175,9 +175,6 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 /* AlbumTransfer */
 .editor_table #archive_description { border: 1px solid black; font-size: xx-small; }
 
-/* IndividualListEditor, GroupListEditor */
-.editor_table .contact_list_column_header { border: 1px solid black; width: 45%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
-
 /* GroupInfoEditor */
 .editor_table .type_header { border: 1px solid black; width: 10%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
 .editor_table .name_header { border: 1px solid black; width: 80%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
@@ -201,6 +198,6 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 .display_table .dateColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 20% }
 
 /* IndividualListEditor */
-.display_table .individualNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
-.display_table .addressColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .contactNameColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
+.display_table .contactDescriptionColumnHeader { padding-left: 4px; text-align: left; border: 1px solid black; width: 47% }
 .display_table .buttonColumnHeader {  text-align: center; border: none; width: 6% }

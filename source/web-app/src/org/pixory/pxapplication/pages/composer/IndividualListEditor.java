@@ -1,4 +1,4 @@
-// $Id: IndividualListEditor.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
+// $Id: IndividualListEditor.java,v 1.3 2004/12/24 03:50:46 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -29,6 +29,8 @@ import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.event.PageEvent;
 import org.apache.tapestry.event.PageRenderListener;
 
+import org.pixory.pxmodel.PXGroup;
+import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXObjectStore;
 import org.pixory.pxmodel.PXPerson;
 
@@ -38,28 +40,31 @@ import org.pixory.pxapplication.PXNavigator;
 
 public class IndividualListEditor extends ApplicationComposerFormPage implements
 	PageRenderListener
-{
+{	
 	private static final Log LOG = LogFactory.getLog( IndividualListEditor.class);
 
 	private static final String NEW_KEY = "new-label";
 
 	private Set _rows;
-	private PXPerson _row;
-
+	private PXIdentity _row;
+	
+   
 	public void pageBeginRender(PageEvent event)
 	{
 	}
 
 	/**
+	 * a PageRenderListener method
+	 * 
 	 * this happens after a rewind
 	 */
 	public void pageEndRender(PageEvent event)
 	{
-		LOG.info("pageEndRender");
+		LOG.debug("pageEndRender");
 		
 		_rows = null;
 	}
-
+	
 	public Set getRows()
 	{
 		if (_rows == null)
@@ -76,16 +81,34 @@ public class IndividualListEditor extends ApplicationComposerFormPage implements
 		return _rows;
 	}
 
-	public PXPerson getRow()
+	public PXIdentity getRow()
 	{
 		return _row;
 	}
 
-	public void setRow(PXPerson row)
+	public void setRow(PXIdentity row)
 	{
 		_row = row;
 	}
 
+	public String getContactDescription()
+	{
+		String getContactDescription = null;
+		
+		if( _row != null)
+		{
+			if( _row instanceof PXPerson)
+			{
+				getContactDescription = ((PXPerson)_row).getPrimaryAddressString();
+			}
+			else if( _row instanceof PXGroup)
+			{
+				getContactDescription = Integer.toString( ((PXGroup)_row).getMemberCount() );
+			}
+		}
+		return getContactDescription;
+	}
+	
 	/**
 	 * a listener method
 	 */

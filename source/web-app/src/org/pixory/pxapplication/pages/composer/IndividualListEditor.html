@@ -1,7 +1,7 @@
 <span jwcid="$content$">
 		
 	<span jwcid="$remove$">
-	 $Id: IndividualListEditor.html,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+	 $Id: IndividualListEditor.html,v 1.2 2004/12/24 03:50:46 jpanico Exp $
 	
 	 Pixory - the personal image server
 	 Copyright 2004 Joe Panico
@@ -26,28 +26,30 @@
 			<tr>
 				<td class="display_table_content_cell">
 					
-					<span jwcid="individualsTable" class="display_table"/>
+					<span jwcid="contactsTable" class="display_table">
 								
-					<span jwcid="buttonColumnHeader">
-						<span jwcid="newButton" class="submit_link">
-							<span key="new-label"/>
+						<span jwcid="buttonColumnHeader">
+							<span jwcid="newButton" class="submit_link">
+								<span key="new-label"/>
+							</span>
 						</span>
-					</span>
+						
+						<span jwcid="contactNameColumnValue">
+							<span jwcid="selectName">
+								<span jwcid="contactName" />
+							</span>
+						</span>
+						<span jwcid="contactDescriptionColumnValue">
+							<span jwcid="selectDescription">
+								<span jwcid="contactDescription" />
+							</span>
+						</span>
+						<span jwcid="buttonColumnValue">
+							<span jwcid="deleteLink">
+								<span jwcid="deleteIcon" />
+							</span>
+						</span>
 					
-					<span jwcid="individualNameColumnValue">
-						<span jwcid="selectName">
-							<span jwcid="contactName" />
-						</span>
-					</span>
-					<span jwcid="addressColumnValue">
-						<span jwcid="selectAddress">
-							<span jwcid="contactAddress" />
-						</span>
-					</span>
-					<span jwcid="buttonColumnValue">
-						<span jwcid="deleteLink">
-							<span jwcid="deleteIcon" />
-						</span>
 					</span>
 					
 				</td>

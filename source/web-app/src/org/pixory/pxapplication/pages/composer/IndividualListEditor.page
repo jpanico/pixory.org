@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: IndividualListEditor.page,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+ $Id: IndividualListEditor.page,v 1.2 2004/12/24 03:50:46 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -29,9 +29,9 @@
 
 	<component id="pageDecorator" type="ComposerDecorator"/>
 	
-	<component id="individualsTable" type="contrib:Table">
+	<component id="contactsTable" type="contrib:Table">
 		<binding name="columns">
-            'individualName:name, address:primaryAddressString, !button'
+            'contactName:name, contactDescription:primaryAddressString, !button'
 		</binding>
 		<binding name="source" expression="rows"/>
 		<binding name="row" expression="row"/>
@@ -48,8 +48,8 @@
 	</component>
 	
 	<component id="buttonColumnHeader" type="Block"/>
-	<component id="individualNameColumnValue" type="Block"/>
-	<component id="addressColumnValue" type="Block"/>
+	<component id="contactNameColumnValue" type="Block"/>
+	<component id="contactDescriptionColumnValue" type="Block"/>
 	<component id="buttonColumnValue" type="Block"/>
 	
 	<component id="selectName" type="ActionLink">
@@ -60,12 +60,12 @@
 		<binding name="value" expression="row.name"/>
 	</component>
 	
-	<component id="selectAddress" type="ActionLink">
+	<component id="selectDescription" type="ActionLink">
 		<binding name="listener" expression="listeners.selectRow"/>
 	</component>
 	
-	<component id="contactAddress" type="Insert">
-		<binding name="value" expression="row.primaryAddressString"/>
+	<component id="contactDescription" type="Insert">
+		<binding name="value" expression="contactDescription"/>
 	</component>
 	
 	<component id="deleteLink" type="ActionLink">
