@@ -1,4 +1,4 @@
-// $Id: PXFileFilters.java,v 1.4 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXFileFilters.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -166,11 +166,16 @@ public class PXFileFilters extends Object
 		return isAlbum;
 	}
 
-	public static boolean isNode(File file)
+	public static boolean isNode(File file_)
 	{
-		return getPXNodeFileFilter().accept( file);
+		return getPXNodeFileFilter().accept( file_);
 	}
 
+	public static boolean isDirectory(File file_)
+	{
+		return getPXDirectoryFileFilter().accept( file_);
+	}
+	
 	/**
 	 * a 'node' is a directory that is not hidden and does not start with ".". A
 	 * branch node is a "Directory", i.e. can be traversed by an application to
@@ -208,7 +213,9 @@ public class PXFileFilters extends Object
 		}
 	}
 
-	/** A Directory is a Node which has Node children */
+	/** 
+	 * A Directory is a Node which has Node children 
+	 */
 	private static class PXDirectoryFileFilter extends Object implements
 		FileFilter
 	{
@@ -244,7 +251,9 @@ public class PXFileFilters extends Object
 		}
 	}
 
-	/** An Album is a Node which has *no* Node children */
+	/** 
+	 * An Album is a Node which has *no* Node children 
+	 */
 	private static class PXAlbumFileFilter extends Object implements FileFilter
 	{
 		private static final Log LOG = LogFactory.getLog( PXAlbumFileFilter.class);

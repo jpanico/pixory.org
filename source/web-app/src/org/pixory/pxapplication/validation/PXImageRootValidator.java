@@ -1,4 +1,4 @@
-// $Id: PXImageRootValidator.java,v 1.4 2004/11/17 21:52:22 jpanico Exp $
+// $Id: PXImageRootValidator.java,v 1.1 2004/11/23 04:10:18 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -65,7 +65,7 @@ public class PXImageRootValidator extends BaseValidator
 		{
 			File aFile = new File( input);
 
-			if (PXFileFilters.isNode( aFile))
+			if (PXFileFilters.isDirectory( aFile))
 			{
 				toObject = input;
 			}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: AlbumPage.page,v 1.1 2004/11/23 04:10:16 jpanico Exp $
+ $Id: AlbumPage.page,v 1.2 2004/12/20 12:47:10 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -76,8 +76,8 @@
 
 	<component id="popoutImageMetadataLink" type="pxtapestry:PXPopoutLink">
 		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_NAME"/>
-		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_HEIGHT"/>
-		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_WIDTH"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_HEIGHT"/>
 		<binding name="url" expression="imageMetadataUrl"/>
 	</component>
 

@@ -1,4 +1,4 @@
-// $Id: PXApplicationConstants.java,v 1.5 2004/11/22 22:44:47 jpanico Exp $
+// $Id: PXApplicationConstants.java,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -55,7 +55,7 @@ public class PXApplicationConstants extends Object
 	/**
 	 * the browser window that pops out to hold the SendCredentials page
 	 */
-	public static final int SEND_CREDENTIALS_PAGE_HEIGHT = 500;
+	public static final int SEND_CREDENTIALS_PAGE_HEIGHT = 250;
 	public static final int SEND_CREDENTIALS_PAGE_WIDTH = 500;
 	public static final String SEND_CREDENTIALS_PAGE_NAME = "_send_credentials_window_";
 
