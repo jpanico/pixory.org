@@ -1,4 +1,4 @@
-// $Id: PXDefaultServlet.java,v 1.4 2004/11/17 21:52:24 jpanico Exp $
+// $Id: PXDefaultServlet.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -38,24 +38,24 @@ public class PXDefaultServlet extends Default
 	public static final String DEFAULT_REDIRECT_PATH = "/pxapplication";
 
 	protected void service(
-		HttpServletRequest request,
-		HttpServletResponse response) throws ServletException, IOException
+		HttpServletRequest request_,
+		HttpServletResponse response_) throws ServletException, IOException
 	{
-		String aPathInfo = request.getPathInfo();
+		String servletPath = request_.getServletPath();
 
 		// if it's a resource, let the default servlet handle it
-		if ((aPathInfo != null) && (aPathInfo.startsWith( RESOURCE_URI_PREFIX)))
+		if ((servletPath != null) && (servletPath.startsWith( RESOURCE_URI_PREFIX)))
 		{
-			super.service( request, response);
+			super.service( request_, response_);
 		}
 		// it doesn't belong here, so redirect to the front door of the
 		// application
 		else
 		{
-			StringBuffer aRedirectUrl = PXServletUtility.getContextUrl( request);
+			StringBuffer redirectUrl = PXServletUtility.getContextUrl( request_);
 
-			aRedirectUrl.append( DEFAULT_REDIRECT_PATH);
-			response.sendRedirect( aRedirectUrl.toString());
+			redirectUrl.append( DEFAULT_REDIRECT_PATH);
+			response_.sendRedirect( redirectUrl.toString());
 		}
 	}
 
