@@ -1,4 +1,4 @@
-// $Id: PXStringBundleTestCase.java,v 1.8 2004/11/20 16:14:19 jpanico Exp $
+// $Id: PXStringBundleTestCase.java,v 1.1 2004/11/23 03:47:02 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -20,8 +20,6 @@ package org.pixory.pxfoundation;
 
 import java.io.File;
 import java.io.FileFilter;
-import java.util.Iterator;
-import java.util.List;
 import java.util.Locale;
 import java.util.MissingResourceException;
 
@@ -192,45 +190,45 @@ public class PXStringBundleTestCase extends TestCase
 
 	}
 
-		public void testLoad() throws Exception
-		{
-			this.setUpLoadTest();
-			
-			String baseName = "org/pixory/pxfoundation/load-test";
-			Locale locale = Locale.CANADA_FRENCH;
-			ClassLoader loader = this.getClass().getClassLoader();
-	
-			Object[] args = new Object[] { baseName, locale, loader };
-	
-			PXStringBundle bundle = (PXStringBundle)
-	 PXObjectUtility.invokeTargetMethod(
-				"loadBundle",
-				args,
-				PXStringBundle.class);
-			
-			LOG.debug( "loaded bundle: " + bundle);
-			// "loadBundle" returns PXStringBundle.NOT_FOUND_BUNDLE, not null, when
-			// it fails to find a bundle
-			assertEquals(Locale.CANADA_FRENCH, bundle.getLocale());
-			assertNull(bundle.getParent());
-			assertEquals("value_fr_CA_0", bundle.getString("key_0") );
-			assertEquals("value_fr_CA_1", bundle.getString("key_1") );
-			
-			// try a null locale
-			args[1] = null;
-			
-			bundle = (PXStringBundle) PXObjectUtility.invokeTargetMethod(
-				"loadBundle",
-				args,
-				PXStringBundle.class);
-			
-			LOG.debug( "loaded bundle: " + bundle);
-			
-			assertNull(bundle.getLocale());
-			assertEquals("value_1", bundle.getString("key_1") );
-			
-			this.tearDownLoadTest();
-		}
+//		public void testLoad() throws Exception
+//		{
+//			this.setUpLoadTest();
+//			
+//			String baseName = "org/pixory/pxfoundation/load-test";
+//			Locale locale = Locale.CANADA_FRENCH;
+//			ClassLoader loader = this.getClass().getClassLoader();
+//	
+//			Object[] args = new Object[] { baseName, locale, loader };
+//	
+//			PXStringBundle bundle = (PXStringBundle)
+//	 PXObjectUtility.invokeTargetMethod(
+//				"loadBundle",
+//				args,
+//				PXStringBundle.class);
+//			
+//			LOG.debug( "loaded bundle: " + bundle);
+//			// "loadBundle" returns PXStringBundle.NOT_FOUND_BUNDLE, not null, when
+//			// it fails to find a bundle
+//			assertEquals(Locale.CANADA_FRENCH, bundle.getLocale());
+//			assertNull(bundle.getParent());
+//			assertEquals("value_fr_CA_0", bundle.getString("key_0") );
+//			assertEquals("value_fr_CA_1", bundle.getString("key_1") );
+//			
+//			// try a null locale
+//			args[1] = null;
+//			
+//			bundle = (PXStringBundle) PXObjectUtility.invokeTargetMethod(
+//				"loadBundle",
+//				args,
+//				PXStringBundle.class);
+//			
+//			LOG.debug( "loaded bundle: " + bundle);
+//			
+//			assertNull(bundle.getLocale());
+//			assertEquals("value_1", bundle.getString("key_1") );
+//			
+//			this.tearDownLoadTest();
+//		}
 		
 		public void testCacheKey() throws Exception
 		{
@@ -265,49 +263,49 @@ public class PXStringBundleTestCase extends TestCase
 			
 		}
 		
-	public void testCreateLocaleHierarchy() throws Exception
-	{
-		Locale startLocale = new Locale( "fr", "CA", "quebecoise");
-		Object[] args = { startLocale };
-		List createdLocales = (List) PXObjectUtility.invokeTargetMethod(
-			"createLocaleHierarcy",
-			args,
-			PXStringBundle.class);
-
-		assertNotNull( createdLocales);
-
-		Iterator localeIterator = createdLocales.iterator();
-		while (localeIterator.hasNext())
-		{
-			Locale locale = (Locale) localeIterator.next();
-
-			LOG.debug( "locale: " + locale);
-		}
-
-		Locale defaultLocale = Locale.getDefault();
-
-		assertTrue( createdLocales.contains( Locale.CANADA_FRENCH));
-		assertTrue( createdLocales.contains( Locale.FRENCH));
-		assertTrue( createdLocales.contains( defaultLocale));
-
-		assertNull( PXListUtility.getLast( createdLocales));
-	}
-		
-		public void testResourceFileNamm() throws Exception
-		{
-			Locale startLocale = new Locale( "fr", "CA", "quebecoise");
-			String baseName = "org.pixory.pxfoundation.test";
-			Object[] args = new Object[] { baseName, startLocale };
-	
-			String resourceFileName = (String) PXObjectUtility.invokeTargetMethod(
-				"getResourceFileName",
-				args,
-				PXStringBundle.class);
-	
-			assertNotNull( resourceFileName);
-			assertEquals(
-				"org.pixory.pxfoundation.test_fr_CA_quebecoise.properties.xml",
-				resourceFileName);
-	
-		}
+//	public void testCreateLocaleHierarchy() throws Exception
+//	{
+//		Locale startLocale = new Locale( "fr", "CA", "quebecoise");
+//		Object[] args = { startLocale };
+//		List createdLocales = (List) PXObjectUtility.invokeTargetMethod(
+//			"createLocaleHierarcy",
+//			args,
+//			PXStringBundle.class);
+//
+//		assertNotNull( createdLocales);
+//
+//		Iterator localeIterator = createdLocales.iterator();
+//		while (localeIterator.hasNext())
+//		{
+//			Locale locale = (Locale) localeIterator.next();
+//
+//			LOG.debug( "locale: " + locale);
+//		}
+//
+//		Locale defaultLocale = Locale.getDefault();
+//
+//		assertTrue( createdLocales.contains( Locale.CANADA_FRENCH));
+//		assertTrue( createdLocales.contains( Locale.FRENCH));
+//		assertTrue( createdLocales.contains( defaultLocale));
+//
+//		assertNull( PXListUtility.getLast( createdLocales));
+//	}
+//		
+//		public void testResourceFileNamm() throws Exception
+//		{
+//			Locale startLocale = new Locale( "fr", "CA", "quebecoise");
+//			String baseName = "org.pixory.pxfoundation.test";
+//			Object[] args = new Object[] { baseName, startLocale };
+//	
+//			String resourceFileName = (String) PXObjectUtility.invokeTargetMethod(
+//				"getResourceFileName",
+//				args,
+//				PXStringBundle.class);
+//	
+//			assertNotNull( resourceFileName);
+//			assertEquals(
+//				"org.pixory.pxfoundation.test_fr_CA_quebecoise.properties.xml",
+//				resourceFileName);
+//	
+//		}
 }

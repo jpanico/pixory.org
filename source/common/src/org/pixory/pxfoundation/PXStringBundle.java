@@ -1,4 +1,4 @@
-// $Id: PXStringBundle.java,v 1.11 2004/11/23 00:52:00 jpanico Exp $
+// $Id: PXStringBundle.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -19,17 +19,14 @@
 package org.pixory.pxfoundation;
 
 import java.io.InputStream;
-import java.util.ArrayList;
+import java.net.URL;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.MissingResourceException;
 import java.util.Properties;
 
 import org.apache.commons.lang.ObjectUtils;
-import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.Validate;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.logging.Log;
@@ -236,28 +233,30 @@ public class PXStringBundle extends Object
 
 		if ((baseName_ != null) && (locale_ != null) && (loader_ != null))
 		{
-			List localesList = createLocaleHierarcy( locale_);
-			PXStringBundle lastLoadedBundle = null;
-			Iterator localeIterator = localesList.iterator();
-			while (localeIterator.hasNext())
+			// N.B. baseName_ means file with extension to PXResourceLocator
+			PXResourceLocation[] bundleLocations = PXResourceLocator.locateAll(
+				baseName_ + BUNDLE_PROPERTIES_SUFFIX,
+				locale_,
+				loader_);
+			
+			if( (bundleLocations != null) && (bundleLocations.length >0))
 			{
-				Locale searchLocale = (Locale) localeIterator.next();
-				LOG.debug( "searchLocale: " + searchLocale);
-
-				String cacheKey = getBundleCacheKey(
-					baseName_,
-					searchLocale,
-					loader_);
-
-				LOG.debug( "cacheKey: " + cacheKey);
-
-				PXStringBundle cachedBundle = (PXStringBundle) _loadCache.get( cacheKey);
-
-				LOG.debug( "cachedBundle: " + cachedBundle);
-
-				if (cachedBundle != null)
+				PXStringBundle lastLoadedBundle = null;
+				
+				for(int i=0;i<bundleLocations.length;i++)
 				{
-					if (cachedBundle != NOT_FOUND_BUNDLE)
+					String cacheKey = getBundleCacheKey(
+						baseName_,
+						bundleLocations[i].getLocale(),
+						loader_);
+					
+					LOG.debug( "cacheKey: " + cacheKey);
+					
+					PXStringBundle cachedBundle = (PXStringBundle) _loadCache.get( cacheKey);
+
+					LOG.debug( "cachedBundle: " + cachedBundle);
+					
+					if (cachedBundle != null)
 					{
 						if (findBundle == null)
 						{
@@ -269,19 +268,14 @@ public class PXStringBundle extends Object
 							lastLoadedBundle.setParent( cachedBundle);
 						}
 						break;
+
 					}
-				}
-				else
-				{
-					PXStringBundle loadedBundle = loadBundle(
-						baseName_,
-						searchLocale,
-						loader_);
-
-					LOG.debug( "loadedBundle: " + loadedBundle);
-
-					if (loadedBundle != NOT_FOUND_BUNDLE)
+					else
 					{
+						PXStringBundle loadedBundle = loadBundle(bundleLocations[i]);
+
+						LOG.debug( "loadedBundle: " + loadedBundle);
+
 						if (findBundle == null)
 						{
 							findBundle = loadedBundle;
@@ -291,8 +285,9 @@ public class PXStringBundle extends Object
 							lastLoadedBundle.setParent( loadedBundle);
 						}
 						lastLoadedBundle = loadedBundle;
+
+						_loadCache.put( cacheKey, loadedBundle);
 					}
-					_loadCache.put( cacheKey, loadedBundle);
 				}
 			}
 
@@ -305,164 +300,45 @@ public class PXStringBundle extends Object
 		return findBundle;
 	}
 
-	private static PXStringBundle loadBundle(
-		String baseName_,
-		Locale locale_,
-		ClassLoader loader_)
+	private static PXStringBundle loadBundle(PXResourceLocation location_)
 	{
-		PXStringBundle loadBundle = NOT_FOUND_BUNDLE;
+		PXStringBundle loadBundle = null;
+		
+		LOG.debug( location_);
 
-		LOG.debug( "baseName_: " + baseName_ + " locale_: " + locale_);
+		URL url = location_.getUrl();
 
-		String resourceFileName = getResourceFileName( baseName_, locale_);
+		LOG.debug( "url: " + url);
 
-		LOG.debug( "resourceFileName: " + resourceFileName);
-
-		if ((resourceFileName != null) && (loader_ != null))
+		if (url != null)
 		{
-			InputStream bundleStream = loader_.getResourceAsStream( resourceFileName);
-
-			LOG.debug( "bundleStream: " + bundleStream);
-
-			if (bundleStream != null)
+			InputStream bundleStream = null;
+			try
 			{
-				PXXmlProperties bundleProperties = new PXXmlProperties();
+				bundleStream = url.openStream();
 
-				try
+				LOG.debug( "bundleStream: " + bundleStream);
+
+				if (bundleStream != null)
 				{
+					PXXmlProperties bundleProperties = new PXXmlProperties();
+
 					bundleProperties.loadFromXML( bundleStream);
-					loadBundle = new PXStringBundle( bundleProperties, locale_);
+					loadBundle = new PXStringBundle(
+						bundleProperties,
+						location_.getLocale());
 				}
-				catch (Exception e)
-				{
-					LOG.error( null, e);
-				}
-				finally
-				{
-					try
-					{
-						bundleStream.close();
-					}
-					catch (Exception e)
-					{
-					}
-				}
+			}
+			catch (Exception e)
+			{
+				LOG.error( null, e);
+			}
+			finally
+			{
+				PXStreamUtility.close(bundleStream);
 			}
 		}
 		return loadBundle;
-	}
-
-	private static String getResourceFileName(String baseName_, Locale locale_)
-	{
-		String getResourceFileName = null;
-
-		LOG.debug( "baseName_: " + baseName_ + " locale_: " + locale_);
-
-		if (baseName_ != null)
-		{
-			StringBuffer buffer = new StringBuffer();
-
-			buffer.append( baseName_);
-
-			if (locale_ != null)
-			{
-				String language = StringUtils.trimToNull( locale_.getLanguage());
-				if (language != null)
-				{
-					buffer.append( "_" + language);
-
-					String country = StringUtils.trimToNull( locale_.getCountry());
-					if (country != null)
-					{
-						buffer.append( "_" + country);
-
-						String variant = StringUtils.trimToNull( locale_.getVariant());
-						if (variant != null)
-						{
-							buffer.append( "_" + variant);
-						}
-					}
-				}
-			}
-			buffer.append( BUNDLE_PROPERTIES_SUFFIX);
-
-			getResourceFileName = buffer.toString();
-
-			LOG.debug( "getResourceFileName: " + getResourceFileName);
-		}
-		return getResourceFileName;
-	}
-
-	/**
-	 * see util.ResourceBundle for the Locale search strategy employed
-	 * 
-	 * the last element in returned array is always a null, which is used to
-	 * designate the resource name which comprises just the baseName_
-	 */
-	private static List createLocaleHierarcy(Locale startingLocale_)
-	{
-		List createLocaleList = null;
-
-		if (startingLocale_ != null)
-		{
-			createLocaleList = new ArrayList();
-
-			String startingLanguage = StringUtils.trimToNull( startingLocale_.getLanguage());
-			String startingCountry = StringUtils.trimToNull( startingLocale_.getCountry());
-			String startingVariant = StringUtils.trimToNull( startingLocale_.getVariant());
-
-			if (startingVariant != null)
-			{
-				createLocaleList.add( new Locale(
-					startingLanguage,
-					startingCountry,
-					startingVariant));
-			}
-			if (startingCountry != null)
-			{
-				createLocaleList.add( new Locale( startingLanguage, startingCountry));
-			}
-			if (startingLanguage != null)
-			{
-				createLocaleList.add( new Locale( startingLanguage));
-			}
-
-			Locale defaultLocale = Locale.getDefault();
-			if (!ObjectUtils.equals( startingLocale_, defaultLocale))
-			{
-				String defaultLanguage = defaultLocale.getLanguage();
-				String defaultCountry = defaultLocale.getCountry();
-				String defaultVariant = defaultLocale.getVariant();
-
-				if (defaultVariant != null)
-				{
-					Locale defaultVariantLocale = new Locale(
-						defaultLanguage,
-						defaultCountry,
-						defaultVariant);
-
-					PXListUtility.addUnique( createLocaleList, defaultVariantLocale);
-				}
-				if (defaultCountry != null)
-				{
-					Locale defaultCountryLocale = new Locale(
-						defaultLanguage,
-						defaultCountry);
-
-					PXListUtility.addUnique( createLocaleList, defaultCountryLocale);
-				}
-				if (defaultLanguage != null)
-				{
-					Locale defaultLanguageLocale = new Locale( defaultLanguage);
-
-					PXListUtility.addUnique( createLocaleList, defaultLanguageLocale);
-				}
-
-			}
-
-			createLocaleList.add( null);
-		}
-		return createLocaleList;
 	}
 
 	/**

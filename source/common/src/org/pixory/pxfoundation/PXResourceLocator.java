@@ -1,4 +1,4 @@
-// $Id: PXResourceLocator.java,v 1.1 2004/11/20 03:20:41 jpanico Exp $
+// $Id: PXResourceLocator.java,v 1.1 2004/11/23 03:47:02 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -179,14 +179,14 @@ public class PXResourceLocator extends Object
 	{
 		String getLocalized = null;
 
-		LOG.debug( "baseName_: " + resourceName_ + " locale_: " + locale_);
+		LOG.debug( "resourceName_: " + resourceName_ + " locale_: " + locale_);
 
 		if (resourceName_ != null)
 		{
-			String baseName = StringUtils.substringBeforeLast(
+			String baseName = StringUtils.substringBefore(
 				resourceName_,
 				PXPathUtility.FILE_NAME_EXTENSION_SEPARATOR);
-			String filenameExtension = StringUtils.substringAfterLast(
+			String filenameExtension = StringUtils.substringAfter(
 				resourceName_,
 				PXPathUtility.FILE_NAME_EXTENSION_SEPARATOR);
 
