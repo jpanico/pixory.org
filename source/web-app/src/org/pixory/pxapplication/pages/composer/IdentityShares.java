@@ -1,4 +1,4 @@
-// $Id: IdentityShares.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: IdentityShares.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -18,12 +18,15 @@
 
 package org.pixory.pxapplication.pages.composer;
 
+import java.io.File;
 import java.util.Set;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.bean.EvenOdd;
+
+import org.pixory.pxfoundation.PXFilePath;
 
 import org.pixory.pxmodel.PXAlbumFace;
 import org.pixory.pxmodel.PXIdentity;
@@ -97,8 +100,15 @@ public class IdentityShares extends ContactComposerPage
 
 		if (_row != null)
 		{
-			PXNavigator navigator = this.getNavigator();
-			navigator.selectSubjectAndPage(_row, "AlbumSharingEditor", cycle_);
+			File albumPath = _row.getAlbumPath();
+
+			if (albumPath != null)
+			{
+				PXFilePath filePath = new PXFilePath( albumPath);
+				PXNavigator navigator = this.getNavigator();
+				
+				navigator.selectSubjectAndPage( filePath, "AlbumSharingEditor", cycle_);
+			}
 		}
 	}
 

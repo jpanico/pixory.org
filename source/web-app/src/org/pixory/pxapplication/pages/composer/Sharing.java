@@ -1,4 +1,4 @@
-// $Id: Sharing.java,v 1.2 2004/12/22 22:04:33 jpanico Exp $
+// $Id: Sharing.java,v 1.3 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -87,7 +87,7 @@ public class Sharing extends ApplicationComposerPage
 			PXFilePath filePath = new PXFilePath( albumPath);
 			PXNavigator navigator = this.getNavigator();
 			
-			navigator.selectSubject(filePath, cycle_);
+			navigator.selectSubjectAndPage(filePath, "AlbumSharingEditor", cycle_);
 		}
 	}
 
@@ -100,7 +100,7 @@ public class Sharing extends ApplicationComposerPage
 		{
 			PXNavigator navigator = this.getNavigator();
 
-			navigator.selectSubject(contact, cycle_);
+			navigator.selectSubjectAndPage(contact, "IdentityShares", cycle_);
 		}
 	}
 

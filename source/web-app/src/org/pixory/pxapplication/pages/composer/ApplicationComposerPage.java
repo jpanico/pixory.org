@@ -1,4 +1,4 @@
-// $Id: ApplicationComposerPage.java,v 1.3 2004/12/18 22:18:15 jpanico Exp $
+// $Id: ApplicationComposerPage.java,v 1.4 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -87,7 +87,6 @@ public abstract class ApplicationComposerPage extends ApplicationPage implements
 		}
 	}
 
-	// XXX TEST ME!!!
 	public static String getFtpUrlForCurrentAlbum(IRequestCycle cycle_)
 	{
 		String getUrl = null;

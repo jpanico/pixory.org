@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: ComposerDecorator.jwc,v 1.2 2004/11/16 15:29:39 jpanico Exp $
+ $Id: ComposerDecorator.jwc,v 1.1 2004/11/23 04:10:34 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -46,7 +46,11 @@
 		<inherited-binding name="disabled" parameter-name="menuPaneDisabled"/> 
 	</component>
 	
-	<component id="targetBar" type="pxtapestry:PXPathBar">
+	<component id="subjectBar" type="pxtapestry:PXPathBar">
+		<binding name="delegate" expression="page.visit.navigator"/>
+	</component>
+	
+	<component id="pageSelector" type="PXPageSelector">
 		<binding name="delegate" expression="page.visit.navigator"/>
 	</component>
 

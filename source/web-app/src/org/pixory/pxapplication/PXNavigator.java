@@ -1,4 +1,4 @@
-//$Id: PXNavigator.java,v 1.2 2005/01/14 21:49:48 jpanico Exp $
+//$Id: PXNavigator.java,v 1.3 2005/01/15 01:42:07 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -38,8 +38,10 @@ import org.pixory.pxtapestry.PXMenuBarDelegate;
 import org.pixory.pxtapestry.PXMenuPaneDelegate;
 import org.pixory.pxtapestry.PXPathBarDelegate;
 
+import org.pixory.pxapplication.components.PXPageSelectorDelegate;
+
 public class PXNavigator extends Object implements PXMenuBarDelegate,
-	PXMenuPaneDelegate, PXPathBarDelegate, Serializable
+	PXMenuPaneDelegate, PXPathBarDelegate, PXPageSelectorDelegate, Serializable
 {	
 	private static final Log LOG = LogFactory.getLog( PXNavigator.class);
 	
@@ -376,6 +378,8 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 	}
 	
 	/**
+	 * PXPathBarDelegate
+	 * 
 	 * perform a "rewind" in order to determine which subject the path belongs to
 	 */
 	public void selectPath(List path_, IRequestCycle cycle_)
@@ -424,6 +428,36 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 		{
 			this.selectSubject(subject, cycle_);
 		}
+	}
+	
+	/**
+	 * PXPageSelectorDelegate method
+	 */
+	public String[] getPageNames(IRequestCycle cycle_)
+	{
+		Selection selection = this.getSelection();
+		
+		return selection.getSubject().getPages();
+	}
+
+	/**
+	 * PXPageSelectorDelegate method
+	 */
+	public String getSelectedPageName(IRequestCycle cycle_)
+	{
+		Selection selection = this.getSelection();
+		
+		return selection.getPage();
+	}
+	
+	/**
+	 * PXPageSelectorDelegate method
+	 */
+	public void selectPageName(String pageName_, IRequestCycle cycle_)
+	{
+		LOG.debug("pageName_: " + pageName_);
+		
+		this.selectPage(pageName_, cycle_);
 	}
 	
 	/**

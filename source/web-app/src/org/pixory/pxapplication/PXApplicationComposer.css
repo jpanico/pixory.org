@@ -1,5 +1,5 @@
 /*
- $Id: PXApplicationComposer.css,v 1.4 2004/12/27 20:16:34 jpanico Exp $
+ $Id: PXApplicationComposer.css,v 1.5 2004/12/29 01:07:47 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -90,7 +90,8 @@ table.properties_table td { padding: 0px 5px 0px 5px; }
 #composer_menu_bar_cell { border: none; text-align: right; }
 #composer_menu_pane_cell { width: 1%; border: none; vertical-align: top;  }
 #composer_content_cell { border: 2px solid orange; background-color: #ddd; vertical-align: top; padding: 0px;}
-#composer_target_bar_cell { border: none; }
+#composer_subject_bar_cell { border: 1px solid green; width: 100%; }
+#composer_page_selector_cell { border: 1px solid red; text-align: right;}
 
 /* MenuBar */
 .menu_bar_table { border: 2px solid orange; background-color: black; margin-left: auto; margin-right: 0px; font-weight: bold; }

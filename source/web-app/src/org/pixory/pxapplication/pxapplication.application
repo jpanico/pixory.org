@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: pxapplication.application,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+ $Id: pxapplication.application,v 1.2 2004/12/22 22:04:38 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -70,6 +70,7 @@
 	<component-type type="ComposerDecorator" specification-path="/org/pixory/pxapplication/components/ComposerDecorator.jwc"/>
 	<component-type type="Footer" specification-path="/org/pixory/pxapplication/components/Footer.jwc"/>
 	<component-type type="PXAlbumPageLink" specification-path="/org/pixory/pxapplication/components/PXAlbumPageLink.jwc"/>
+	<component-type type="PXPageSelector" specification-path="/org/pixory/pxapplication/components/PXPageSelector.jwc"/>
 
 	<library id="pxtapestry" specification-path="/org/pixory/pxtapestry/PXTapestry.library"/>
 	<library id="contrib" specification-path="/org/apache/tapestry/contrib/Contrib.library"/>

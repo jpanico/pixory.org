@@ -1,4 +1,4 @@
-// $Id: AlbumSharingEditor.java,v 1.2 2004/11/30 20:59:47 jpanico Exp $
+// $Id: AlbumSharingEditor.java,v 1.3 2005/01/14 21:49:47 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -206,7 +206,7 @@ public class AlbumSharingEditor extends EditorComposerPage implements
 		{
 			PXNavigator navigator = this.getNavigator();
 			
-			navigator.selectSubject(_row, cycle_);
+			navigator.selectSubjectAndPage(_row, "IdentityShares", cycle_);
 		}
 	}
 
