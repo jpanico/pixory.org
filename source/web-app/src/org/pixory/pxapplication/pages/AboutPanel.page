@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: AboutPanel.page,v 1.2 2004/11/16 15:29:39 jpanico Exp $
+ $Id: AboutPanel.page,v 1.1 2004/11/23 04:10:36 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -71,8 +71,8 @@
 		 <binding name="image" expression="assets.zoe"/>
 	</component>
 	
-	<context-asset name="logo" path="/images/logo_155.jpg"/>
-	<context-asset name="tapestry" path="/images/tapestry.png"/>
+	<context-asset name="logo" path="/images/logo_155.gif"/>
+	<context-asset name="tapestry" path="/images/tapestry.gif"/>
 	<context-asset name="jetty" path="/images/jetty.gif"/>
 	<context-asset name="hibernate" path="/images/hibernate.gif"/>
 	<context-asset name="hsql" path="/images/hsql.gif"/>
