@@ -1,4 +1,4 @@
-//$Id: PXSubject.java,v 1.2 2005/01/15 01:42:07 jpanico Exp $
+//$Id: PXSubject.java,v 1.3 2005/01/18 15:37:15 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -158,42 +158,36 @@ public abstract class PXSubject extends Object implements Serializable
 		CONTACT_INDIVIDUAL_SECTION,
 		"individuals",
 		INDIVIDUALS_PAGES,
-		"individuals-label-key",
 		true);
 
 	public static final PXSubject GROUPS_SUBJECT = new StaticSubject(
 		CONTACT_GROUP_SECTION,
 		"groups",
 		GROUPS_PAGES,
-		"groups-label-key",
 		true);
 	
 	public static final PXSubject SHARING_SUBJECT = new StaticSubject(
 		SHARING_SHARING_SECTION,
 		"sharing",
 		SHARING_PAGES,
-		"sharing-label-key",
 		true);
 	
 	public static final PXSubject BASIC_CONFIGURATION_SUBJECT = new StaticSubject(
 		CONFIGURE_BASIC_SECTION,
-		"basic",
+		"basic-configuration",
 		BASIC_CONFIGURATION_PAGES,
-		"basic-label-key",
 		true);
 	
 	public static final PXSubject ADVANCED_CONFIGURATION_SUBJECT = new StaticSubject(
 		CONFIGURE_ADVANCED_SECTION,
-		"advanced",
+		"advanced-configuration",
 		ADVANCED_CONFIGURATION_PAGES,
-		"advanced-label-key",
 		true);
 	
 	public static final PXSubject LOGOUT_SUBJECT = new StaticSubject(
 		LOGOUT_LOGOUT_SECTION,
 		"logout",
 		LOGOUT_PAGES,
-		"logout-label-key",
 		true);
 	
 	private static final Log LOG = LogFactory.getLog( PXSubject.class);
@@ -509,12 +503,9 @@ public abstract class PXSubject extends Object implements Serializable
 			Section section_,
 			String name_,
 			String[] pages_,
-			String labelKey_,
 			boolean isDefault_)
 		{
 			super( section_, name_, pages_);
-
-			_labelKey = labelKey_;
 			
 			if( isDefault_)
 			{
@@ -531,19 +522,22 @@ public abstract class PXSubject extends Object implements Serializable
 			return null;
 		}
 		
+		private String getLabelKey()
+		{
+			if( _labelKey == null)
+			{
+				_labelKey = this.getName() + "-subject-label";
+			}
+			return _labelKey;
+		}
+		
 		public List getSubjectPathElements(Locale locale_)
 		{
+			String labelKey = this.getLabelKey();
+			String label = getLabel(labelKey, locale_);
 			List getSubjectPathElements = new ArrayList();
-			String element = _labelKey;
-				
-			LOG.debug("_lableKey: " + _labelKey);
 			
-//			if( locale_ != null)
-//			{
-//				element = getLabel(_labelKey, locale_);
-//			}
-			
-			getSubjectPathElements.add( _labelKey);
+			getSubjectPathElements.add( label);
 			
 			return getSubjectPathElements;
 		}

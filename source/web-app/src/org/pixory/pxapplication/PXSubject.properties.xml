@@ -38,12 +38,12 @@
 	<entry key="memberships-label">memberships</entry>
 	<entry key="identity-shares-label">sharing</entry>
 	
-	<entry key="albums-path-root-label">Albums</entry>
-	<entry key="individuals-path-root-label">Individuals</entry>
-	<entry key="groups-path-root-label">Groups</entry>
-	<entry key="sharing-path-root-label">Sharing</entry>
-	<entry key="basic-path-root-label">Basic</entry>
-	<entry key="advanced-path-root-label">Advanced</entry>
+	<!-- static StaticSubject labels -->
+	<entry key="individuals-subject-label">individuals</entry>
+	<entry key="groups-subject-label">groups</entry>
+	<entry key="sharing-subject-label">sharing</entry>
+	<entry key="basic-configuration-subject-label">basic</entry>
+	<entry key="advanced-configuration-subject-label">advanced</entry>
 	
 </properties>
 
