@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="send-label">senden</entry>
+	
+	<entry key="invite-label">einladen</entry>
+	<entry key="to-label">an</entry>
+	<entry key="from-label">von</entry>
+	<entry key="subject-label">betreff</entry>
+	<entry key="message-label">nachrichtentext</entry>
+	<entry key="comma-separated-list">komma separierte Liste</entry>
+	
+	<entry key="default-subject">sie wurden zu einem Fotoalbum eingelade</entry>
+<!--	
+	<entry key="plain-invitation-message-template">
+		
+xxxx
+
+	</entry>
+	<entry key="disabled-message">
+		xxxx
+	</entry>
+	<entry key="sent-message">xxxx</entry>
+-->	
+</properties>
+

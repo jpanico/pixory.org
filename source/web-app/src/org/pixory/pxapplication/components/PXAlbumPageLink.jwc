@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+========================================================================
+ Copyright (c) 2004 Pixory 
+ $Id: PXAlbumPageLink.jwc,v 1.1 2004/10/14 13:46:39 jpanico Exp $ 
+========================================================================
+-->
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+  
+<component-specification class="org.pixory.pxapplication.components.PXAlbumPageLink">
+
+	<description>A hybrid of the Tapestry DirectLink and ExternalLink components.
+		N.B. that this component always runs stateless
+	</description>
+
+	<parameter 
+		name="page" 
+		type="java.lang.String" 
+		required="yes" 
+		property-name="targetPage"
+		direction="in"/>
+
+	<parameter 
+		name="listenerMethodName" 
+		type="java.lang.String" 
+		required="no"
+		direction="in"/>
+  	
+	<parameter 
+		name="albumId" 
+		type="java.lang.String" 
+		required="yes"
+		direction="in"/>
+		
+ 	<parameter 
+		name="albumPageNumber" 
+		type="java.lang.Integer" 
+		required="no"
+		direction="in"/>
+  	  		
+	<parameter 
+		name="anchor" 
+ 		type="java.lang.String"
+		direction="in"/>
+  	
+	<parameter 
+		name="forceWan"
+		type="boolean"
+		required="no"
+		direction="in"
+		default-value="false"/>
+		
+	<parameter 
+		name="disabled"
+		type="boolean"
+		direction="in"/>
+  	  	
+ 	<reserved-parameter name="href"/>
+    
+</component-specification>

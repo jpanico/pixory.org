@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="public-albums">Public albums</entry>
+	<entry key="by">by</entry>
+	<entry key="albums-for-you">Albums for you</entry>
+	<entry key="from">from</entry>
+	<entry key="if-you-were-logged-in-message">If you were logged in, you could see more stuff. Login here</entry>
+	<entry key="welcome">welcome</entry>
+	<entry key="logout">logout</entry>
+	<entry key="sorry-no-albums-message">sorry, no albums are currently available to you.</entry>
+	<entry key="begins">begins</entry>
+	<entry key="images">images</entry>
+</properties>
+

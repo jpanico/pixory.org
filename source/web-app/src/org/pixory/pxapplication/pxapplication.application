@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: pxapplication.application,v 1.3 2004/11/20 03:20:41 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE application PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+
+<application name="Pixory" engine-class="org.pixory.pxapplication.PXApplicationEngine">
+
+	<property name="org.apache.tapestry.visit-class">org.pixory.pxapplication.PXApplicationVisit</property>
+	<property name="org.apache.tapestry.output-encoding">UTF-8</property>
+        
+    <service name="pxalbumpage" class="org.pixory.pxapplication.components.PXAlbumPageService"/>
+    
+	<page name="AlbumBrowser" specification-path="/org/pixory/pxapplication/pages/composer/AlbumBrowser.page"/>
+	<page name="Lightbox" specification-path="/org/pixory/pxapplication/pages/composer/Lightbox.page"/>
+	<page name="AlbumAttributesEditor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumAttributesEditor.page"/>
+	<page name="AlbumFlowEditor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumFlowEditor.page"/>
+	<page name="AlbumSharingEditor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumSharingEditor.page"/>
+	<page name="AlbumCoverEditor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumCoverEditor.page"/>
+	<page name="AlbumPageEditor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumPageEditor.page"/>
+	<page name="PhotoInfoEditor" specification-path="/org/pixory/pxapplication/pages/composer/PhotoInfoEditor.page"/>
+	<page name="AlbumInvitor" specification-path="/org/pixory/pxapplication/pages/composer/AlbumInvitor.page"/>
+	<page name="ContactSelector" specification-path="/org/pixory/pxapplication/pages/composer/ContactSelector.page"/>
+	<page name="AlbumTransfer" specification-path="/org/pixory/pxapplication/pages/composer/AlbumTransfer.page"/>
+	<page name="BasicConfiguration" specification-path="/org/pixory/pxapplication/pages/composer/BasicConfiguration.page"/>
+	<page name="IndividualListEditor" specification-path="/org/pixory/pxapplication/pages/composer/IndividualListEditor.page"/>
+	<page name="IndividualInfoEditor" specification-path="/org/pixory/pxapplication/pages/composer/IndividualInfoEditor.page"/>
+	<page name="Memberships" specification-path="/org/pixory/pxapplication/pages/composer/Memberships.page"/>
+	<page name="IdentityShares" specification-path="/org/pixory/pxapplication/pages/composer/IdentityShares.page"/>
+	<page name="GroupListEditor" specification-path="/org/pixory/pxapplication/pages/composer/GroupListEditor.page"/>
+	<page name="GroupInfoEditor" specification-path="/org/pixory/pxapplication/pages/composer/GroupInfoEditor.page"/>
+	<page name="Sharing" specification-path="/org/pixory/pxapplication/pages/composer/Sharing.page"/>
+	<page name="AdvancedConfiguration" specification-path="/org/pixory/pxapplication/pages/composer/AdvancedConfiguration.page"/>
+	<page name="Logout" specification-path="/org/pixory/pxapplication/pages/composer/Logout.page"/>
+	<page name="Goodbye" specification-path="/org/pixory/pxapplication/pages/composer/Goodbye.page"/>
+        
+	<page name="Home" specification-path="/org/pixory/pxapplication/pages/viewer/ViewerHome.page"/>
+	<page name="AlbumIndex" specification-path="/org/pixory/pxapplication/pages/viewer/AlbumIndex.page"/>
+	<page name="AlbumPage" specification-path="/org/pixory/pxapplication/pages/viewer/AlbumPage.page"/>
+	<page name="FullPhoto" specification-path="/org/pixory/pxapplication/pages/viewer/FullPhoto.page"/>
+	<page name="ImageMetadata" specification-path="/org/pixory/pxapplication/pages/viewer/ImageMetadata.page"/>
+	<page name="AlbumDownload" specification-path="/org/pixory/pxapplication/pages/viewer/AlbumDownload.page"/>
+
+	<page name="AboutPanel" specification-path="/org/pixory/pxapplication/pages/AboutPanel.page"/>
+	<page name="Message" specification-path="/org/pixory/pxapplication/pages/Message.page"/>
+	<page name="Login" specification-path="/org/pixory/pxapplication/pages/Login.page"/>
+	<page name="SendCredentials" specification-path="/org/pixory/pxapplication/pages/SendCredentials.page"/>
+
+	<component-type type="ApplicationDecorator" specification-path="/org/pixory/pxapplication/components/ApplicationDecorator.jwc"/>
+	<component-type type="ComposerDecorator" specification-path="/org/pixory/pxapplication/components/ComposerDecorator.jwc"/>
+	<component-type type="Footer" specification-path="/org/pixory/pxapplication/components/Footer.jwc"/>
+	<component-type type="PXTable" specification-path="/org/pixory/pxapplication/components/PXTable.jwc"/>
+	<component-type type="PXTableColumn" specification-path="/org/pixory/pxapplication/components/PXTableColumn.jwc"/>
+	<component-type type="PXAlbumPageLink" specification-path="/org/pixory/pxapplication/components/PXAlbumPageLink.jwc"/>
+
+	<library id="pxtapestry" specification-path="/org/pixory/pxtapestry/PXTapestry.library"/>
+
+</application>

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+  
+<script>
+	
+<input-symbol key="onSelect"  class="java.lang.String" required="no"/>
+
+	<body>
+		
+	<![CDATA[ 
+	
+		function selectContacts()
+		{
+	   		var toString = "";
+			for (var i = 0; i < document.forms[0].elements.length; i++)
+			{
+				var e = document.forms[0].elements[i];
+				if (e.type == "checkbox" && e.checked )
+				{
+					if (toString )
+					{
+						toString += ",";
+					}
+					toString += e.value;
+				}
+			}
+	      
+	      	if( ${onSelect} != null )
+	      	{
+				window.opener.${onSelect}( toString);
+			}
+			window.close();
+		}
+		
+	]]>
+	
+	</body>
+
+</script>

@@ -1,0 +1,113 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AlbumIndex.html,v 1.3 2004/11/16 15:29:38 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<table id="content_table">
+			<tr>
+				<td>
+					<table id="album_header_table"  >
+						<tr >
+							<td id="album_name_cell">
+								<span jwcid="albumName"/>
+							</td>
+	
+							<td id="album_control_cell">
+								<table class="thintable">
+									<tr>
+										<td class="button">
+											<span jwcid="homeLink">
+												<span jwcid="homeIcon"/>
+											</span>
+										</td>
+										<td class="button">
+											<span jwcid="popoutDownloadLink">
+												<span jwcid="downloadIcon"/>
+											</span>
+										</td>
+										<td class="control">
+											<span jwcid="control"/>
+										</td>
+										<td class="label">
+											<span jwcid="pageLabel"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table> <!-- album_header_table -->
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td>
+					<span jwcid="photoGrid">
+	
+							<table class="index_entry_table">
+								<span jwcid="shouldDisplayPageNumbers">
+									<tr>
+										<td class="page_name">
+											<span jwcid="albumPageName"/>
+										</td>
+									</tr>
+								</span>
+								
+								<tr >
+									<td>
+										<span jwcid="albumPageLink">
+											<span jwcid="cellHasThumbnail">
+												<span jwcid="thumbnail" class="image"/>
+											</span>
+											<span jwcid="cellHasNoThumbnail">
+												no image
+											</span>
+										</span>
+									</td>
+								</tr>
+								<span jwcid="shouldDisplayFilename">
+									<tr>
+										<td class="filename">
+											<span jwcid="albumPageFileName"/>
+										</td>
+									</tr>
+								</span>
+								<tr>
+									<td class="caption">
+										<span jwcid="albumPageCaption"/>
+									</td>
+								</tr>
+							</table>
+	
+					</span>
+				</td>
+			</tr>
+	
+		</table>
+	
+	</span> <!-- pageDecorator -->
+
+</span>

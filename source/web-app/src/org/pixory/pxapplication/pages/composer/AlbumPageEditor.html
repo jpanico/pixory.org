@@ -1,0 +1,112 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AlbumPageEditor.html,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<table class="thintable">
+			<tr>
+				<td>
+					
+					<table class="header">
+						<tr>
+							<td class="user_block">
+							&nbsp;
+							</td>
+							<td class="traversor_block">
+								<span jwcid="traversor"/>
+							</td>
+						</tr>
+					</table>
+					
+				</td>
+			</tr>
+	
+			<tr>
+				<td class="editor_content_cell">
+					<span jwcid="submitScript"/>
+					<span jwcid="form">
+					<table class="editor_table">
+						<tr>
+							<td class="thintable">
+								<span jwcid="imageTable">
+									<span jwcid="hasPageImage">
+										<tr>
+											<td>
+												<span jwcid="pageLink"><span jwcid="pageImage" class="image"/></span>
+											</td>
+										</tr>
+										<tr>
+											<td>
+												<span jwcid="imageFileName"/>
+											</td>
+										</tr>
+									</span>
+									<span jwcid="hasNoPageImage">
+										<tr>
+											<td>
+												<span key="missing-image"/>
+											</td>
+										</tr>
+									</span>
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td class="page_selector_cell">
+								<span key="page-number-label"/><span jwcid="pageSelection" class="form_field"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="page_selector_cell">
+								<span key="private-label"/> &nbsp; <span jwcid="private" class="form_field"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<span key="caption-label"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="form_cell">
+								<span jwcid="caption" id="caption_field"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<span key="narrative-label"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="form_cell">
+								<span jwcid="narrativeText" class="narrative_field"/>
+							</td>
+						</tr>
+					</table> <!--album page editor table//-->
+					</span> <!-- form -->
+	
+				</td>
+			</tr>
+		</table>
+	
+	</span>
+
+</span>

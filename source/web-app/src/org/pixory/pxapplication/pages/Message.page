@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: Message.page,v 1.2 2004/11/16 15:29:39 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.Message">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+	<component id="message" type="RenderBlock">
+		<binding name="block" expression="messageBlock"/>
+	</component>
+
+	<component id="wanLoginBlock" type="Block"/>
+	
+	<component id="pageAccessDeniedBlock" type="Block"/>
+	
+	<component id="albumAccessDeniedBlock" type="Block"/>
+	
+	<component id="albumLoginRequiredBlock" type="Block"/>
+
+	<component id="mailLink" type="Any">
+		<static-binding name="element">a</static-binding>
+		<binding name="href" expression="mailtoUrl"/>
+	</component>
+
+	<component id="loginLink" type="PageLink">
+		<static-binding name="page">Login</static-binding>
+	</component>
+
+	<component id="insertEmailAddress" type="Insert">
+		<binding name="value" expression="addressString"/>
+	</component>
+
+	<component id="viewerExceptionBlock" type="Block"/>
+
+	<component id="composerExceptionBlock" type="Block"/>
+
+	<component id="wanInitializationBlock" type="Block"/>
+	
+	<component id="restartLink" type="ServiceLink">
+		<binding name="service" expression="@org.apache.tapestry.Tapestry@RESTART_SERVICE"/>
+	</component>
+	
+</page-specification>

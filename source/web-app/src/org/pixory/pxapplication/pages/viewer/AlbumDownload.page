@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumDownload.page,v 1.3 2004/11/18 21:42:33 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.viewer.AlbumDownload">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+	<component id="archivePropertiesTable" type="pxtapestry:PXPropertiesTable">
+		<binding name="properties" expression="archiveProperties"/>
+		<static-binding name="tableStyleClass">properties_table</static-binding>
+		<static-binding name="tableCaptionStyleClass">properties_table_caption</static-binding>
+		<message-binding name="tableCaption" key="zip-archive"/>
+	</component>
+	
+	<component id="downloadLink" type="PXAlbumPageLink">
+		<static-binding name="page">AlbumDownload</static-binding>
+		<static-binding name="listenerMethodName">download</static-binding>
+		<binding name="albumId" expression="albumId"/>
+	</component>
+	
+	<component id="downloadIcon" type="Image">
+		<binding name="image" expression="assets.downloadIcon"/>
+		<message-binding name="title" key="download-label"/>
+	</component>
+	
+	<component id="cancelIcon" type="Image">
+		<binding name="image" expression="assets.cancelIcon"/>
+		<message-binding name="title" key="cancel-label"/>
+	</component>
+
+	<context-asset name="downloadIcon" path="/images/download.24.gif"/>
+	<context-asset name="cancelIcon" path="/images/cancel.24.gif"/>
+	
+</page-specification>

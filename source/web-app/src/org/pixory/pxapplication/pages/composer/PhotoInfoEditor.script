@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+  
+<script>
+	
+	<body>
+		
+		function _onDatePick()
+		{
+			var aRadioGroup = document.forms[0].dateRadioGroup;
+			
+			aRadioGroup[ aRadioGroup.length -1 ].checked= true;
+			document.forms[0].submit();
+		}
+		
+	</body>
+
+</script>

@@ -1,0 +1,190 @@
+/*
+ $Id: PXApplicationComposer.css,v 1.2 2004/11/18 21:42:33 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
+
+/* predefined elements */
+html { height: 100%; text-align:center; font-family: verdana, arial, helvetica, sans-serif; }
+
+body { height: 100%; background-color:  #B6D8E0; margin: 0px; padding: 1px; }
+
+hr { width: 100%; height: 1px; border: none; background-color:black; }
+
+/* pseudo classes */
+a:link {color: black;}
+a:visited {color:black;}
+
+/* force vertical scrollbar in Moz */
+#force-scrollbar { position: absolute; top: 0; bottom: -1px; width: 1em; z-index: -1; }
+
+/* generic classes */
+/* i.e. css side orderings: top, right, bottom, left */
+
+.thintable { width: 100%; border: none; border-collapse: collapse; padding: 0px; }
+.centering_table { width: 100%; height: 100%; vertical-align: middle; text-align: center; border: none; }
+.image { border: 1px solid #606091; padding: 0px;}
+/* attribute based selectors don't work in IE */
+.form_field, .text_field, .short_text_field, .long_text_field { border: 1px solid #888;}
+.text_field, short_text_field, long_text_field { padding: 0px 0px 0px 5px;}
+.text_field { width: 15em;}
+.short_text_field { width: 5em;}
+.long_text_field { width: 30em;}
+
+/* table cell that holds form value */
+.form_cell { text-align: left;  }
+.submit_button { padding: 0px ; border: 1px solid black; background-color: orange; text-decoration: none;}
+.footnote { font-size: xx-small; }
+/* row alternator for tables */
+.even { background-color: #ccb; }
+.heading { text-align: center; font-size: normal; font-weight: bold; padding-bottom: 4px;}
+
+/* PXShowMessage */
+.show_message_table { border: none; height: 35px;}
+.show_message_table .success_message_cell {  color: black;}
+.show_message_table .running_message_cell {  color: black;}
+.show_message_table .error_message_cell { color: red;}
+.show_message_table .warn_message_cell { color: red;}
+
+/* PXPageDecorator */
+#page_decorator_table { height: 100%; width: 100%;  border: none; color: black;  vertical-align: top; text-align: left; margin: 0px; padding: 0px;}
+#page_decorator_cell {  height: 90%; border:none; vertical-align: top;}
+#footer_cell { border: none; text-align: right; vertical-align: bottom; font-size: small; font-style: italic; color: #666; padding: 0px 4px 4px 0px; }
+
+/* all pages */
+#content_table {  width: 100%; border: none; text-align: center; border-collapse: collapse; }
+
+/* pxtapestry:PXPropertiesTable */
+table.properties_table { border: 1px dotted #ccc; text-align: left; font-size: xx-small; margin: 0px; }
+table.properties_table caption { font-size: small; font-weight: bold; text-decoration: underline; text-align: center; }
+table.properties_table td { padding: 0px 5px 0px 5px; }
+
+/* all/any viewer pages */
+.image { border: 1px solid #606091; padding: 0px;}
+.caption { border: none; font-size: xx-small; padding: 0px; vertical-align: top;}
+.photo_grid_table { width: 100%; height: 100%; vertical-align: top; padding: 0px 0px 0px 0px;  border: none; border-spacing: 7px; empty-cells: hide; background-color: #ddd; }
+.photo_grid_cell { vertical-align: top; background-color: #fffffb; border: 1px dotted #ccc; padding: 0px 0px 0px 0px; }
+
+/* Logout */
+#logout_table { width: 300px; border: 2px solid orange; background-color: #ddd; margin-left: auto; margin-right:auto; text-align: left; empty-cells: show;}
+#logout_table .cell { text-align: center; padding: 3px; }
+
+/* ComposerDecorator */
+#composer_decorator_table {border: none; width: 100%; text-align: center;}
+#composer_menu_bar_cell { border: none; text-align: right; }
+#composer_menu_pane_cell { width: 1%; border: none; vertical-align: top;  }
+#composer_content_cell { border: 2px solid orange; background-color: #ddd; vertical-align: top; padding: 0px;}
+#composer_target_bar_cell { border: none; }
+
+/* MenuBar */
+.menu_bar_table { border: 2px solid orange; background-color: black; margin-left: auto; margin-right: 0px; font-weight: bold; }
+.menu_bar_table .menu_bar_cell { background-color: #ddd; padding: 3px 5px 3px 5px; }
+.menu_bar_table .selected_menu_bar_cell { color: #606091; background-color: #fffffb; padding: 3px 5px 3px 5px; }
+
+/* MenuPane */
+.menu_pane_table { border: 2px solid orange; background-color: black; margin-top: 0px; margin-bottom: auto;  font-weight: bold;}
+.menu_pane_table .menu_pane_cell { background-color: #ddd; padding: 3px 5px 3px 5px;  white-space: nowrap; }
+.menu_pane_table .selected_menu_pane_cell { color: #606091; background-color: #fffffb; padding: 3px 5px 3px 5px;  white-space: nowrap; }
+
+/* target PathBar */
+.path_bar_table { border: 2px solid black; background-color: #fffffb; width: 100%; border-collapse: collapse; padding: 0px; }
+.path_bar_cell { text-align: left; padding: 3px; padding-left: .5em; }
+.path_bar_table path_element {font-size: smaller;  }
+.path_bar_table .selected_path_element {font-weight: bold;  }
+
+.browser_table { border: none; width: 100%;  margin-top: 0px; margin-bottom: auto; padding: 0px; }
+.browser_table .path_cell { width: 100%; text-align: left; border: 1px solid black; background-color: #fffffb; }
+.browser_table .path_table { margin-left: 0px; margin-right: auto; }
+
+/* AlbumBrowser only */
+.browser_table .user_block_cell { width: 100%; text-align: left; border: 1px solid black; font-size: xx-small; padding: 3px; }
+.browser_table .row_table { width: 100%; border: none; border-collapse: collapse; text-align: left; }
+	/* this applies to the tr elements */
+.browser_table .row_table .even { background-color: #ccb; }
+.browser_table .row_table .icon_cell { border: none; width: 1px; padding: 3px 5px 3px 2px; white-space: nowrap;}
+.browser_table .row_table .label_cell { border: none; padding: 3px 5px 3px 2px; white-space: nowrap;}
+
+/* header that appears on Lightbox, AlbumPageEditor, PhotoInfoEditor, etc. */
+.header { border: 1px solid black; width: 100%; text-align: left; margin-top: 0px; margin-bottom: auto; color: #606091; background-color: #fffffb; font-size: xx-small; border-collapse: collapse; padding: 0px; }
+.header .user_block { width: 60%; text-align: right; border: none; padding: 2px; }
+.header .traversor_block { width: 40%; border: none; padding: 2px; }
+.header .traversor_block .list_traversor { width: 100%; border: none; padding: 0px; border-collapse: collapse; }
+.header .traversor_block .list_traversor .button { width: 15%; border: none; padding: 0px;  text-align: right; }
+.header .traversor_block .list_traversor .batch_label { width: 40%; border: none; padding: 0px; text-align: center; }
+
+/* Lightbox */
+.lightbox_grid_table { border: none; width: 100%; padding: 0px; margin-top: 0px; margin-bottom: auto; border-collapse: collapse; }
+.lightbox_grid_table .header .user_block .ftp_cell { width: 40%; border: none; padding-left: 4px; text-align: left; }
+.lightbox_grid_table .header .user_block .flow_cell { width: 60%; border: none; padding: 0px; text-align: left; }
+
+.lightbox_grid_table .content_table { border: none; width: 100%; empty-cells: hide; border-spacing: 4px; }
+.lightbox_grid_table .picture_cell { border: none; padding: 0px; width: 20%; vertical-align: top; }
+.lightbox_grid_table .picture_table { width: 100%; height: 145px; text-align: center; vertical-align: top; background-color: #fffffb; border: 1px dotted #ccc; border-collapse: collapse; padding: 0px; font-size: xx-small; font-family: arial, sans-serif; white-space: nowrap;}
+.lightbox_grid_table .picture_table .page_name { padding: 1px; border: none; vertical-align: top; background-color: #f0f0f0; }
+.lightbox_grid_table .picture_table .control { text-align: center; vertical-align: middle; background-color: #f0f0f0; border: none; padding-top: 2px; }
+.lightbox_grid_table .picture_table .image_table { height: 125px; width: 100%;  border: none; }
+.lightbox_grid_table .picture_table .private_image_table { height: 125px; width: 100%;  background-color: #b6d8e0; border: none; }
+
+/* used on all Album<X>Editor and Configuration pages */
+.editor_content_cell { width: 100% text-align: left; vertical-align: top; border: none; padding: 2px; }
+.editor_table { width: 100%; border: none; text-align: left; border: none;}
+.editor_table .image_table { text-align: center; background-color: #fffffb; border: 1px dotted #ccc; padding: 4px; font-size: xx-small; margin-bottom: 10px;  }
+.editor_table .private_image_table { text-align: center; background-color: #b6d8e0; border: 1px dotted #ccc; padding: 4px; font-size: xx-small; margin-bottom: 10px;  }
+.editor_table .small_heading { text-align: center; font-size: small; font-weight: bold; }
+.editor_table .column_header { border: 1px solid black; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
+.editor_table .submit_cell { width: 10%; height: 35px;  }
+.editor_table .message_cell { width: 90%; height: 35px;  }
+.editor_table .group_cell { text-align: left; vertical-align: top; border: none; }
+.editor_table .group_table { width: 80%; margin-left: 0px; margin-right: auto;  }
+.editor_table .wide_group_table { width: 100%; border: none;}
+.editor_table .label { width: 30%; text-align: right;  }
+.editor_table .configuration_label { width: 30%; text-align: right;  }
+.editor_table .text_button { border: 1px solid black; color: black; text-align: center; padding: 1px 5px 1px 5px; }
+.editor_table .narrative_field { width: 40em; height: 6em; padding-left: 5px; padding-bottom: 10px; border: 1px solid #888; }
+
+/* AlbumPageEditor */
+.editor_table .page_selector_cell { padding-bottom: 10px; }
+.editor_table #caption_field { width: 40em; padding-left: 5px;  padding-bottom: 10px; border: 1px solid #888; }
+
+/* PhotoInfoEditor */
+.image_section { width: 35%; border-right: 1px solid black; text-align: left; vertical-align: top; padding: 0px; }
+.basic_section { width: 30%; border-right: 1px solid black; text-align: center; vertical-align: top; padding: 4px; font-size: xx-small;}
+.basic_section .date_value { border: 1px solid black; text-align: left; margin-left: 20px;  width: 10em;}
+.basic_section .date_table { width: 100%; border: 1px dotted #ccc; text-align: left; margin-top: 0px; }
+.advanced_section { width: 35%; border: none; text-align: center; vertical-align: top; padding: 4px; }
+
+/* AlbumInvitor */
+.editor_table #message_field { height: 8em; }
+
+/* AlbumTransfer */
+.editor_table #archive_description { border: 1px solid black; font-size: xx-small; }
+
+/* IndividualListEditor, GroupListEditor */
+.editor_table .contact_list_column_header { border: 1px solid black; width: 45%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
+
+/* GroupInfoEditor */
+.editor_table .type_header { border: 1px solid black; width: 10%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
+.editor_table .name_header { border: 1px solid black; width: 80%; text-align: left; font-size: normal; font-weight: bold; padding: 3px;}
+.editor_table .contact_selector_icon { width: 10%; text-align: center; border: none;  }
+
+/* ContactSelector */
+.contact_table { width: 90%; background-color: #ddd; margin-left: auto; margin-right:auto;  margin-top: 10px; text-align: left; vertical-align: middle; border: 2px solid orange; }
+.contact_table .button_cell { text-align: center; padding: 10px; }
+.contact_table td { width: 50%; }
+
+/* Sharing */
+.editor_table .value_cell { padding-left: 4px; }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">speichern</entry>
+	
+<!--	<entry key="group-name-label">xxxx</entry> -->
+	<entry key="members-label">mitglieder</entry>
+<!--
+	<entry key="type">xxxx</entry>
+	<entry key="name">xxxx</entry>
+	<entry key="select-from-contact-label">xxxx</entry>
+	
+	<entry key="missing-name-message">xxxx</entry>	
+	<entry key="save-success-message">xxxx</entry>
+-->
+	
+</properties>
+

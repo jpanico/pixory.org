@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="page-number-label">seite nr.</entry>
+	<entry key="private-label">privat</entry>
+	<entry key="caption-label">überschrift</entry>
+	<entry key="narrative-label">beschreibung</entry>
+<!--
+	<entry key="to-album-page">xxxx</entry>
+	<entry key="missing-image">xxxx</entry>
+-->		
+</properties>
+

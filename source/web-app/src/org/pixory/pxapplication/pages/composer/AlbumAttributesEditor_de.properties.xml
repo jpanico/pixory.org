@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">speichern</entry>
+	<entry key="album-label">album</entry>
+	<entry key="display-name-label">angezeigter name</entry>
+	<entry key="album-pages-label">album seiten</entry>
+	<entry key="include-image-properties-label">bildeigenschaften</entry>
+	<entry key="include-image-metadata-label">bild-Metadaten</entry>
+	<entry key="display-file-names-label">dateinamen anzeigen</entry>
+	<entry key="image-size-label">bildgröße</entry>
+	<entry key="album-index-label">album index</entry>
+	<entry key="index-image-size-label">bildgröße</entry>
+	<entry key="index-num-rows-label">zeilen pro Seite</entry>
+	<entry key="index-num-columns-label">spalten pro Seite</entry>
+	<entry key="index-display-page-numbers-label">seitenzahl anzeigen</entry>
+	<entry key="scaled-images-label">skalierte bilder</entry>
+	<entry key="cache-key">cache</entry>
+	<entry key="precache">precache</entry>
+	<entry key="clear">löschen</entry>
+<!--
+	<entry key="clear-success-message">xxxx</entry>
+	<entry key="generate-cache-running-message">xxxx</entry>
+	<entry key="generate-cache-done-message">xxxx</entry>
+	<entry key="generate-cache-problem-message">
+		xxxx
+	</entry>
+	
+	<entry key="save-success-message">xxxx</entry>
+-->	
+</properties>
+

@@ -1,0 +1,21 @@
+{user.message}
+	
+----------------------------------------------------------------------------	
+You have been invited by {sender.name} to view a photo album entitled "{album.name}". 
+To visit the album please use the URL below:
+
+{album.url}
+{if display.credentials}
+
+
+You will be prompted for a username and password. They are:
+
+username: {recipient.username}
+password: {recipient.password}
+{endif display.credentials}
+
+
+regards,
+
+Team Pixory
+

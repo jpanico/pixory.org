@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="deg-0-label">0 grad</entry>
+	<entry key="deg-90-label">90 grad</entry>
+	<entry key="deg-180-label">180 grad</entry>
+	<entry key="deg-270-label">270 grad</entry>
+	
+</properties>
+

@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+
+<script>
+<!-- 
+
+input symbols:
+
+-->
+
+<body>
+
+function _focus()
+{
+	var		aLastFocus = _getCookieNamed(document.cookie, "lastFocus");
+
+	if( aLastFocus == "caption")
+	{
+		document.forms[0].elements["narrativeText"].focus();	
+	}
+	else
+	{
+		document.forms[0].elements["caption"].focus();	
+	}
+}
+
+function _getCookieNamed(allCookies, cookieName)
+{
+	var		cookieNamed = null;
+
+	if( (allCookies != null) &amp;&amp; (cookieName != null) )
+	{
+		var		keyIndex = allCookies.indexOf( cookieName+"=");
+		if( keyIndex != -1)
+		{
+			var	aStartIndex = keyIndex + cookieName.length + 1;
+			var	anEndIndex = allCookies.indexOf( ";", aStartIndex);
+			if( anEndIndex == -1)
+			{
+				anEndIndex = allCookies.length;
+			}
+			cookieNamed = allCookies.substring( aStartIndex, anEndIndex);
+			cookieNamed = unescape( cookieNamed);
+		}
+	}
+	return cookieNamed;
+}
+
+function _elementChanged(element)
+{
+	try
+	{
+		document.cookie = "lastFocus=" + escape(element.name) ;
+		document.forms[0].submit();
+	}
+   catch(errorObject)
+   {
+   }
+
+	return true;
+}
+
+
+</body>
+
+<initialization>
+
+	_focus();
+
+</initialization>
+
+</script>

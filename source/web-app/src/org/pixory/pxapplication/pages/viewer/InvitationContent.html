@@ -1,0 +1,63 @@
+<html>
+				
+	<body>
+	
+		<table style="border: none; text-align: left; border-collapse: collapse;">
+			<tr>
+				<td>
+					{user.message}
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr style=" height: 1px; border: none; background-color:#7070a1;"/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td>
+					<table>
+						<tr>
+							<td style=" border: none; text-align: left; vertical-align: top; padding: 10px;">
+								<a href="{album.url}">
+									<img src="{cover.image.url}" style="border: 1px solid #606091; padding: 0px;"/>
+								</a>
+							</td>
+							<td style=" border: none; text-align: left; vertical-align: top; padding: 10px;" >
+								
+								You have been invited by {sender.name} to view a photo album entitled "{album.name}".
+								To visit the album, simply click on the photograph to the left.
+								<br/><br/>
+								
+								{if display.credentials}
+								You will be prompted for a username and password. They are:
+								<br/><br/>
+								username: {recipient.username}
+								<br/>
+								password: {recipient.password}
+								{endif display.credentials}
+					
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr style=" height: 1px; border: none; background-color:#7070a1;"/>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<span style="font-weight: bold;">If the above instructions do not work for you, try pasting the following
+					URL directly into your browser:</span>
+					<div style="font-size: x-small; margin-top: 10px;">
+					{album.url}
+					</div>
+				</td>
+			</tr>
+		</table> <!-- content_table -->
+	
+	</body>
+
+</html>

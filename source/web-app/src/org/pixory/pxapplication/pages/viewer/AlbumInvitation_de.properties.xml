@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="invitation-label">
+		Sie wurden eingeladen von {0} um das Online-Fotoalbum 
+		"{1}" anzusehen. Bitte in das Bild klicken um das Album aufzurufen.
+	</entry>
+<!--	<entry key="click-on-image">xxxx</entry> -->
+</properties>
+

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="the-following-albums-label">the following albums are shared with</entry>
+	<entry key="no-albums-label">no albums are shared with</entry>
+	
+</properties>
+

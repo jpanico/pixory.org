@@ -1,0 +1,97 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AlbumCoverEditor.html,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<table class="thintable">
+	
+			<tr>
+				<td class="editor_content_cell">
+					<span jwcid="submitScript"/>
+					<span jwcid="form">
+					<table class="editor_table">
+						<tr>
+							<td class="group_cell">
+								<table class="group_table">
+									<tr>
+										<td class="heading">
+												<span key="cover-label"/>
+										</td>
+									</tr>
+									<tr>
+										
+										<td class="thintable">
+											<table class="image_table">
+												<span jwcid="hasPageImage">
+													<tr>
+														<td>
+															<span jwcid="pageImage" class="image"/>
+														</td>
+													</tr>
+													<tr>
+														<td>
+															<span jwcid="imageFileName"/>
+														</td>
+													</tr>
+												</span>
+												<span jwcid="hasNoPageImage">
+													<tr>
+														<td>
+															<span key="missing-image-message"/>
+														</td>
+													</tr>
+												</span>
+											</table>
+										</td>
+										
+									</tr>
+							
+									<tr>
+										<td class="page_selector_cell">
+											<span key="cover-selection-label"/> &nbsp; <span jwcid="pageSelection" class="form_field"/> 
+										</td>
+									</tr>
+									
+									<tr>
+										<td>
+												<span key="cover-text-label"/>
+										</td>
+									</tr>
+									<tr>
+										<td>
+											<span jwcid="narrativeText" class="narrative_field"/>
+										</td>
+									</tr>
+								</table> <!-- group_table -->
+							</td> <!-- group_cell -->
+						</tr>
+					</table> <!-- editor_table -->
+					</span> <!-- form -->
+	
+	
+				</td> <!-- editor_content_cell -->
+			</tr>
+		</table> <!-- thintable -->
+	
+	</span>
+
+</span>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="share-public-label">mit jeder/jedem</entry>
+	<entry key="share-url-label">mit anonymer URL</entry>
+	<entry key="share-list-label">mit gelisteten kontakten</entry>
+	<entry key="share-private-label">mit niemandem</entry>
+	
+</properties>
+

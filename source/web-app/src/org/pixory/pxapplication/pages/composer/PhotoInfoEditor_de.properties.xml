@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="image-rotation-label">bild drehung</entry>
+	<entry key="image-properties-label">bild eigenschaften</entry>
+	<entry key="image-date-label">bild datum</entry>
+	<entry key="use-file-label">nutze datei</entry>
+	<entry key="use-metadata-label">nutze metadaten</entry>
+	<entry key="use-other-label">nutze andere</entry>
+	<entry key="exif-metadata-label">EXIF metadata</entry>
+	
+<!--	<entry key="missing-image-label">xxxx</entry> -->
+	
+</properties>
+

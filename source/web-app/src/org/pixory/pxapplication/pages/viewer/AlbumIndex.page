@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumIndex.page,v 1.3 2004/11/16 15:29:38 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.viewer.AlbumIndex">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+	<component id="albumName" type="Insert">
+		<binding name="value" expression="albumContent.displayName"/>
+	</component>
+
+	<component id="homeLink" type="ExternalLink">
+		<static-binding name="page">Home</static-binding>
+		<message-binding name="title" key="home"/>
+	</component>
+
+	<component id="homeIcon" type="Image">
+		<binding name="image" expression="assets.homeIcon"/>
+	</component>
+	
+	<component id="popoutDownloadLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@DOWNLOAD_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@DOWNLOAD_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@DOWNLOAD_WINDOW_HEIGHT"/>
+		<binding name="url" expression="downloadWindowUrl"/>
+	</component>
+
+	<component id="downloadIcon" type="Image">
+		<binding name="image" expression="assets.downloadIcon"/>
+		<message-binding name="title" key="download-all-pictures"/>
+	</component>
+
+	<component id="control" type="pxtapestry:PXPagingControl">
+		<binding name="firstLinkUrl" expression="firstBatchUrl"/>
+		<binding name="previousLinkUrl" expression="previousBatchUrl"/>
+		<binding name="nextLinkUrl" expression="nextBatchUrl"/>
+		<binding name="lastLinkUrl" expression="lastBatchUrl"/>
+	</component>
+
+	<component id="pageLabel" type="Insert">
+		<binding name="value" expression="batchLabel"/>
+	</component>
+
+	<component id="photoGrid" type="pxtapestry:PXGridFrame">
+		<binding name="source" expression="albumContent.nonPrivatePhotos"/>
+		<binding name="value" expression="currentPhoto"/>
+		<binding name="startIndex" expression="startIndex"/>
+		<binding name="numRows" expression="numRows"/>
+		<binding name="numColumns" expression="numColumns"/>
+		<static-binding name="gridFrameTableClass">photo_grid_table</static-binding>
+		<static-binding name="gridCellClass">photo_grid_cell</static-binding>
+	</component>
+
+	<component id="shouldDisplayPageNumbers" type="Conditional">
+		<binding name="condition" expression="albumContent.albumIndexDisplayPageNumbers"/>
+	</component>
+
+	<component id="albumPageName" type="Insert">
+		<binding name="value" expression="currentPhoto.displayNumber"/>
+	</component>
+	
+	<component id="albumPageLink" type="PXAlbumPageLink">
+		<static-binding name="page">AlbumPage</static-binding>
+		<binding name="albumId" expression="albumId"/>
+		<binding name="albumPageNumber" expression="currentExternalPageNumber"/>
+	</component>
+	
+	<component id="cellHasThumbnail" type="Conditional">
+		<binding name="condition" expression="currentHasThumbnail"/>
+	</component>
+
+	<component id="cellHasNoThumbnail" type="Conditional">
+		<binding name="condition" expression="! currentHasThumbnail"/>
+	</component>
+
+	<component id="thumbnail" type="pxtapestry:PXImageComponent">
+		<binding name="image" expression="currentThumbnail"/>
+	</component>
+
+	<component id="shouldDisplayFilename" type="Conditional">
+		<binding name="condition" expression="albumContent.displayFilenames"/>
+	</component>
+	
+	<component id="albumPageFileName" type="Insert">
+		<binding name="value" expression="currentPhoto.name"/>
+	</component>
+	
+	<component id="albumPageCaption" type="Insert">
+		<binding name="value" expression="currentPhoto.caption"/>
+	</component>
+
+	<context-asset name="homeIcon" path="/images/home.24.gif"/>
+	
+	<context-asset name="downloadIcon" path="/images/download.24.gif"/>
+
+</page-specification>

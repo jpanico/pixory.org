@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">save</entry>
+	<entry key="image-root-label">image root</entry>
+	<entry key="image-directory-label">image directory</entry>
+	<entry key="your-identity-label">your identity</entry>
+	<entry key="username-label">username</entry>
+	<entry key="password-label">password</entry>
+	<entry key="your-name-label">your name</entry>
+	<entry key="email-address-label">email address</entry>
+	<entry key="email-server-label">email server</entry>
+	<entry key="smtp-host-label">smtp host</entry>
+	<entry key="authenticate-label">authenticate</entry>
+	<entry key="smtp-username-label">smtp username</entry>
+	<entry key="smtp-password-label">smtp password</entry>
+	<entry key="required">required</entry>
+	
+	<entry key="smtp-authentication-requires-message">
+		smtp authentication requires both a username and password
+	</entry>
+	<entry key="save-success-message">Your changes have been saved</entry>
+	
+</properties>
+

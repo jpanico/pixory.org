@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="save-label">save</entry>
+	<entry key="network-label">network</entry>
+	<entry key="wan-hostname-label">wan hostname</entry>
+	<entry key="mask-wan-port-label">mask wan port</entry>
+	<entry key="application-port-label">application port</entry>
+	<entry key="ftp-port-label">ftp port</entry>
+	<entry key="allow-wan-login-label">allow composer wan login</entry>
+	<entry key="scaled-images-label">scaled images</entry>
+	<entry key="background-thumbnailing-label">background thumbnailing</entry>
+	<entry key="indexing-label">indexing</entry>
+	<entry key="rebuild-label">rebuild</entry>
+	<entry key="now">now</entry>
+	<entry key="ignore-directories-label">ignore directories</entry>
+	<entry key="ignore-directories-names-label">ignore directories names</entry>
+	<entry key="required">required</entry>
+	<entry key="comma-separated-list">comma separated list</entry>
+	
+	<entry key="rebuilding-message">Rebuilding index... please wait</entry>
+	<entry key="rebuilding-done-message">Index rebuilt</entry>
+	<entry key="rebuilding-error-message">Could not complete album index rebuild because of internal inconsistencie</entry>
+	<entry key="save-success-message">Your changes have been saved</entry>
+	
+</properties>
+

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">save</entry>
+	<entry key="album-label">album</entry>
+	<entry key="display-name-label">display name</entry>
+	<entry key="album-pages-label">album pages</entry>
+	<entry key="include-image-properties-label">include image properties</entry>
+	<entry key="include-image-metadata-label">include image metadata</entry>
+	<entry key="display-file-names-label">display file names</entry>
+	<entry key="image-size-label">image size</entry>
+	<entry key="album-index-label">album index</entry>
+	<entry key="index-image-size-label">image size</entry>
+	<entry key="index-num-rows-label">rows per page</entry>
+	<entry key="index-num-columns-label">columns per page</entry>
+	<entry key="index-display-page-numbers-label">display page numbers</entry>
+	<entry key="scaled-images-label">scaled images</entry>
+	<entry key="cache-key">cache</entry>
+	<entry key="precache">precache</entry>
+	<entry key="clear">clear</entry>
+
+	<entry key="clear-success-message">The thumbnail cache has been cleared</entry>
+	<entry key="generate-cache-running-message">Caching thumbnails... please wait</entry>
+	<entry key="generate-cache-done-message">All album thumbnails cached</entry>
+	<entry key="generate-cache-problem-message">
+		Could not cache all album thumbnails because of internal inconsistencies
+	</entry>
+	
+	<entry key="save-success-message">Your changes have been saved</entry>
+	
+</properties>
+

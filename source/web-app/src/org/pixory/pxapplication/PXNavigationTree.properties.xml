@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="photos-root-label">Photos</entry>
+	<entry key="contacts-root-label">Contacts</entry>
+	<entry key="sharing-root-label">Sharing</entry>
+	<entry key="configure-root-label">Configure</entry>
+	<entry key="logout-root-label">Logout</entry>
+	
+	<entry key="byalbum-label">By Album</entry>
+	
+	<entry key="lightbox-label">Lightbox</entry>
+	<entry key="attributes-label">Attributes</entry>
+	<entry key="flow-label">Flow</entry>
+	<entry key="sharing-label">Sharing</entry>
+	<entry key="cover-label">Cover</entry>
+	<entry key="invite-label">Invite</entry>
+	<entry key="transfer-label">Transfer</entry>
+	
+	<entry key="page-text-label">Page Text</entry>
+	<entry key="photo-info-label">Photo Info</entry>
+	
+	<entry key="individuals-label">Individuals</entry>
+	<entry key="groups-label">Groups</entry>
+	
+	<entry key="individual-info-label">Indiv Info</entry>
+	<entry key="memberships-label">Memberships</entry>
+	
+	<entry key="group-info-label">Group Info</entry>
+	
+	<entry key="basic-label">Basic</entry>
+	<entry key="advanced-label">Advanced</entry>
+	
+	<entry key="albums-path-root-label">Albums</entry>
+	<entry key="individuals-path-root-label">Individuals</entry>
+	<entry key="groups-path-root-label">Groups</entry>
+	<entry key="sharing-path-root-label">Sharing</entry>
+	<entry key="basic-path-root-label">Basic</entry>
+	<entry key="advanced-path-root-label">Advanced</entry>
+	
+</properties>
+

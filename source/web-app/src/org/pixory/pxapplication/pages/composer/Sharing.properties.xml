@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="sharing-label">the following sharing with contacts is in effect</entry>
+	<entry key="no-sharing-label">there is no sharing with contacts in effect</entry>
+	
+	<entry key="album-label">album</entry>
+	<entry key="contact-label">contact</entry>
+	
+</properties>
+

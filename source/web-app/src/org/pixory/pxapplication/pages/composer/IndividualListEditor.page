@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: IndividualListEditor.page,v 1.3 2004/11/18 21:42:33 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.IndividualListEditor">
+	
+ 	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+
+	<component id="pageDecorator" type="ComposerDecorator"/>
+
+	<component id="form" type="Form"/>
+	
+	<component id="newButton" type="Submit">
+		<binding name="listener" expression="listeners.newContact"/>
+		<message-binding name="label" key="new-label"/>
+	</component>
+	
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="rows"/>
+		<binding name="value" expression="row"/>
+		<static-binding name="element">tr</static-binding>
+		<binding name="class" expression="beans.rowClass.next"/>
+	</component>
+	
+	<component id="selectRowLink0" type="ActionLink">
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowName" type="Insert">
+		<binding name="value" expression="row.name"/>
+	</component>
+	
+	<component id="selectRowLink1" type="ActionLink">
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowAddress" type="Insert">
+		<binding name="value" expression="row.primaryAddressString"/>
+	</component>
+	
+	<component id="rowDeleteButton" type="ImageSubmit">
+		<binding name="image" expression="assets.deleteIcon"/>
+		<binding name="listener" expression="listeners.deleteRow"/>
+		<message-binding name="title" key="delete-label"/>
+	</component>
+	
+	<context-asset name="deleteIcon" path="/images/cancel.24.gif"/>
+ 
+</page-specification>

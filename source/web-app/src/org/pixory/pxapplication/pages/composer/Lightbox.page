@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: Lightbox.page,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.Lightbox">
+
+	<component id="pageDecorator" type="ComposerDecorator"/>
+
+	<component id="photoGrid" type="pxtapestry:PXGrid">
+		<binding name="userBlock" expression="components.gridUserBlock"/>
+		<binding name="source" expression="albumContent.photos"/>
+		<binding name="value" expression="currentPhoto"/>
+		<binding name="startIndex" expression="startIndex"/>
+		<binding name="numRows" expression="numRows"/>
+		<binding name="numColumns" expression="numColumns"/>
+		<static-binding name="gridTableClass">lightbox_grid_table</static-binding>
+		<static-binding name="gridFrameTableClass">content_table</static-binding>
+		<static-binding name="gridCellClass">picture_cell</static-binding>
+	</component>
+
+	<component id="imageTable" type="Any">
+		<static-binding name="element">table</static-binding>
+		<binding name="class" expression="imageTableCssClass"/>
+	</component>
+	
+	<component id="albumPageName" type="Insert">
+		<binding name="value" expression="albumPageName"/>
+	</component>
+
+	<component id="viewPageLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@ALBUM_POPOUT_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="albumPopoutWindowWidth"/>
+		<binding name="windowHeight" expression="albumPopoutWindowHeight"/>
+		<binding name="url" expression="albumPageUrl"/>
+	</component>
+
+	<component id="cellHasThumbnail" type="Conditional">
+		<binding name="condition" expression="currentHasThumbnail"/>
+	</component>
+
+	<component id="albumPageThumbnail" type="pxtapestry:PXImageComponent">
+		<binding name="image" expression="currentThumbnail"/>
+		<message-binding name="title" key="to-album-page-label"/>
+	</component>
+
+	<component id="cellHasNoThumbnail" type="Conditional">
+		<binding name="condition" expression="! currentHasThumbnail"/>
+	</component>
+
+	<component id="imageName" type="Insert">
+		<binding name="value" expression="currentPhoto.name"/>
+	</component>
+
+	<component id="imageDate" type="Insert">
+		<binding name="value" expression="currentPhoto.imageDate"/>
+		<binding name="format" expression="@org.pixory.pxapplication.PXApplicationConstants@PRESENTATION_DATE_FORMAT"/>
+	</component>
+
+	<component id="editPageLink" type="ActionLink">
+		<binding name="stateful" expression="false"/>
+		<binding name="listener" expression="listeners.selectPageText"/>
+  	</component>
+
+	<component id="editPageImage" type="Image">
+		<binding name="image" expression="assets.editIcon"/>
+		<message-binding name="title" key="edit-page-label"/>
+	</component>
+
+	<component id="infoPageLink" type="ActionLink">
+		<binding name="stateful" expression="false"/>
+		<binding name="listener" expression="listeners.selectPhotoInfo"/>
+  	</component>
+
+	<component id="infoPageImage" type="Image">
+		<binding name="image" expression="assets.infoIcon"/>
+		<message-binding name="title" key="photo-info-label"/>
+	</component>
+        
+	<component id="gridUserBlock" type="Block"/>
+        
+	<component id="dateSourceLabel" type="Insert">
+		<binding name="value" expression="albumContent.defaultImageDateSource"/>
+	</component>
+        
+	<component id="pageOrderingLabel" type="Insert">
+		<binding name="value" expression="pageOrderingLabel"/>
+	</component>
+
+	<component id="ftpPageLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_HEIGHT"/>
+		<binding name="url" expression="ftpUrl"/>
+	</component>
+        
+	<context-asset name="editIcon" path="/images/pen.16.gif"/>
+	<context-asset name="infoIcon" path="/images/info.13.gif"/>
+
+</page-specification>

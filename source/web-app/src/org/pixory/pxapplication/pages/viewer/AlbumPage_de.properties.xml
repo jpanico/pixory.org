@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="home">xxxx</entry>
+	<entry key="index">xxxx</entry>
+	<entry key="of">von</entry>
+	<entry key="photo-info-label">bildinformation</entry>
+	<entry key="click-on-image">anklicken für volle Bildgröße</entry>
+	<entry key="missing-image">xxxx</entry>
+	<entry key="filesize-label">xxxx</entry>
+</properties>
+

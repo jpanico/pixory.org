@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PhotoInfoEditor.page,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.PhotoInfoEditor">
+
+	<bean name="validationDelegate" class="org.pixory.pxapplication.validation.ApplicationValidationDelegate"/>
+
+	<bean name="imageDateValidator" class="org.apache.tapestry.valid.DateValidator">
+		<set-property name="format" expression="@org.pixory.pxapplication.PXApplicationConstants@PRESENTATION_DATE_FORMAT"/>
+	</bean>
+
+	<component id="pageDecorator" type="ComposerDecorator"/>
+	
+	<component id="imageTable" type="Any">
+		<static-binding name="element">table</static-binding>
+		<binding name="class" expression="imageTableCssClass"/>
+	</component>
+
+	<component id="pageLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@ALBUM_POPOUT_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="albumPopoutWindowWidth"/>
+		<binding name="windowHeight" expression="albumPopoutWindowHeight"/>
+		<binding name="url" expression="albumPageUrl"/>
+	</component>
+
+	<component id="traversor" type="pxtapestry:PXListTraversor">
+		<binding name="delegate" expression="traversorDelegate"/>
+	</component>
+
+	<component id="hasPageImage" type="Conditional">
+		<binding name="condition" expression="hasPageImage"/>
+	</component>
+
+	<component id="hasNoPageImage" type="Conditional">
+		<binding name="condition" expression="! hasPageImage"/>
+	</component>
+
+	<component id="pageImage" type="pxtapestry:PXImageComponent">
+		<binding name="image" expression="pageImage"/>
+		<static-binding name="title">View page</static-binding>
+	</component>
+
+	<component id="imageFileName" type="Insert">
+		<binding name="value" expression="imageFileName"/>
+	</component>
+
+	<component id="form" type="Form">
+		<binding name="listener" expression="listeners.submitForm"/>
+		<binding name="delegate" expression="beans.validationDelegate"/>
+	</component>
+
+	<component id="basicMetaPropertiesTable" type="pxtapestry:PXPropertiesTable">
+		<binding name="properties" expression="basicMetadata"/>
+		<static-binding name="tableStyleClass">properties_table</static-binding>
+		<static-binding name="tableCaptionStyleClass">properties_table_caption</static-binding>
+	</component>
+
+	<component id="extendedMetaPropertiesTable" type="pxtapestry:PXPropertiesTable">
+		<binding name="properties" expression="extendedMetadata"/>
+		<static-binding name="tableStyleClass">properties_table</static-binding>
+		<static-binding name="tableCaptionStyleClass">properties_table_caption</static-binding>
+	</component>
+
+	<component id="dateRadioGroup" type="RadioGroup">
+		<binding name="selected" expression="radioSelectedValue"/>
+	</component>
+
+	<component id="fileDateRadio" type="Radio">
+		<binding name="value" expression="@org.pixory.pxapplication.pages.composer.PhotoInfoEditor@RADIO_SELECTED_FILE_VALUE"/>
+		<static-binding name="onClick">document.forms[0].submit();</static-binding>
+	</component>
+
+	<component id="fileDateString" type="Insert">
+		<binding name="value" expression="photo.fileDate"/>
+		<binding name="format" expression="@org.pixory.pxapplication.PXApplicationConstants@PRESENTATION_DATE_FORMAT"/>
+	</component>
+
+	<component id="hasMetaDate" type="Conditional">
+		<binding name="condition" expression="hasMetaDate"/>
+	</component>
+
+	<component id="metaDateRadio" type="Radio">
+		<binding name="value" expression="@org.pixory.pxapplication.pages.composer.PhotoInfoEditor@RADIO_SELECTED_META_VALUE"/>
+		<static-binding name="onClick">document.forms[0].submit();</static-binding>
+	</component>
+
+	<component id="metaDateString" type="Insert">
+		<binding name="value" expression="photo.metadataDate"/>
+		<binding name="format" expression="@org.pixory.pxapplication.PXApplicationConstants@PRESENTATION_DATE_FORMAT"/>
+	</component>
+
+	<component id="otherDateRadio" type="Radio">
+		<binding name="value" expression="@org.pixory.pxapplication.pages.composer.PhotoInfoEditor@RADIO_SELECTED_OTHER_VALUE"/>
+	</component>
+
+	<component id="onDatePickScript" type="Script">
+		<static-binding name="script">/org/pixory/pxapplication/pages/composer/PhotoInfoEditor.script</static-binding>
+	</component>
+	
+	<component id="otherDateField" type="pxtapestry:PXDatePicker">
+		<binding name="value" expression="imageDate"/>
+    	<static-binding name="format">yyyy:MM:dd HH:mm</static-binding>
+    	<static-binding name="onPick">_onDatePick()</static-binding>
+    	<static-binding name="onChange">_onDatePick()</static-binding>
+	</component>  
+        
+	<component id="imageRotationSelection" type="PropertySelection">
+		<binding name="value" expression="photo.imageRotation"/>
+		<binding name="model" expression="imageRotationModel"/>
+		<static-binding name="onChange">document.forms[0].submit();</static-binding>
+	</component>
+
+</page-specification>

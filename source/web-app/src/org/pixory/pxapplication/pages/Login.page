@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: Login.page,v 1.4 2004/11/16 15:29:39 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.Login">
+
+	<component id="pageDecorator" type="ApplicationDecorator" />
+	
+	<bean name="validationDelegate" class="org.pixory.pxapplication.validation.ApplicationValidationDelegate"/>
+
+	<bean name="usernameValidator" class="org.apache.tapestry.valid.StringValidator">
+		<set-property name="required" expression="true"/>
+	</bean>
+
+	<bean name="passwordValidator" class="org.apache.tapestry.valid.StringValidator">
+		<set-property name="required" expression="true"/>
+	</bean>
+
+	<component id="form" type="Form">
+		<binding name="listener" expression="listeners.submitForm"/>
+		<binding name="delegate" expression="beans.validationDelegate"/>
+		<binding name="stateful" expression="false"/>
+	</component>
+
+	<component id="submitButton" type="ImageSubmit">
+		<binding name="image" expression="assets.submitIcon"/>
+	</component>
+
+	<component id="showError" type="pxtapestry:PXShowMessage">
+		<binding name="message" expression="displayMessage"/>
+		<binding name="type" expression="@org.pixory.pxtapestry.PXShowMessage@ERROR"/>
+	</component>
+
+	<component id="usernameLabel" type="FieldLabel">
+		<binding name="field" expression="components.usernameField"/>
+	</component>
+
+	<component id="usernameField" type="ValidField">
+		<binding name="value" expression="username"/>
+		<binding name="validator" expression="beans.usernameValidator"/>
+		<message-binding name="displayName" key="username-label"/>
+	</component>
+
+	<component id="passwordLabel" type="FieldLabel">
+		<binding name="field" expression="components.passwordField"/>
+	</component>
+
+	<component id="passwordField" type="ValidField">
+		<binding name="value" expression="password"/>
+		<binding name="validator" expression="beans.passwordValidator"/>
+		<message-binding name="displayName" key="password-label"/>
+		<binding name="hidden" expression="true"/>
+	</component>
+	
+    <component id="sendCredentialsLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@SEND_CREDENTIALS_PAGE_NAME"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@SEND_CREDENTIALS_PAGE_HEIGHT"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@SEND_CREDENTIALS_PAGE_WIDTH"/>
+        <binding name="url" expression="sendCredentialsUrl"/>
+    </component>
+
+	<context-asset name="submitIcon" path="/images/enter.24.gif"/>
+
+</page-specification>

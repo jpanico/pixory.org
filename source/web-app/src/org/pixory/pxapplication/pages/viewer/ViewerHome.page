@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: ViewerHome.page,v 1.2 2004/11/16 15:29:38 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.viewer.ViewerHome">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+ 	<component id="insertTitle" type="Insert">
+		<binding name="value" expression="title"/>
+	</component>
+
+	<component id="showAnonymousGreeting" type="Conditional">
+		<binding name="condition" expression="isAnonymous"/>
+	</component>
+	
+	<component id="showOnymousGreeting" type="Conditional">
+		<binding name="condition" expression="! isAnonymous"/>
+	</component>
+	
+ 	<component id="insertViewerName" type="Insert">
+		<binding name="value" expression="viewerName"/>
+	</component>
+
+	<component id="logoutLink" type="DirectLink">
+   		<binding name="listener" expression="listeners.logout"/>
+	</component>
+	
+	<component id="loginLink" type="PageLink">
+		<static-binding name="page">Login</static-binding>
+	</component>
+
+	<component id="loginIcon" type="Image">
+		<binding name="image" expression="assets.loginIcon"/>
+	</component>
+
+	<component id="hasNoAlbums" type="Conditional">
+		<binding name="condition" expression="hasNoAlbums"/>
+	</component>
+
+	<component id="yearIterator" type="Foreach">
+		<binding name="source" expression="years"/>
+		<binding name="value" expression="year"/>
+	</component>
+	
+	<component id="insertYearLabel" type="Insert">
+		<binding name="value" expression="year"/>
+	</component>
+
+	<component id="albumGrid" type="pxtapestry:PXGridFrame">
+		<binding name="source" expression="currentYearAlbums"/>
+		<binding name="value" expression="album"/>
+		<static-binding name="startIndex">0</static-binding>
+		<binding name="numRows" expression="currentYearNumRows"/>
+		<binding name="numColumns" expression="currentYearNumColumns"/>
+		<static-binding name="gridFrameTableClass">photo_grid_table</static-binding>
+		<static-binding name="gridCellClass">photo_grid_cell</static-binding>
+	</component>
+
+	<component id="insertAlbumName" type="Insert">
+		<binding name="value" expression="album.displayName"/>
+	</component>
+
+	<component id="insertAlbumDate" type="Insert">
+		<binding name="value" expression="album.startDate"/>
+		<binding name="format" expression="albumDateFormat"/>
+	</component>
+	
+	<component id="insertPhotoCount" type="Insert">
+		<binding name="value" expression="album.photoCount"/>
+	</component>
+
+	<component id="albumLink" type="PXAlbumPageLink">
+		<static-binding name="page">AlbumIndex</static-binding>
+		<binding name="albumId" expression="currentAlbumId"/>
+	</component>
+
+	<component id="albumThumbnail" type="pxtapestry:PXImageComponent">
+		<binding name="image" expression="albumThumbnail"/>
+	</component>
+	
+	<component id="insertCoverText" type="Insert">
+		<binding name="value" expression="album.coverText"/>
+	</component>
+
+	<context-asset name="loginIcon" path="/images/enter.16.gif"/>
+
+</page-specification>

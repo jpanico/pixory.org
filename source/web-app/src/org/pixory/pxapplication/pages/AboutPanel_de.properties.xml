@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="author-label">xxxx</entry>
+	<entry key="contributors-label">xxxx</entry>
+	<entry key="contact-label">xxxx</entry>
+	<entry key="version-label">xxxx</entry>
+	<entry key="build-date-label">xxxx</entry>
+	<entry key="acknowledgements-message">xxxx</entry>
+</properties>
+
