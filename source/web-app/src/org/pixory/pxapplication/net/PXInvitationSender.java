@@ -39,6 +39,7 @@ import org.apache.tapestry.valid.ValidatorException;
 import org.pixory.pxfoundation.PXStringBundle;
 
 import org.pixory.pxmodel.PXAlbumContent;
+import org.pixory.pxmodel.PXAlbumFace;
 import org.pixory.pxmodel.PXGroup;
 import org.pixory.pxmodel.PXIdentity;
 import org.pixory.pxmodel.PXPerson;
@@ -52,6 +53,7 @@ public class PXInvitationSender extends Object
 	
 	private static final String INVITATION_MIME_TYPE = "multipart/alternative";
 	private static final String ADDRESS_NOT_VALID_MESSAGE_KEY = "address-not-valid-message";
+	private static final String NOT_SHARED_WITH_MESSAGE_KEY = "not-shared-with-message";
 
 	private PXAlbumContent _album;
 	private Locale _locale;
@@ -145,6 +147,8 @@ public class PXInvitationSender extends Object
 			if (recipients != null)
 			{
 				this.validateEmailAddresses( recipients);
+				this.ensureRecipientsForAlbum(recipients);
+				
 				if( _album.getShareMethod().equals(PXAlbumContent.LIST_SHARE_METHOD))
 				{
 					ensureUserAccounts(recipients);
@@ -277,6 +281,77 @@ public class PXInvitationSender extends Object
 		}
 	}
 
+	/**
+	 * ensures that all of the recipients_ are appropriate for album_. 
+	 * Right now, applies to LIST_SHARE_METHOD only
+	 * 
+	 * 1) naked email addresses cause ValidatorException, because they are not a listed
+	 * 		contact
+	 * 2) Contacts which are not in the "share with" list for this album_ are silently added
+	 * 		to the "share with" list
+	 * 
+	 */
+	private void ensureRecipientsForAlbum(Set recipients_)
+		throws ValidatorException
+	{
+		if (recipients_ != null)
+		{
+			if (StringUtils.equalsIgnoreCase(
+				PXAlbumContent.LIST_SHARE_METHOD,
+				_album.getShareMethod()))
+			{
+				PXAlbumFace album = this.getAlbumFace();
+				Set sharees = album.getAllSharees();
+				Set toAddRecipients = new HashSet();
+				
+				Iterator recipientIterator = recipients_.iterator();
+				while (recipientIterator.hasNext())
+				{
+					Object recipient = recipientIterator.next();
+
+					if (recipient instanceof PXPerson)
+					{
+						if ((sharees == null) || (!sharees.contains( recipient)))
+						{
+							toAddRecipients.add( recipient);
+						}
+					}
+					else
+					{
+						// cannot use raw email addresses on "share with listed
+						// contact" albums
+						String message = this.format(
+							NOT_SHARED_WITH_MESSAGE_KEY,
+							(String) recipient);
+						throw new ValidatorException( message);
+					}
+
+				}
+
+				if( ! toAddRecipients.isEmpty())
+				{
+					album.addShares(toAddRecipients, _sender);
+				}
+			}
+		}
+	}
+	
+	private PXAlbumFace getAlbumFace()
+	{
+		PXAlbumFace getAlbumFace = null;
+
+		if (_album != null)
+		{
+			String absolutePath = _album.getAlbumPath().getAbsolutePath();
+
+			getAlbumFace = PXAlbumFace.getFaceForPath( absolutePath);
+
+			LOG.debug( "fetched PXAlbumFace: " + getAlbumFace);
+		}
+
+		return getAlbumFace;
+	}
+	
 	/**
 	 * ensures that each recipient that is type PXPerson has a PXUserAccount
 	 */

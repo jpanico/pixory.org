@@ -1,4 +1,4 @@
-// $Id: AlbumInvitor.java,v 1.9 2004/11/22 22:44:47 jpanico Exp $
+// $Id: AlbumInvitor.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -24,6 +24,7 @@ import java.util.Locale;
 
 import javax.mail.MessagingException;
 
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
@@ -56,7 +57,8 @@ public class AlbumInvitor extends EditorComposerPage implements
 	private static final String SELECTION_CALLBACK_NAME = "selectContacts";
 	private static final String RECIPIENTS_SEPARATOR = ",";
 
-	private static final String DISABLED_MESSAGE_KEY = "disabled-message";
+	private static final String NOT_CONFIGURED_MESSAGE_KEY = "not-configured-message";
+	private static final String PRIVATE_MESSAGE_KEY = "private-message";
 	private static final String SENT_MESSAGE_KEY = "sent-message";
 	private static final String DEFAULT_SUBJECT_KEY = "default-subject";
 
@@ -67,13 +69,18 @@ public class AlbumInvitor extends EditorComposerPage implements
 
 	protected void firePageBeginRender()
 	{
-		if (this.getIsDisabled())
+		if (this.getMailerIsNotConfigured())
 		{
-			String message = this.getMessage( DISABLED_MESSAGE_KEY);
+			String message = this.getMessage( NOT_CONFIGURED_MESSAGE_KEY);
 
 			this.addErrorMessage( message);
 		}
+		else if(this.getIsPrivate())
+		{
+			String message = this.getMessage( PRIVATE_MESSAGE_KEY);
 
+			this.addErrorMessage( message);
+		}
 		super.firePageBeginRender();
 	}
 
@@ -160,7 +167,29 @@ public class AlbumInvitor extends EditorComposerPage implements
 
 	public boolean getIsDisabled()
 	{
+		return ( this.getMailerIsNotConfigured() || this.getIsPrivate() );
+	}
+
+	public boolean getMailerIsNotConfigured()
+	{
 		return !PXApplicationMailer.getInstance().isEnabled();
+	}
+
+	public boolean getIsPrivate()
+	{
+		boolean getIsPrivate = false;
+		PXAlbumContent album = this.getAlbumContent();
+
+		if (album != null)
+		{
+			if (StringUtils.equalsIgnoreCase(
+				album.getShareMethod(),
+				PXAlbumContent.PRIVATE_SHARE_METHOD))
+			{
+				getIsPrivate = true;
+			}
+		}
+		return getIsPrivate;
 	}
 
 	public String getSubjectString()

@@ -1,4 +1,4 @@
-// $Id: PXAlbumFace.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PXAlbumFace.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -640,6 +640,49 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 		return addShare;
 	}
 
+	/**
+	 * add sharees_ and commit in a single transaction using the ThreadSession
+	 * 
+	 * @param sharees_ Set of PXIdentity
+	 */
+	public void addShares(Set sharees_, PXPerson sharer_)
+	{
+		if ((sharees_ != null) && (sharees_.size() > 0) && (sharer_ != null))
+		{
+			Transaction transaction = null;
+			try
+			{
+				Session session = PXObjectStore.getInstance().getThreadSession();
+				Iterator shareeIterator = sharees_.iterator();
+				
+				transaction = session.beginTransaction();
+				while(shareeIterator.hasNext())
+				{
+					PXIdentity sharee = (PXIdentity)shareeIterator.next();
+					this.addShare(sharee, sharer_);
+				}
+				
+				transaction.commit();			
+			}
+			catch(Exception e)
+			{
+				LOG.debug(null, e);
+				
+				if (transaction != null)
+				{
+					try
+					{
+						transaction.rollback();
+					}
+					catch (Exception f)
+					{
+						LOG.warn( f);
+					}
+				}
+			}
+		}
+	}
+	
 	/**
 	 * removes the share corresponding to the provided sharee. Does nothing if
 	 * there is no match; deletes share row from the db

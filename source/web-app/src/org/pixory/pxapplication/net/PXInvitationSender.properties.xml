@@ -5,6 +5,9 @@
 	<entry key="address-not-valid-message">
 		"{0}" is not a Contact name in your Contact list nor is it a valid email address.
 	</entry>
+	<entry key="not-shared-with-message">
+		"{0}" is not a Contact name in your Contact list.
+	</entry>
 	
 </properties>
 

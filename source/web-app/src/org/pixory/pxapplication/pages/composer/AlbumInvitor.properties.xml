@@ -13,8 +13,11 @@
 	
 	<entry key="default-subject">you have been invited to view a photo album</entry>
 	
-	<entry key="disabled-message">
+	<entry key="not-configured-message">
 		You are not configured to send e-mail. You must enter a mailhost and email address in the configuration panel.
+	</entry>
+	<entry key="private-message">
+		You cannot send invitations to this album because it is shared "with no one".
 	</entry>
 	<entry key="sent-message">An invitation has been sent to {0}</entry>
 	
