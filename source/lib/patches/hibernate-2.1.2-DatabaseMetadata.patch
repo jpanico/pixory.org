@@ -1,0 +1,16 @@
+Index: DatabaseMetadata.java
+===================================================================
+RCS file: /cvsroot/hibernate/Hibernate2/src/net/sf/hibernate/tool/hbm2ddl/DatabaseMetadata.java,v
+retrieving revision 1.1
+diff -u -r1.1 DatabaseMetadata.java
+--- DatabaseMetadata.java	16 Jun 2003 03:25:00 -0000	1.1
++++ DatabaseMetadata.java	17 Dec 2004 21:00:37 -0000
+@@ -41,7 +41,7 @@
+ 		
+ 				try {
+ 					try {
+-						rs = meta.getTables(null, "%", name.toUpperCase(), types);
++						rs = meta.getTables(null, null, name.toUpperCase(), types);
+ 				
+ 						while ( rs.next() ) {
+ 							if ( name.equalsIgnoreCase( rs.getString("TABLE_NAME") ) ) {

@@ -41,7 +41,7 @@
 			<string>$JAVAROOT/lib/servlet-2.3.jar</string>
 			<string>$JAVAROOT/lib/castor-0.9.4.3-xml.jar</string>
 			<string>$JAVAROOT/lib/xmlserializer.jar</string>
-			<string>$JAVAROOT/lib/hsqldb-1.7.1.jar</string>
+			<string>$JAVAROOT/lib/hsqldb-1.7.3.0.jar</string>
 			<string>$JAVAROOT/lib/hibernate-2.1.2.jar</string>
 			<string>$JAVAROOT/lib/odmg-3.0.jar</string>
 			<string>$JAVAROOT/lib/dom4j-1.4.jar</string>

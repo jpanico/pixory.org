@@ -1,4 +1,4 @@
-// $Id: PXObjectStore.java,v 1.4 2004/11/17 21:52:23 jpanico Exp $
+// $Id: PXObjectStore.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -409,7 +409,7 @@ public class PXObjectStore extends Object implements Interceptor
 					}
 					ResultSet someTables = aMetaData.getTables(
 						null,
-						"%",
+						null,
 						null,
 						someTableTypes);
 

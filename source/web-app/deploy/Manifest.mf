@@ -1,5 +1,5 @@
 Manifest-Version: 1.0
 Created-By: 1.4.0 (Sun Microsystems Inc.)
 Main-Class: ServletContainer
-Class-Path: lib/pxcommon.jar lib/activation-1.0.1.jar lib/jakarta-oro-2.0.6.jar lib/jetty-5.0.0.jar lib/mail-1.2.jar lib/servlet-2.3.jar lib/castor-0.9.4.3-xml.jar lib/xmlserializer.jar lib/hsqldb-1.7.1.jar lib/hibernate-2.1.2.jar lib/odmg-3.0.jar lib/dom4j-1.4.jar lib/cglib-2.0-rc2.jar lib/jta.jar lib/ognl-2.6.3.jar 
+Class-Path: lib/pxcommon.jar lib/activation-1.0.1.jar lib/jakarta-oro-2.0.6.jar lib/jetty-5.0.0.jar lib/mail-1.2.jar lib/servlet-2.3.jar lib/castor-0.9.4.3-xml.jar lib/xmlserializer.jar lib/hsqldb-1.7.3.0jar lib/hibernate-2.1.2.jar lib/odmg-3.0.jar lib/dom4j-1.4.jar lib/cglib-2.0-rc2.jar lib/jta.jar lib/ognl-2.6.3.jar 
  lib/commons-digester-1.5.jar lib/commons-fileupload-1.0.jar lib/javassist-2.5.1.jar lib/bsf-2.3.0.jar lib/commons-codec-1.2.jar lib/commons-beanutils-1.6.1.jar lib/tapestry-3.0.jar lib/commons-lang-2.0.jar lib/log4j-1.2.9.jar lib/commons-logging-1.0.4.jar lib/commons-collections-3.1.jar lib/ant-zip.jar
