@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: build.xml,v 1.50 2004/11/16 15:29:40 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!-- 
+	child build files only know how to build into the intermediate form, not the final distribution
+	form. That means the child builds have compile/build targets, but no dist targets; all knowledge
+	of dist is here
+-->
+<project name="pixory" default="dist" >
+
+	<property name="root.dir" location="."/>
+	<import file="${root.dir}/config/general.xml"/>
+
+	<target name="build">
+		<ant dir="${web-app.dir}" target="compile" inheritAll="false"/>
+		<ant dir="${doc.dir}" target="build" inheritAll="false"/>
+	</target>
+
+	<target name="test">
+		<ant dir="${common.dir}" target="test" inheritAll="false"/>
+	</target>
+	
+	<!-- 
+		we need certain distribution properties (e.g. verison number) available to this ant script, and we also need the
+		same properties available to the web application. This is achieved by using a java .properties
+		file which is read by both the script and the app. User is responsible for editing all of the values
+		in dist.properties, except the version.date. This target will update version.date each time it is
+		called
+	-->
+	<target name="dist-properties">
+
+		<propertyfile file="${dist.properties.file}">
+			<entry  key="version.date" type="date" value="now" pattern="MM/dd/yyyy"/>
+		</propertyfile>
+
+		<property file="${dist.properties.file}"/>
+      
+	</target>
+	
+	<target name="dist" depends="clean">
+		<antcall target="standalone-dist"/>
+		<antcall target="webapp-dist"/>
+		<antcall target="osxapp-dist"/>
+	</target>
+	
+	<target name="standalone-dist" depends="dist-properties,build">
+			
+		<mkdir dir="${standalone.dist.dir}"/>
+		<mkdir dir="${standalone.dist.dir}/lib"/>
+		
+		<!-- generate executable pixory.jar, which just holds the ServletContainer -->
+		<jar 
+			basedir="${classes.build.dir}" 
+			includes="ServletContainer*.class"
+			manifest="${deploy.build.dir}/Manifest.mf"
+			jarfile="${standalone.dist.dir}/pixory.jar"/>
+		
+		<!-- 
+			the ServletContainer has dependencies on some of the "common" packages, so we bundle those
+			as a jar in order to put them on the manifest classpath of the executable jar
+		-->
+		<jar 
+			basedir="${common.build.dir}" 
+			jarfile="${standalone.dist.dir}/lib/pxcommon.jar"/>
+		
+		<!-- 
+			now we take everything that was not covered by pixory.jar and make
+			it part of the war file 
+		-->
+		<jar 
+			basedir="${web-app.build.dir}"
+			includes="**/images/**,**/WEB-INF/web.xml,**/pxapplication/**"
+			jarfile="${standalone.dist.dir}/lib/pxapplication.war"/>
+
+		<!-- copy the run script -->
+		<copy todir="${standalone.dist.dir}">
+			<fileset dir="${deploy.build.dir}/">
+				<include name="run.sh"/>
+			</fileset>
+		</copy>
+		
+		<copy 
+			file="${config.dir}/log.configuration.deploy.xml" 
+			tofile="${standalone.dist.dir}/log/log.configuration.xml"/>			
+
+		<copy todir="${standalone.dist.dir}/lib">
+			<fileset refid="external.libs"/>
+		</copy> 
+                
+		<touch file="${standalone.dist.dir}/VERSION-${version.major}.${version.minor}.${version.micro}" />
+                
+		<!-- copy over the docs -->
+		<copy todir="${standalone.dist.dir}">
+			<fileset dir="${doc.build.dir}">
+				<include name="README.html"/>
+				<include name="pixory.css"/>
+			</fileset>
+		</copy>
+		
+		<copy todir="${standalone.dist.dir}/doc">
+			<fileset dir="${doc.build.dir}"/>
+		</copy>
+		
+		<zip 
+			basedir="${standalone.dist.dir}" 
+			destfile="${dist.dir}/pixory.zip"/>
+		
+		<delete dir="${standalone.dist.dir}"/>
+	
+	</target>
+	
+	<target name="webapp-dist" depends="dist-properties,build">
+		
+		<mkdir dir="${web-app.dist.dir}"/>
+		
+		<copy todir="${web-app.dist.dir}/war">
+			
+			<fileset 
+				dir="${web-app.build.dir}"
+				excludes="**/ServletContainer*.class,**/log/**"/>
+
+		</copy>
+		
+		<mkdir dir="${web-app.dist.dir}/war/WEB-INF/lib" />
+			
+		<jar 
+			basedir="${common.build.dir}" 
+			jarfile="${web-app.dist.dir}/war/WEB-INF/lib/pxcommon.jar"/>
+		
+		<copy todir="${web-app.dist.dir}/war/WEB-INF/lib" >
+			
+			<fileset refid="external.libs"/>
+		</copy>
+		
+		<jar 
+			basedir="${web-app.dist.dir}/war"
+			jarfile="${web-app.dist.dir}/pixory.war"/>
+		
+		<delete dir="${web-app.dist.dir}/war"/>
+		
+		<copy 
+			file="${config.dir}/log.configuration.deploy.xml" 
+			tofile="${web-app.dist.dir}/log/log.configuration.xml"/>
+		
+		<touch file="${web-app.dist.dir}/VERSION-${version.major}.${version.minor}.${version.micro}" />
+                
+		<!-- copy over the docs -->
+		<copy todir="${web-app.dist.dir}">
+			<fileset dir="${doc.build.dir}">
+				<include name="README.html"/>
+				<include name="pixory.css"/>
+			</fileset>
+		</copy>
+		
+		<copy todir="${web-app.dist.dir}/doc">
+			<fileset dir="${doc.build.dir}"/>
+		</copy>
+		
+		<zip 
+			basedir="${web-app.dist.dir}" 
+			destfile="${dist.dir}/pixory-webapp.zip"/>
+		
+		<delete dir="${web-app.dist.dir}"/>
+		
+	</target>
+
+	<target name="osxapp-dist" depends="dist-properties,build">
+	
+		<copy todir="${osx-app.dist.dir}/pixory.app">
+			<fileset dir="${deploy.build.dir}/osx-application/pixory.app"/>
+		</copy>
+		
+		<!-- generate executable pixory.jar, which just holds the ServletContainer -->
+		<jar 
+			basedir="${classes.build.dir}" 
+			includes="ServletContainer*.class"
+			manifest="${deploy.build.dir}/Manifest.mf"
+			jarfile="${osx-app.dist.dir}/pixory.app/Contents/Resources/Java/pixory.jar"/>
+			
+		<!-- 
+			the ServletContainer has dependencies on some of the "common" packages, so we bundle those
+			as a jar in order to put them on the manifest classpath of the executable jar
+		-->
+		<jar 
+			basedir="${common.build.dir}" 
+			jarfile="${osx-app.dist.dir}/pixory.app/Contents/Resources/Java/lib/pxcommon.jar"/>
+		
+		<!-- 
+			now we take everything that was not covered by pixory.jar or pxcommon.jar and make
+			it part of the war file 
+		-->
+		<jar 
+			basedir="${web-app.build.dir}"
+			includes="**/images/**,**/WEB-INF/web.xml,**/pxapplication/**"
+			jarfile="${osx-app.dist.dir}/pixory.app/Contents/Resources/Java/lib/pxapplication.war"/>
+		
+		<copy todir="${osx-app.dist.dir}/pixory.app/Contents/Resources/Java/lib">
+			<fileset refid="external.libs"/>
+		</copy> 
+		
+ 		<!-- copy doesn't preserve file mode, so have to fix up -->
+		<chmod file="${osx-app.dist.dir}/pixory.app/Contents/MacOS/JavaApplicationStub" perm="a+x"/>	
+			
+		<copy 
+			file="${config.dir}/log.configuration.deploy.xml" 
+			tofile="${osx-app.dist.dir}/pixory.app/Contents/Resources/Java/install/log.configuration.xml"/>			
+		
+		<!-- copy over the docs -->
+		<copy todir="${osx-app.dist.dir}">
+			<fileset dir="${doc.build.dir}">
+				<include name="README.html"/>
+				<include name="pixory.css"/>
+			</fileset>
+		</copy>
+		
+		<copy todir="${osx-app.dist.dir}/doc">
+			<fileset dir="${doc.build.dir}"/>
+		</copy>
+		
+		<!-- create the OS X DMG --> 
+		<exec 
+			executable="hdiutil"
+			os="Mac OS X"
+			dir="${dist.dir}"
+			failonerror="true"
+			timeout="60000">
+			
+			<arg line="create -fs HFS+ -volname osxapp -srcfolder osxapp pixory-osxapp.dmg"/>
+			
+		</exec>
+		
+		<delete dir="${osx-app.dist.dir}"/>
+		
+	</target>
+
+	<target name="clean">
+
+		<delete dir="${build.dir}" includeEmptyDirs="true" failonerror="false"/>
+		<delete dir="${test.dir}" includeEmptyDirs="true" failonerror="false"/>
+		<delete dir="${dist.dir}" includeEmptyDirs="true" failonerror="false"/>
+		
+	</target>
+
+</project>
