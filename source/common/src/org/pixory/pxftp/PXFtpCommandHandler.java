@@ -1,4 +1,4 @@
-//$Id: PXFtpCommandHandler.java,v 1.5 2004/11/18 21:42:33 jpanico Exp $
+//$Id: PXFtpCommandHandler.java,v 1.1 2004/11/23 03:47:08 jpanico Exp $
 
 /*
  * Copyright (C) The Apache Software Foundation. All rights reserved.
@@ -313,51 +313,45 @@ public class PXFtpCommandHandler extends Object
 	 * This command causes the file specified in the pathname to be deleted at
 	 * the server site.
 	 */
-	public void doDELE(PXFtpRequest request, PXFtpWriter out) throws IOException
+	public void doDELE(PXFtpRequest request_, PXFtpWriter out_) throws IOException
 	{
+		LOG.info( "arg: " + request_.getArgument());
+		
+		this.removeDelete(request_, out_);
+	}
 
-		LOG.info( "arg: " + request.getArgument());
-
+	/**
+	 * the actual implementation of the RMD or DEL commands
+	 */
+	private void removeDelete(PXFtpRequest request_, PXFtpWriter out_) throws IOException
+	{
 		// reset state variables
 		resetState();
 
-		PXVirtualDirectory aDirectory = _connection.getUser().getDirectory();
-		PXFtpStatus aStatus = _connection.getStatus();
+		PXVirtualDirectory directory = _connection.getUser().getDirectory();
+		PXFtpStatus status = _connection.getStatus();
 
 		// argument check
-		if (!request.hasArgument())
+		if (!request_.hasArgument())
 		{
-			out.write( aStatus.getResponse( 501, request, null));
+			out_.write( status.getResponse( 501, request_, null));
 			return;
 		}
 
-		String fileName = request.getArgument();
-
-		fileName = aDirectory.getAbsoluteName( fileName);
-
-		String physicalName = aDirectory.getPhysicalName( fileName);
-		File requestedFile = new File( physicalName);
+		String fileName = request_.getArgument();
 		String[] args = { fileName };
 
-		// check permission
-		if (!aDirectory.hasWritePermission( physicalName, true))
+		if( directory.delete(fileName))
 		{
-			out.write( aStatus.getResponse( 450, request, args));
-			return;
-		}
-
-		// now delete
-		if (requestedFile.delete())
-		{
-			out.write( aStatus.getResponse( 250, request, args));
-			LOG.info( "deleted '" + requestedFile);
+			out_.write( status.getResponse( 250, request_, args));
+			LOG.info( "deleted '" + fileName);
 		}
 		else
 		{
-			out.write( aStatus.getResponse( 450, request, args));
-		}
+			out_.write( status.getResponse( 450, request_, args));
+		}		
 	}
-
+	
 	/**
 	 * <code>HELP [&lt;SP&gt; <string>] &lt;CRLF&gt;</code><br>
 	 * 
@@ -990,48 +984,11 @@ public class PXFtpCommandHandler extends Object
 	 * as a directory (if the pathname is absolute) or as a subdirectory of the
 	 * current working directory (if the pathname is relative).
 	 */
-	public void doRMD(PXFtpRequest request, PXFtpWriter out) throws IOException
+	public void doRMD(PXFtpRequest request_, PXFtpWriter out_) throws IOException
 	{
-
-		PXFtpStatus aStatus = _connection.getStatus();
-		PXVirtualDirectory aDirectory = _connection.getUser().getDirectory();
-
-		// reset state variables
-		resetState();
-
-		// argument check
-		if (!request.hasArgument())
-		{
-			out.write( aStatus.getResponse( 501, request, null));
-			return;
-		}
-
-		// get file names
-		String fileName = request.getArgument();
-
-		fileName = aDirectory.getAbsoluteName( fileName);
-
-		String physicalName = aDirectory.getPhysicalName( fileName);
-		File requestedFile = new File( physicalName);
-
-		String args[] = { fileName };
-
-		// check permission
-		if (!aDirectory.hasWritePermission( physicalName, true))
-		{
-			out.write( aStatus.getResponse( 450, request, args));
-			return;
-		}
-
-		// now delete
-		if (requestedFile.delete())
-		{
-			out.write( aStatus.getResponse( 250, request, args));
-		}
-		else
-		{
-			out.write( aStatus.getResponse( 450, request, args));
-		}
+		LOG.info( "arg: " + request_.getArgument());
+		
+		this.removeDelete(request_, out_);
 	}
 
 	/**

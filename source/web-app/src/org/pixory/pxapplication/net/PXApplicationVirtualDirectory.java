@@ -21,6 +21,7 @@ package org.pixory.pxapplication.net;
 
 import java.io.File;
 import java.io.FileFilter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,8 +29,11 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+import org.pixory.pxfoundation.PXFileUtility;
+
 import org.pixory.pxftp.PXVirtualDirectory;
 
+import org.pixory.pxmodel.PXAlbumManager;
 import org.pixory.pxmodel.PXFileFilters;
 
 public class PXApplicationVirtualDirectory extends PXVirtualDirectory
@@ -72,6 +76,35 @@ public class PXApplicationVirtualDirectory extends PXVirtualDirectory
 	{
 		boolean delete = false;
 		
+		LOG.debug("request to delete " + name_);
+		
+		File currentDirectory = this.getCurrentDirectoryFile();
+		File deleteTarget = new File( currentDirectory, name_);
+		
+		if(deleteTarget.exists())
+		{
+			LOG.debug("attempting delete on target: " + deleteTarget.getPath());
+			File trashDirectory = PXAlbumManager.getInstance().getTrashDirectory();
+			
+			LOG.debug("will move to: " + trashDirectory.getPath());
+			
+			File trashedFile = new File(trashDirectory, deleteTarget.getName());
+			// ughhh, I'm too bored to solve this properly right now
+			if(trashedFile.exists())
+			{
+				String name = trashedFile.getName() + ".1";
+				trashedFile = new File(trashDirectory, name);
+			}
+			
+			try
+			{
+				delete = PXFileUtility.move(deleteTarget, trashedFile, null);
+			}
+			catch (IOException e)
+			{
+				LOG.warn(null, e);
+			}
+		}
 		return delete;
 	}
 

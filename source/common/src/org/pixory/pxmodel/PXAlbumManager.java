@@ -1,4 +1,4 @@
-// $Id: PXAlbumManager.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXAlbumManager.java,v 1.2 2004/12/02 15:53:30 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -49,14 +49,19 @@ import org.pixory.pxfoundation.concurrent.PXLockManager;
  */
 public class PXAlbumManager extends Object implements SZNotification.Observer
 {
-	private static final Log LOG = LogFactory.getLog( PXAlbumManager.class);
-
+	/**
+	 * this path is relative to the image root
+	 */
+	private static final String TRASH_DIRECTORY_PATH = ".pixory/trash/";
 	private static final int ALBUM_CACHE_SIZE = 4;
 	private static final long LOCK_TIMEOUT = 60000;
+
+	private static final Log LOG = LogFactory.getLog( PXAlbumManager.class);
 
 	private static PXAlbumManager _instance;
 
 	private File _albumRoot;
+	private File _trashDirectory;
 	private PXCacheMap _albumCache = new PXCacheMap( ALBUM_CACHE_SIZE);
 	private PXLockManager _albumLocks = new PXLockManager();
 
@@ -86,8 +91,27 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 	public void setAlbumRoot(File albumRoot)
 	{
 		_albumRoot = albumRoot;
+		_trashDirectory = null;
 	}
 
+	public File getTrashDirectory()
+	{
+		if( _trashDirectory == null)
+		{
+			File albumRoot = this.getAlbumRoot();
+			if( albumRoot != null)
+			{
+				_trashDirectory = new File(albumRoot, TRASH_DIRECTORY_PATH);
+				if( ! _trashDirectory.exists())
+				{
+					_trashDirectory.mkdirs();
+				}
+			}
+		}
+		return _trashDirectory;
+		
+	}
+	
 	public void rebuildAlbumStore(PXJob.StatusCheck statusCheck)
 		throws InvocationTargetException, InterruptedException
 	{
