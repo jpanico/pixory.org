@@ -19,11 +19,11 @@ function _focus()
 
 	if( aLastFocus == "caption")
 	{
-		document.forms[0].elements["narrativeText"].focus();	
+		document.forms[1].elements["narrativeText"].focus();	
 	}
 	else
 	{
-		document.forms[0].elements["caption"].focus();	
+		document.forms[1].elements["caption"].focus();	
 	}
 }
 
@@ -54,7 +54,7 @@ function _elementChanged(element)
 	try
 	{
 		document.cookie = "lastFocus=" + escape(element.name) ;
-		document.forms[0].submit();
+		document.forms[1].submit();
 	}
    catch(errorObject)
    {

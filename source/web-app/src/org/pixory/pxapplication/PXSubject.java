@@ -1,4 +1,4 @@
-//$Id: PXSubject.java,v 1.1 2005/01/14 21:49:48 jpanico Exp $
+//$Id: PXSubject.java,v 1.2 2005/01/15 01:42:07 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -20,9 +20,11 @@ package org.pixory.pxapplication;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import org.apache.commons.lang.builder.EqualsBuilder;
 import org.apache.commons.lang.builder.HashCodeBuilder;
@@ -197,6 +199,7 @@ public abstract class PXSubject extends Object implements Serializable
 	private static final Log LOG = LogFactory.getLog( PXSubject.class);
 	
 	private static List _dynamicSubjectClasses;
+	private static Map _labelKeyPageNameCache = new HashMap();
 	
 	private Section _section;
 	private String _name;
@@ -351,6 +354,83 @@ public abstract class PXSubject extends Object implements Serializable
 			}
 		}
 		return getIndexForArea;
+	}
+	
+	static String getLabelForPageName(String pageName_, Locale locale_)
+	{
+		String getLabel = null;
+		
+		if( pageName_ != null)
+		{
+			String labelKey = getLabelKeyForPageName(pageName_);
+			if( labelKey != null)
+			{
+				getLabel = getLabel(labelKey, locale_);
+			}
+		}
+		return getLabel;
+	}
+	
+	/**
+	 * searches the cache first. if that doesn't work, calls convertPageName...
+	 */
+	private static String getLabelKeyForPageName(String pageName_)
+	{
+		String getLabelForPageName = null;
+		
+		if( pageName_ != null)
+		{
+			getLabelForPageName = (String)_labelKeyPageNameCache.get(pageName_);
+			
+			if( getLabelForPageName == null )
+			{
+				getLabelForPageName = convertPageNameToLabelKey(pageName_);
+				
+				if( getLabelForPageName != null)
+				{
+					_labelKeyPageNameCache.put(pageName_, getLabelForPageName);
+				}
+			}
+		}
+		return getLabelForPageName;
+	}
+	
+	/**
+	 * converts the camel case used for Java class names to all lowercase, dash separated
+	 * equivalent. So, MyClassName becomes my-class-name
+	 */
+	static String convertPageNameToLabelKey(String pageName_)
+	{
+		String convertPageName = null;
+		
+		if( pageName_ != null)
+		{
+			int sourceSize = pageName_.length();
+			StringBuffer buffer = new StringBuffer();
+			for(int i=0;i<sourceSize; i++)
+			{
+				char aChar = pageName_.charAt(i);
+				if( Character.isUpperCase(aChar))
+				{
+					if( i >0)
+					{
+						buffer.append("-");
+					}
+					buffer.append( Character.toLowerCase( aChar));
+				}
+				else
+				{
+					buffer.append(aChar);
+				}
+			}
+			
+			if( buffer.length() > 0)
+			{
+				buffer.append("-label");
+			}
+			convertPageName = buffer.toString();
+		}
+		return convertPageName;
 	}
 	
 	public String getName()
@@ -903,6 +983,7 @@ public abstract class PXSubject extends Object implements Serializable
 	{
 		private String _name;
 		private List _sections;
+		private String _labelKey;
 		
 		private Area(String name_)
 		{
@@ -914,9 +995,20 @@ public abstract class PXSubject extends Object implements Serializable
 			return _name;
 		}
 		
+		private String getLabelKey()
+		{
+			if( _labelKey == null)
+			{
+				_labelKey = _name + "-area-label";
+			}
+			return _labelKey;
+		}
+		
 		public String getLabel(Locale locale_)
 		{
-			return _name;
+			String labelKey = this.getLabelKey();
+			
+			return PXSubject.getLabel(labelKey, locale_);
 		}
 		
 		private void addSection(Section section_)
@@ -995,6 +1087,7 @@ public abstract class PXSubject extends Object implements Serializable
 		private String _name;
 		private Area _area;
 		private PXSubject _defaultSubject;
+		private String _labelKey;
 		
 		private Section(Area area_, String name_)
 		{
@@ -1009,9 +1102,20 @@ public abstract class PXSubject extends Object implements Serializable
 			return _name;
 		}
 		
+		private String getLabelKey()
+		{
+			if( _labelKey == null)
+			{
+				_labelKey = _name + "-section-label";
+			}
+			return _labelKey;
+		}
+		
 		public String getLabel(Locale locale_)
 		{
-			return _name;
+			String labelKey = this.getLabelKey();
+			
+			return PXSubject.getLabel(labelKey, locale_);
 		}
 		
 		public Area getArea()

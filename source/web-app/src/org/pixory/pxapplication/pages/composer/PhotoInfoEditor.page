@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: PhotoInfoEditor.page,v 1.3 2004/11/16 15:29:39 jpanico Exp $
+ $Id: PhotoInfoEditor.page,v 1.1 2004/11/23 04:10:34 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004 Joe Panico
@@ -89,7 +89,7 @@
 
 	<component id="fileDateRadio" type="Radio">
 		<binding name="value" expression="@org.pixory.pxapplication.pages.composer.PhotoInfoEditor@RADIO_SELECTED_FILE_VALUE"/>
-		<static-binding name="onClick">document.forms[0].submit();</static-binding>
+		<static-binding name="onClick">this.form.submit();</static-binding>
 	</component>
 
 	<component id="fileDateString" type="Insert">
@@ -103,7 +103,7 @@
 
 	<component id="metaDateRadio" type="Radio">
 		<binding name="value" expression="@org.pixory.pxapplication.pages.composer.PhotoInfoEditor@RADIO_SELECTED_META_VALUE"/>
-		<static-binding name="onClick">document.forms[0].submit();</static-binding>
+		<static-binding name="onClick">this.form.submit();</static-binding>
 	</component>
 
 	<component id="metaDateString" type="Insert">
@@ -129,7 +129,7 @@
 	<component id="imageRotationSelection" type="PropertySelection">
 		<binding name="value" expression="photo.imageRotation"/>
 		<binding name="model" expression="imageRotationModel"/>
-		<static-binding name="onChange">document.forms[0].submit();</static-binding>
+		<static-binding name="onChange">this.form.submit();</static-binding>
 	</component>
 
 </page-specification>

@@ -1,4 +1,4 @@
-// $Id: PXPathBarDelegate.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+// $Id: PXPageSelectorDelegate.java,v 1.1 2005/01/17 14:59:33 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -24,10 +24,10 @@ public interface PXPageSelectorDelegate
 	/**
 	 * @return List of String
 	 */
-	public String[] getPageNames(IRequestCycle cycle_);
+	public String[] getPageLabels(IRequestCycle cycle_);
 
-	public String getSelectedPageName(IRequestCycle cycle_);
+	public String getSelectedPageLabel(IRequestCycle cycle_);
 	
-	public void selectPageName(String pageName_, IRequestCycle cycle_);
+	public void selectPageLabel(String pageName_, IRequestCycle cycle_);
 
 }

@@ -1,4 +1,4 @@
-// $Id: PXPathBar.java,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+// $Id: PXPageSelector.java,v 1.1 2005/01/17 14:59:33 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -67,7 +67,7 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 		if( delegate != null)
 		{
 			IRequestCycle cycle = this.getPage().getRequestCycle();
-			String[] pages = delegate.getPageNames(cycle);
+			String[] pages = delegate.getPageLabels(cycle);
 			
 			if( (pages != null) && (pages.length > 1))
 			{
@@ -87,7 +87,7 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 			{
 				IRequestCycle cycle = this.getPage().getRequestCycle();
 				
-				_selectedPage = delegate.getSelectedPageName(cycle);
+				_selectedPage = delegate.getSelectedPageLabel(cycle);
 				
 				LOG.debug("_selectedPage: " + _selectedPage);
 			}
@@ -114,7 +114,7 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 			{
 				IRequestCycle cycle = this.getPage().getRequestCycle();
 				
-				_model = new StringPropertySelectionModel( delegate.getPageNames(cycle));
+				_model = new StringPropertySelectionModel( delegate.getPageLabels(cycle));
 				
 				LOG.debug("_model: " + _model);
 			}
@@ -135,7 +135,7 @@ public class PXPageSelector extends BaseComponent implements PageDetachListener,
 		
 		if( delegate != null)
 		{
-			delegate.selectPageName(this.getSelectedPage(), cycle_);
+			delegate.selectPageLabel(this.getSelectedPage(), cycle_);
 		}
 	}
 	

@@ -1,4 +1,4 @@
-//$Id: PXNavigator.java,v 1.3 2005/01/15 01:42:07 jpanico Exp $
+//$Id: PXNavigator.java,v 1.4 2005/01/17 14:59:34 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004 Joe Panico
@@ -433,31 +433,59 @@ public class PXNavigator extends Object implements PXMenuBarDelegate,
 	/**
 	 * PXPageSelectorDelegate method
 	 */
-	public String[] getPageNames(IRequestCycle cycle_)
+	public String[] getPageLabels(IRequestCycle cycle_)
 	{
 		Selection selection = this.getSelection();
+		String[] pageNames = selection.getSubject().getPages();
+		String[] getPageLabels = new String[pageNames.length];
+		Locale locale = cycle_.getEngine().getLocale();
 		
-		return selection.getSubject().getPages();
+		for(int i=0;i<pageNames.length;i++)
+		{
+			getPageLabels[i] = PXSubject.getLabelForPageName(pageNames[i], locale);
+		}
+		
+		return getPageLabels;
 	}
 
 	/**
 	 * PXPageSelectorDelegate method
 	 */
-	public String getSelectedPageName(IRequestCycle cycle_)
+	public String getSelectedPageLabel(IRequestCycle cycle_)
 	{
 		Selection selection = this.getSelection();
+		Locale locale = cycle_.getEngine().getLocale();
 		
-		return selection.getPage();
+		return PXSubject.getLabelForPageName(selection.getPage(), locale);
 	}
 	
 	/**
 	 * PXPageSelectorDelegate method
 	 */
-	public void selectPageName(String pageName_, IRequestCycle cycle_)
+	public void selectPageLabel(String pageLabel_, IRequestCycle cycle_)
 	{
-		LOG.debug("pageName_: " + pageName_);
+		LOG.debug("pageLabel_: " + pageLabel_);
 		
-		this.selectPage(pageName_, cycle_);
+		Selection selection = this.getSelection();
+		String[] pageNames = selection.getSubject().getPages();
+		Locale locale = cycle_.getEngine().getLocale();
+		String selectedPageName = null;
+		
+		for(int i=0;i<pageNames.length;i++)
+		{
+			String pageLabel = PXSubject.getLabelForPageName(pageNames[i], locale);
+			
+			if( pageLabel.equals(pageLabel_))
+			{
+				selectedPageName = pageNames[i];
+				break;
+			}
+		}
+		
+		if( selectedPageName != null)
+		{
+			this.selectPage(selectedPageName, cycle_);
+		}
 	}
 	
 	/**
