@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+	
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+
+<script>
+
+<input-symbol key="popoutFunctionName"  class="java.lang.String" required="yes"/>
+<input-symbol key="windowName"  class="java.lang.String" required="yes"/>
+<input-symbol key="windowHeight"  class="java.lang.Integer" required="yes"/>
+<input-symbol key="windowWidth"  class="java.lang.Integer" required="yes"/>
+
+	<body>
+
+	<![CDATA[ 
+
+	function ${popoutFunctionName}(url)
+	{
+		var name = '${windowName}';
+	        var windowHeight = ${windowHeight};
+	        var windowWidth = ${windowWidth};
+	
+	        if( windowHeight > screen.availHeight)
+	        {
+	            windowHeight = screen.availHeight;
+	        }
+	        if( windowWidth > screen.availWidth)
+	        {
+	            windowWidth = screen.availWidth;
+	        }
+	
+	        var opts= "width=" + windowWidth + ",height=" + windowHeight + ",top=0,left=0,resizable=yes,scrollbars=yes";
+		
+		aWindow = window.open (url, name, opts, false);
+	
+		try
+		{
+			aWindow.resizeTo(windowWidth, windowHeight); 
+			aWindow.focus();
+		}
+		catch(e)
+		{
+		}
+	}
+	
+	]]>
+	
+	</body>
+
+</script>

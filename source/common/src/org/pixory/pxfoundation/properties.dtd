@@ -1,0 +1,11 @@
+<!-- defines a "properties" file, as described in Java 5 java.util.Properties -->
+	
+    <!ELEMENT properties ( comment?, entry* ) >
+
+    <!ATTLIST properties version CDATA #FIXED "1.0">
+
+    <!ELEMENT comment (#PCDATA) >
+
+    <!ELEMENT entry (#PCDATA) >
+
+    <!ATTLIST entry key CDATA #REQUIRED>

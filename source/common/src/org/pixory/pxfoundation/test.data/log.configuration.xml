@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+========================================================================
+  $Id: log.configuration.xml,v 1.2 2004/11/18 21:42:33 jpanico Exp $ 
+========================================================================
+-->
+
+
+<!-- WARNING! There is a particularly brain-dead piece of nastiness in log4j
+	that requires the elements within log4j:configuration to appear in a certain
+	order. Don't ask.
+-->
+
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+
+<log4j:configuration xmlns:log4j='http://jakarta.apache.org/log4j/'>
+
+	<appender name="stdout" class="org.apache.log4j.ConsoleAppender">
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern"
+				value="%d{HH:mm:ss,SSS} (%t) [%p:%c{2} -- %m]%n"
+			/>
+		</layout>	    
+	</appender>
+
+	<appender name="file" class="org.apache.log4j.FileAppender">
+		<param name="File"   value="${log4j.config.dir}/test.log" />
+		<param name="Append" value="false" />	    
+			<layout class="org.apache.log4j.PatternLayout">
+				<param name="ConversionPattern"
+					value=" (%t) [%p:%c{2} -- %m]%n"
+				/>
+			</layout>	    
+	</appender>
+		
+	<category name="org.pixory.pxfoundation.PXLogTestCase" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="file" />
+	</category>
+
+	<root>
+		<priority value ="info" />
+		<appender-ref ref="stdout" />
+	</root>
+
+</log4j:configuration>

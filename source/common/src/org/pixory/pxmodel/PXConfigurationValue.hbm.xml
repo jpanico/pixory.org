@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+
+<hibernate-mapping>
+
+  <class name="org.pixory.pxmodel.PXConfigurationValue" table="PX_CONFIGURATION_VALUE">
+      
+    <id column="id" name="id" type="string" unsaved-value="null">
+      <generator class="uuid.hex"/>
+    </id>
+
+    <property name="stringValue" type="string" not-null="false"/>
+    <property name="integerValue" type="integer" not-null="false"/>
+    <property name="floatValue" type="float" not-null="false"/>
+    <property name="boolValue" type="boolean" not-null="false"/>
+    <property name="dateValue" type="date" not-null="false"/>
+    
+    <many-to-one name="attribute" column="attribute_id" />
+
+  </class>  
+
+</hibernate-mapping>
+

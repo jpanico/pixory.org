@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXGrid.jwc,v 1.2 2004/11/16 15:29:37 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.pixory.pxtapestry.PXGrid" allow-body="yes" allow-informal-parameters="no">
+
+	<parameter name="userBlock" direction="custom" required="no"/>
+	<parameter name="source" type="java.util.List" direction="custom">
+		<description>
+		The source of values.
+		</description>
+	</parameter>
+	<parameter name="numRows" type="int" direction="custom" required="yes"/>
+	<parameter name="numColumns" type="int" direction="custom" required="yes"/>
+	<parameter name="value" direction="custom">
+		<description>
+		If provided, then on each iteration, the value property is updated.
+	    </description>
+	</parameter>
+	<parameter name="startIndex" direction="custom"/>
+	<parameter name="gridTableClass" direction="custom">
+		<description>
+		css class for whole grid table
+		</description>
+	</parameter>
+	<parameter name="gridFrameTableClass" direction="custom">
+		<description>
+		css class for grid table that holds cells
+		</description>
+		</parameter>
+	<parameter name="gridCellClass" direction="custom">
+		<description>
+		css class for grid table cells
+		</description>
+	</parameter>
+
+	<component id="userBlock" type="RenderBlock">
+		<inherited-binding name="block" parameter-name="userBlock"/> 
+	</component>
+        
+	<component id="gridTable" type="Any">
+		<static-binding name="element">table</static-binding>
+		<inherited-binding name="class" parameter-name="gridTableClass"/> 
+	</component>
+
+	<component id="traversor" type="PXListTraversor">
+		<binding name="delegate" expression="traversorDelegate"/>
+	</component>
+
+	<component id="gridFrame" type="PXGridFrame">
+		<inherited-binding name="source" parameter-name="source"/> 
+		<inherited-binding name="numRows" parameter-name="numRows"/> 
+		<inherited-binding name="numColumns" parameter-name="numColumns"/> 
+		<inherited-binding name="value" parameter-name="value"/> 
+		<inherited-binding name="startIndex" parameter-name="startIndex"/> 
+		<inherited-binding name="gridFrameTableClass" parameter-name="gridFrameTableClass"/> 
+		<inherited-binding name="gridCellClass" parameter-name="gridCellClass"/> 
+	</component>
+
+	<component id="wrapped" type="RenderBody"/>
+
+</component-specification>

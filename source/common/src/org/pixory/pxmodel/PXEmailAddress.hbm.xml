@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+
+<hibernate-mapping>
+
+  <class name="org.pixory.pxmodel.PXEmailAddress" table="PX_EMAILADDRESS">
+      
+    <id column="id" name="id" type="string" unsaved-value="null">
+      <generator class="uuid.hex"/>
+    </id>
+
+    <property name="address" type="string" not-null="true" />
+    <property name="isPrimary" type="java.lang.Boolean" not-null="true"/>
+    
+    <many-to-one name="person" column="person_id"/>
+
+  </class>  
+
+</hibernate-mapping>
+

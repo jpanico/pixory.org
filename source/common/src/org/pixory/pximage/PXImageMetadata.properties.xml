@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="basic.FileDate">File Date</entry>
+	<entry key="basic.Format">Format</entry>
+	<entry key="basic.Width">Width</entry>
+	<entry key="basic.Height">Height</entry>
+	<entry key="basic.ColorBits">Color Bits</entry>
+	<entry key="basic.Pages">Pages</entry>
+	<entry key="basic.FileSize">File Size</entry>
+	<entry key="basic.ExpandedSize">Expanded Size</entry>
+	
+	<entry key="exif.ImageWidth">Image width</entry>
+	<entry key="exif.ImageLength">Image height</entry>
+	<entry key="exif.BitsPerSample">Number of bits per component</entry>
+	<entry key="exif.Compression">Compression scheme</entry>
+	<entry key="exif.PhotometricInterpretation">Pixel composition</entry>
+	<entry key="exif.Orientation">Orientation</entry>
+	<entry key="exif.SamplesPerPixel">Number of components</entry>
+	<entry key="exif.PlanarConfiguration">Planar Configuration</entry>
+	<entry key="exif.YCbCrSubSampling">Subsampling ratio of Y to C</entry>
+	<entry key="exif.YCbCrPositioning">Y and C positioning</entry>
+	<entry key="exif.XResolution">X Resolution</entry>
+	<entry key="exif.YResolution">Y Resolution</entry>
+	<entry key="exif.ResolutionUnit">Resolution Unit</entry>
+	<entry key="exif.DateTime">DateTime</entry>
+	<entry key="exif.ImageDescription">Image Description</entry>
+	<entry key="exif.Make">Make</entry>
+	<entry key="exif.Model">Model</entry>
+	<entry key="exif.Software">Software</entry>
+	<entry key="exif.Artist">Artist</entry>
+	<entry key="exif.Copyright">Copyright</entry>
+	<entry key="exif.ColorSpace">ColorSpace</entry>
+	<entry key="exif.CompressedBitsPerPixel">CompressedBitsPerPixel</entry>
+	<entry key="exif.PixelXDimension">Pixel X Dimension</entry>
+	<entry key="exif.PixelYDimension">Pixel Y Dimension</entry>
+	<entry key="exif.DateTimeOriginal">DateTime Original</entry>
+	<entry key="exif.DateTimeDigitized">DateTime Digitized</entry>
+	<entry key="exif.SubSecTime">Sub Second Time</entry>
+	<entry key="exif.SubSecTimeOriginal">Sub Second Time Original</entry>
+	<entry key="exif.SubSecTimeDigitized">Sub Sec TimeDigitized</entry>
+	<entry key="exif.ExposureTime">Exposure Time</entry>
+	<entry key="exif.FNumber">F Number</entry>
+	<entry key="exif.ExposureProgram">Exposure Program</entry>
+	<entry key="exif.SpectralSensitivity">Spectral Sensitivity</entry>
+	<entry key="exif.ISOSpeedRating">ISO Speed Rating</entry>
+	<entry key="exif.ShutterSpeed">Shutter Speed</entry>
+	<entry key="exif.Aperture">Aperture</entry>
+	<entry key="exif.Brightness">Brightness</entry>
+	<entry key="exif.ExposureBias">Exposure Bias</entry>
+	<entry key="exif.MaxAperture">Max Aperture</entry>
+	<entry key="exif.SubjectDistance">Subject Distance</entry>
+	<entry key="exif.MeteringMode">Metering Mode</entry>
+	<entry key="exif.LightSource">Light Source</entry>
+	<entry key="exif.Flash">Flash</entry>
+	<entry key="exif.FocalLength">Focal Length</entry>
+	<entry key="exif.FlashEnergy">Flash Energy</entry>
+	<entry key="exif.FocalPlaneXResolution">Focal Plane X Resolution</entry>
+	<entry key="exif.FocalPlaneYResolution">Focal Plane Y Resolution</entry>
+	<entry key="exif.FocalPlaneResolutionUnit">Focal Plane Resolution Unit</entry>
+	<entry key="exif.SubjectLocation">Subject Location</entry>
+	<entry key="exif.ExposureIndex">Exposure Index</entry>
+	<entry key="exif.SensingMethod">Sensing Method</entry>
+	
+</properties>
+

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXListTraversor.jwc,v 1.2 2004/11/16 15:29:38 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.pixory.pxtapestry.PXListTraversor" allow-body="no" allow-informal-parameters="no">
+
+	<parameter name="delegate" type="org.pixory.pxtapestry.PXListTraversorDelegate" direction="custom" required="yes"/>
+
+	<component id="firstLink" type="DirectLink">
+		<binding name="listener" expression="listeners.selectFirst"/>
+		<binding name="disabled" expression="previousDisabled"/>
+	</component>
+
+	<component id="firstIcon" type="Image">
+		<binding name="image" expression="firstIcon"/>
+	</component>
+
+	<component id="previousLink" type="DirectLink">
+		<binding name="listener" expression="listeners.selectPrevious"/>
+		<binding name="disabled" expression="previousDisabled"/>
+	</component>
+
+	<component id="previousIcon" type="Image">
+		<binding name="image" expression="previousIcon"/>
+	</component>
+
+	<component id="nextLink" type="DirectLink">
+		<binding name="listener" expression="listeners.selectNext"/>
+		<binding name="disabled" expression="nextDisabled"/>
+	</component>
+
+	<component id="nextIcon" type="Image">
+		<binding name="image" expression="nextIcon"/>
+	</component>
+
+	<component id="lastLink" type="DirectLink">
+		<binding name="listener" expression="listeners.selectLast"/>
+		<binding name="disabled" expression="nextDisabled"/>
+	</component>
+
+	<component id="lastIcon" type="Image">
+		<binding name="image" expression="lastIcon"/>
+	</component>
+
+
+	<component id="batchLabel" type="Insert">
+		<binding name="value" expression="batchLabel"/>
+	</component>
+
+	<private-asset name="firstIcon" resource-path="/org/pixory/pxtapestry/allback.24.gif"/>
+	<private-asset name="firstIcon_inactive" resource-path="/org/pixory/pxtapestry/allback-light.24.gif"/>
+	<private-asset name="previousIcon" resource-path="/org/pixory/pxtapestry/back.24.gif"/>
+	<private-asset name="previousIcon_inactive" resource-path="/org/pixory/pxtapestry/back-light.24.gif"/>
+	<private-asset name="nextIcon" resource-path="/org/pixory/pxtapestry/forward.24.gif"/>
+	<private-asset name="nextIcon_inactive" resource-path="/org/pixory/pxtapestry/forward-light.24.gif"/>
+	<private-asset name="lastIcon" resource-path="/org/pixory/pxtapestry/allforward.24.gif"/>
+	<private-asset name="lastIcon_inactive" resource-path="/org/pixory/pxtapestry/allforward-light.24.gif"/>
+
+</component-specification>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXMenuPane.jwc,v 1.2 2004/11/16 15:29:38 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.pixory.pxtapestry.PXMenuPane" allow-body="no" allow-informal-parameters="no">
+
+	<parameter name="delegate" type="org.pixory.pxtapestry.PXMenuPaneDelegate" required="yes"/>
+	<parameter name="disabled" type="Boolean" required="no"/> 
+
+	<component id="menuLabelIterator" type="Foreach">
+		<binding name="source" expression="labels"/>
+		<binding name="value" expression="label"/>
+	</component>
+
+	<component id="menuLabelCell" type="Any">
+		<static-binding name="element">td</static-binding>
+		<binding name="class" expression="labelCellCssClass"/>
+	</component>
+
+	<component id="insertMenuLabel" type="Insert">
+		<binding name="value" expression="components.menuLabelIterator.value"/>
+	</component>
+
+	<component id="insertMenuLink" type="ActionLink">
+		<binding name="stateful" expression="false"/>
+		<binding name="listener" expression="listeners.selectLabel"/>
+		<binding name="disabled" expression="isLabelCellDisabled"/>
+	</component>
+
+</component-specification>

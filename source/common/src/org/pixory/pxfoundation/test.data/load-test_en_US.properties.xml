@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<comment>Hi</comment>
+	<entry key="key_0">value_en_US_0</entry>
+	<entry key="key_1">value_en_US_1</entry>
+	<entry key="key_2">value_en_US_2</entry>
+</properties>
+

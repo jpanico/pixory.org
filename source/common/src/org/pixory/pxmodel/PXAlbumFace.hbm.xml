@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="org.pixory.pxmodel.PXAlbumFace" table="ALBUM_FACE">
+      
+		<id column="id" name="id" type="string" unsaved-value="null">
+			<generator class="assigned"/>
+		</id>
+
+		<property name="name" type="string" not-null="true" />
+		<property name="path" type="string" unique="true" not-null="true" />
+		<property name="photoCount" type="integer" />
+		<property name="startDate" type="date"/>
+		<property name="endDate" type="date"/>
+		<property name="isPublic" type="boolean" />
+		<property name="coverPhotoName" type="string" />
+		<property name="coverPhotoRotationString" type="string" />
+		<property name="coverText" type="string"/>
+		<property name="creationDate" type="timestamp"/>
+		<property name="lastUpdateDate" type="timestamp"/>
+
+		<many-to-one name="shareMethod" column="share_method_id" />
+   
+		<set name="invitations" cascade="all" lazy="true">
+			<key column="album_id" />
+			<one-to-many class="org.pixory.pxmodel.PXInvitation" />
+		</set>
+		
+		<set name="shares" cascade="all" lazy="true">
+			<key column="album_id" />
+			<one-to-many class="org.pixory.pxmodel.PXShare" />
+		</set>
+		
+	</class>  
+
+</hibernate-mapping>
+
