@@ -30,6 +30,7 @@ import javax.mail.MessagingException;
 import javax.mail.internet.MimeBodyPart;
 
 import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.Validate;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
@@ -61,6 +62,9 @@ public class PXInvitationSender extends Object
 	
 	public PXInvitationSender(PXAlbumContent album_, Locale locale_)
 	{
+		Validate.notNull(album_);
+		Validate.notNull(locale_);
+		
 		_album = album_;
 		_locale = locale_;
 	}
@@ -127,7 +131,8 @@ public class PXInvitationSender extends Object
 	public void sendInvitations(List recipientStrings_, IRequestCycle cycle_)
 		throws MessagingException, ValidatorException
 	{
-		assert ((_album != null) && (_locale != null) && (_sender != null));
+		Validate.notNull(recipientStrings_);
+		Validate.notNull(cycle_);
 
 		LOG.debug("recipientStrings_: " + recipientStrings_);
 		
