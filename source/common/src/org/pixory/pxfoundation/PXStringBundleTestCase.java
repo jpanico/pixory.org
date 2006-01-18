@@ -1,4 +1,4 @@
-// $Id: PXStringBundleTestCase.java,v 1.2 2004/11/25 11:18:20 jpanico Exp $
+// $Id: PXStringBundleTestCase.java,v 1.3 2005/02/05 02:29:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -247,9 +247,8 @@ public class PXStringBundleTestCase extends TestCase
 	
 			LOG.debug( "key: " + key);
 			LOG.debug( "key length: " + key.length() );
-			
-			assertTrue(key.matches("^test\\|fr_CA\\|\\d{7}") );
-			
+		
+			assertTrue(key.matches("^test\\|fr_CA\\|(\\d{7}|\\d{8})") );
 			arguments[1] = null;
 			
 			key = (String) PXObjectUtility.invokeTargetMethod(
@@ -259,7 +258,7 @@ public class PXStringBundleTestCase extends TestCase
 	
 			LOG.debug( "key: " + key);
 			
-			assertTrue(key.matches("^test\\|\\d{7}") );
+			assertTrue(key.matches("^test\\|(\\d{7}|\\d{8})") );
 			
 		}
 		
