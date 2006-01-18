@@ -1,4 +1,4 @@
-// $Id: PXFilePathTestCase.java,v 1.2 2005/01/14 21:49:50 jpanico Exp $
+// $Id: PXFilePathTestCase.java,v 1.3 2005/02/05 02:29:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -228,8 +228,11 @@ public class PXFilePathTestCase extends TestCase
 		assertEquals(sourcePath, resultPath);
 		
 		resultPath = sourcePath.pathByAppendingPathElement("cccc");
-		
-		assertEquals("/aaaa/bbbb/cccc", resultPath.getPath());
+		if (SystemUtils.IS_OS_WINDOWS){
+		   assertEquals("//aaaa/bbbb/cccc", resultPath.getPath());
+		}else{
+		   assertEquals("/aaaa/bbbb/cccc", resultPath.getPath());
+		}
 	}
 	
 	public void testPathByReplacing()
