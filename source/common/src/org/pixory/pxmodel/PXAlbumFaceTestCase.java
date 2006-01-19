@@ -1,4 +1,4 @@
-// $Id: PXAlbumFaceTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXAlbumFaceTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -41,10 +41,15 @@ import org.pixory.pxfoundation.PXUUIDHexGenerator;
  */
 public class PXAlbumFaceTestCase extends PXTestCase
 {
-	private static final Log LOG = LogFactory.getLog( PXAlbumFaceTestCase.class);
+	private static final Log LOG= LogFactory.getLog( PXAlbumFaceTestCase.class);
 
 	public PXAlbumFaceTestCase()
 	{
+	}
+	
+	public PXAlbumFaceTestCase(String name)
+	{ 
+		
 	}
 
 	protected void setUp() throws Exception
