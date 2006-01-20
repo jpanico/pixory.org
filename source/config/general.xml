@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: general.xml,v 1.3 2004/11/28 23:33:49 jpanico Exp $
+ $Id: general.xml,v 1.4 2005/02/05 02:29:42 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -47,8 +47,13 @@
 		<include name="*.jar"/>
 		<include name="*.zip"/>
 		<!-- xerces is only used by the castor SourceGenerator -->
-		<exclude name="xercesImpl-2.4.jar"/>		
+		<exclude name="xercesImpl-2.4.jar"/>
+		<!-- xalan is only used by the doc generation when using Java 1.5 -->		
+		<exclude name="xalan-2.7.0.jar"/>
+		<exclude name="serializer-2.7.0.jar"/>
+		
 		<exclude name="junit*.jar"/>
+		
 	</fileset>
 	
 	<path id="external.classpath">
@@ -68,6 +73,14 @@
 		<pathelement location="${test.dir}"/>
 		<path refid="external.classpath"/>
 		<pathelement location="${lib.dir}/junit*.jar"/>
+	</path>
+	
+	<path id="docgen.classpath">
+		<pathelement location="${doc.dir}"/>
+		<!-- I'll add all libs. Not strictly necessary, but does not hurt -->
+        <path refid="external.classpath"/>
+        <pathelement location="${lib.dir}/xalan-2.7.0.jar"/>
+        <pathelement location="${lib.dir}/serializer-2.7.0.jar"/>
 	</path>
 	
 	<patternset id="tapestry.resources">
