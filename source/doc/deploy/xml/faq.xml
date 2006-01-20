@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- $Id: faq.xml,v 1.2 2005/01/23 01:48:05 jpanico Exp $
+ $Id: faq.xml,v 1.3 2005/02/05 02:29:59 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -146,9 +146,9 @@
             <answer>
                 <html>
                     <ul style="text-indent: 1em; margin-top: 0em;">
-                            <li>	Java 1.4+ runtime (JRE) installed on your system (Windows/linux)
+                            <li>	Java 1.4+ or 1.5+ runtime (JRE) installed on your system (Windows/linux)
                             </li>
-                             <li>	Java 1.4.2+ runtime (JRE) installed on your system (OS X)
+                             <li>	Java 1.4.2+ or 1.5 runtime (JRE) installed on your system (OS X)
                             </li>
                             <li>	64MB RAM (Windows)
                             </li>
@@ -171,7 +171,7 @@
 					Will Pixory run on the Java 1.5 platform?
 			  </question>
 			  <answer>
-					No. Pixory is known to <strong>not work</strong> on the JRE 1.5.
+					Yes since version 0.5.5 it does.
 			  </answer>
 		</qandaentry> 
       <qandaentry >
@@ -179,7 +179,7 @@
                 Which operating systems will Pixory run on?
             </question>
             <answer>
-            	<strong>In theory</strong> Pixory should run on any Java 1.4 runtime (JRE). However,
+            	<strong>In theory</strong> Pixory should run on any Java 1.4 or 1.5 runtime (JRE). However,
             	Pixory has been tested thoroughly only on Windows 2000, Windows XP, OS X.3 (panther), 
             	and most major Linux distros that are built on a 2.4+ Linux kernel. There are reports
             	of people successfully running on Solaris. Pixory is known to <strong>not</strong>
@@ -265,6 +265,40 @@
             <answer>
                 Pixory has been tested in many Jetty, Tomcat, JBoss and Resin distributions.
 					It should work in <emphasize>any</emphasize> Servlet standard app server.
+            </answer>
+       </qandaentry> 
+       <qandaentry>
+            <question>
+                Can I deploy more instances of Pixory in one "App Server" 
+            </question>
+            <answer>
+                Yes you can. However it needs some magic since this needs to be configured outside
+                of Pixory. You can do this by manipulating the web.xml for a 2nd or 3rd instance.
+                It can be found under your webapps
+                folder. From there go to the folder /pixory/WEB-INF. This contains the web.xml. Add the
+                following entries:
+                <ul style="text-indent: 1em; margin-top: 0em;">
+                    <li>	The &ltservlet-mapping&gt &lturl-pattern&gt. Since you want to have a different URL for 
+                            your next Pixory instance.
+                     </li>
+                    <li>    An line containing the pixory_home. As follows:
+                           &ltinit-param&gt&ltparam-name&gtpixory_home This should contain the location where
+                           you want all the logging and database related stuff to be stored.
+                    </li>
+                    <li>   An line containing the user_instance. As follows:
+                           &ltinit-param&gt&ltparam-name&gtuser_instance. This should contain some unique key.
+                           This key is used to identify which pixory_home to use.
+                    </li>
+                 </ul   
+                           
+		<init-param>
+			<param-name>user_instance</param-name>
+			<param-value>job</param-value>
+		</init-param>
+                    
+                    </li>
+                </ul>
+                Depending on your "App Server" you probably need to restart your webapplication or server.
             </answer>
        </qandaentry> 
        <qandaentry>
