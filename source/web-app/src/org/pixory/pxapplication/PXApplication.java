@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.5 2005/01/14 21:49:48 jpanico Exp $
+// $Id: PXApplication.java,v 1.6 2005/02/05 02:29:41 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -40,6 +40,7 @@ import org.apache.tapestry.multipart.DefaultMultipartDecoder;
 import org.pixory.pxfoundation.PXFilePath;
 import org.pixory.pxfoundation.PXJob;
 import org.pixory.pxfoundation.PXLogConfiguration;
+import org.pixory.pxfoundation.PXPathUtility;
 import org.pixory.pxfoundation.SZNotification;
 
 import org.pixory.pxnet.PXServletUtility;
@@ -68,6 +69,12 @@ public class PXApplication extends PXApplicationServlet implements
 
 	private static final String NOTIFICATION_NAME_SHUTDOWN = "shutdown";
 	private static final String NOTIFICATION_NAME_STOP_ACCEPTING = "stop-accepting";
+	
+	//datalocation is the Servlet config paramater
+	private static final String PIXORY_HOME = "pixory_home";
+	
+	//instance is the Servlet config parameter
+	private static final String USER_INSTANCE = "user_instance";
 
 	private PXApplicationConfiguration _configuration;
 	private PXFtpServer _ftpServer;
@@ -97,19 +104,38 @@ public class PXApplication extends PXApplicationServlet implements
 	 */
 	public void init(ServletConfig config_) throws ServletException
 	{
-		PXLogConfiguration.configure();
+
 		Context.init(config_);
-		
-		LOG.info(Context.getDescription());
-		
+
 		PXObjectStore anObjectStore = null;
 
 		try
 		{
 			super.init( config_);
-
+	        //	fetch Pixory home. For databse and logging.
+			String dataloc = getInitParameter(PIXORY_HOME);
+			PXLogConfiguration.configure(dataloc);
+			LOG.info(Context.getDescription());
 			PXApplicationConfiguration aConfiguration = this.getConfiguration();
+			
+			// fetch the instance under which some settings are stored in the Preferences.
+			String instance = getInitParameter(USER_INSTANCE);
+			if (instance!=null && !instance.equals(""))
+			{	
+			   aConfiguration.setUserInstance(instance);
+			} 
+			
+			String aPath = dataloc + File.separator	+ "data" + File.separator + "pixory";
 
+		    String databasePath = PXPathUtility.pathByNormalizingSeparators(aPath);
+		    
+			
+			if (dataloc!=null && !dataloc.equals(""))
+			{	
+			   aConfiguration.setDatabasePath(databasePath);
+			}   
+			
+			
 			anObjectStore = PXObjectStore.getInstance();
 			anObjectStore.setup( aConfiguration.getDatabasePath());
 

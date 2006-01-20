@@ -1,4 +1,4 @@
-// $Id: PXApplicationConfiguration.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+// $Id: PXApplicationConfiguration.java,v 1.2 2005/02/05 02:29:41 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -91,6 +91,7 @@ public class PXApplicationConfiguration extends Object implements
 
 	private static final String USER_HOME_KEY = "user.home";
 	private static final String DEFAULT_DATABASE_PATH_SUFFIX = ".pixory/data/pixory";
+	
 
 	/**
 	 * PXConfiguration key
@@ -154,6 +155,12 @@ public class PXApplicationConfiguration extends Object implements
 	private File _tempUploadDirectory;
 	private Boolean _isStandalone;
 	private PXFilePath _imageRoot;
+	
+	/** 'user'for this application under which the preference settings are store
+	 *   this value is the same during lifetime of the application. 
+	 */
+	private String _userInstance = null;  
+	
 
 	private PXApplicationConfiguration()
 	{
@@ -193,7 +200,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		int aPort = PXConfiguration.getInt(
 			CONFIGURED_SERVLET_PORT_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_SERVLET_PORT);
 		return new Integer( aPort);
@@ -210,14 +217,14 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putInt(
 				CONFIGURED_SERVLET_PORT_KEY,
 				port.intValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
 			PXConfiguration.remove(
 				CONFIGURED_SERVLET_PORT_KEY,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 	}
@@ -242,7 +249,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		int aPort = PXConfiguration.getInt(
 			FTP_PORT_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_FTP_PORT);
 
@@ -260,12 +267,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putInt(
 				FTP_PORT_KEY,
 				port.intValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( FTP_PORT_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( FTP_PORT_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -273,7 +280,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		return PXConfiguration.getString(
 			SMTP_HOST_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			null);
 	}
@@ -285,12 +292,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putString(
 				SMTP_HOST_KEY,
 				smtpHost,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( SMTP_HOST_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( SMTP_HOST_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -301,7 +308,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		boolean auth = PXConfiguration.getBoolean(
 			SMTP_AUTH_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_SMTP_AUTH);
 		return new Boolean( auth);
@@ -314,12 +321,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putBoolean(
 				SMTP_AUTH_KEY,
 				auth.booleanValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( SMTP_AUTH_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( SMTP_AUTH_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -327,7 +334,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		return PXConfiguration.getString(
 			SMTP_AUTH_USERNAME_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			null);
 	}
@@ -339,14 +346,14 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putString(
 				SMTP_AUTH_USERNAME_KEY,
 				smtpAuthUsername,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
 			PXConfiguration.remove(
 				SMTP_AUTH_USERNAME_KEY,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 	}
@@ -355,7 +362,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		return PXConfiguration.getString(
 			SMTP_AUTH_PASSWORD_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			null);
 	}
@@ -367,14 +374,14 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putString(
 				SMTP_AUTH_PASSWORD_KEY,
 				smtpAuthPassword,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
 			PXConfiguration.remove(
 				SMTP_AUTH_PASSWORD_KEY,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 	}
@@ -383,7 +390,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		return PXConfiguration.getString(
 			WAN_HOSTNAME_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			null);
 	}
@@ -395,12 +402,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putString(
 				WAN_HOSTNAME_KEY,
 				wanHostname,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( WAN_HOSTNAME_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( WAN_HOSTNAME_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -408,7 +415,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		boolean mask = PXConfiguration.getBoolean(
 			MASK_WAN_PORT_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_MASK_WAN_PORT);
 		return new Boolean( mask);
@@ -421,12 +428,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putBoolean(
 				MASK_WAN_PORT_KEY,
 				mask.booleanValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( MASK_WAN_PORT_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( MASK_WAN_PORT_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -447,7 +454,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		boolean enable = PXConfiguration.getBoolean(
 			ENABLE_BACKGROUND_THUMBNAILING_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_ENABLE_BACKGROUND_THUMBNAILING);
 		return new Boolean( enable);
@@ -460,14 +467,14 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putBoolean(
 				ENABLE_BACKGROUND_THUMBNAILING_KEY,
 				enable.booleanValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
 			PXConfiguration.remove(
 				ENABLE_BACKGROUND_THUMBNAILING_KEY,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 	}
@@ -476,7 +483,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		boolean allow = PXConfiguration.getBoolean(
 			ALLOW_COMPOSER_WAN_LOGIN_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			DEFAULT_ALLOW_COMPOSER_WAN_LOGIN);
 		return new Boolean( allow);
@@ -489,14 +496,14 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putBoolean(
 				ALLOW_COMPOSER_WAN_LOGIN_KEY,
 				allowComposerWanLogin.booleanValue(),
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
 			PXConfiguration.remove(
 				ALLOW_COMPOSER_WAN_LOGIN_KEY,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 	}
@@ -505,7 +512,7 @@ public class PXApplicationConfiguration extends Object implements
 	{
 		return PXConfiguration.getString(
 			DATABASE_PATH_KEY,
-			null,
+			getUserInstance(),
 			CONFIGURATION_DOMAIN,
 			getDefaultDatabasePath());
 	}
@@ -517,12 +524,12 @@ public class PXApplicationConfiguration extends Object implements
 			PXConfiguration.putString(
 				DATABASE_PATH_KEY,
 				databasePath,
-				null,
+				getUserInstance(),
 				CONFIGURATION_DOMAIN);
 		}
 		else
 		{
-			PXConfiguration.remove( DATABASE_PATH_KEY, null, CONFIGURATION_DOMAIN);
+			PXConfiguration.remove( DATABASE_PATH_KEY, getUserInstance(), CONFIGURATION_DOMAIN);
 		}
 	}
 
@@ -720,6 +727,14 @@ public class PXApplicationConfiguration extends Object implements
 
 			_imageRoot = null;
 		}
+	}
+
+	public String getUserInstance() {
+		return _userInstance;
+	}
+
+	public void setUserInstance(String instance) {
+		_userInstance = instance;
 	}
 
 }
