@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: build.xml,v 1.1 2004/11/23 03:47:14 jpanico Exp $
+ $Id: build.xml,v 1.2 2005/02/05 02:30:03 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -30,7 +30,9 @@
 	
 	<target name="compile" depends="init">
 	
-		<javac 
+		<javac
+			target="1.4"
+			source="1.4"
 			srcdir="${src.dir}" 
 			destdir="${common.build.dir}" 
 			debug="on" 
@@ -55,7 +57,9 @@
 	
 	<target name="compile-tests" depends="init-tests">
 		
-		<javac 
+		<javac
+			target="1.4"
+			source="1.4"
 			srcdir="${src.dir}" 
 			destdir="${test.dir}" 
 			debug="on" 
