@@ -277,27 +277,21 @@
                 It can be found under your webapps
                 folder. From there go to the folder /pixory/WEB-INF. This contains the web.xml. Add the
                 following entries:
+                <html>
                 <ul style="text-indent: 1em; margin-top: 0em;">
-                    <li>	The &ltservlet-mapping&gt &lturl-pattern&gt. Since you want to have a different URL for 
+                    <li>	The &lt;servlet-mapping&gt; &lt;url-pattern&gt;. Since you want to have a different URL for 
                             your next Pixory instance.
                      </li>
                     <li>    An line containing the pixory_home. As follows:
-                           &ltinit-param&gt&ltparam-name&gtpixory_home This should contain the location where
+                           &lt;init-param&gt;&lt;param-name&gt;pixory_home This should contain the location where
                            you want all the logging and database related stuff to be stored.
                     </li>
                     <li>   An line containing the user_instance. As follows:
-                           &ltinit-param&gt&ltparam-name&gtuser_instance. This should contain some unique key.
+                           &lt;init-param&gt;&lt;param-name&gt;user_instance. This should contain some unique key.
                            This key is used to identify which pixory_home to use.
                     </li>
-                 </ul   
-                           
-		<init-param>
-			<param-name>user_instance</param-name>
-			<param-value>job</param-value>
-		</init-param>
-                    
-                    </li>
                 </ul>
+                </html>
                 Depending on your "App Server" you probably need to restart your webapplication or server.
             </answer>
        </qandaentry> 
