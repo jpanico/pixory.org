@@ -23,24 +23,34 @@ import org.pixory.pxfoundation.PXObjectUtility;
  * the specified and detected character encodings being different. N.B. more
  * pain. This unmarshaller relies on the sax1 Parser interface instead of the
  * new XMLReader. It will use an XMLReaderAdapter to adapt an XMLReader to the
- * Parser Interface. That guy, in turn, needs to know the "org.xml.sax.driver"
- * Property. Unless that Property is otherwise specified we assume jre 1.4 which
- * provides the apache crimson parser
+ * Parser Interface.
  */
 public class PXUnmarshaller extends Unmarshaller implements ErrorHandler
 {
 	private static final Log LOG = LogFactory.getLog( PXUnmarshaller.class);
 
-	private static final String SAX_DRIVER_KEY = "org.xml.sax.driver";
-	private static final String SAX_DRIVER_VALUE = "org.apache.crimson.parser.XMLReaderImpl";
 
-	static
-	{
-		if (System.getProperty( SAX_DRIVER_KEY) == null)
-		{
-			System.setProperty( SAX_DRIVER_KEY, SAX_DRIVER_VALUE);
-		}
-	}
+	
+	/**
+	 * This method tries to locate a Parser. It tries all the parsers defined
+	 * in @see parsers 
+	 * @return org.xml.Sax.Parser
+	 */
+	  private static Parser createParser() 
+      {
+              Parser createParser = null;
+              
+              try
+              {
+                      createParser = new XMLReaderAdapter();
+              }
+              catch(Exception e)
+              {
+                      LOG.warn(null, e);
+              }
+              return createParser;
+      }
+
 
 	public PXUnmarshaller(Class c)
 	{
@@ -53,8 +63,7 @@ public class PXUnmarshaller extends Unmarshaller implements ErrorHandler
 	public Object unmarshal(InputSource source) throws MarshalException,
 		ValidationException
 	{
-		//        Parser parser = _config.getParser();
-		Parser parser = this.getParser();
+		Parser parser = this.createParser();
 
 		if (parser == null)
 			throw new MarshalException( "unable to create parser");
@@ -106,21 +115,6 @@ public class PXUnmarshaller extends Unmarshaller implements ErrorHandler
 
 		return handler.getObject();
 	} //-- unmarshal(InputSource)
-
-	private Parser getParser()
-	{
-		Parser getParser = null;
-
-		try
-		{
-			return new XMLReaderAdapter();
-		}
-		catch (SAXException e)
-		{
-			LOG.warn( null, e);
-		}
-		return getParser;
-	}
 
 	//------------------------------------/
 	//- org.xml.sax.ErrorHandler methods -/
