@@ -1,4 +1,4 @@
-// $Id: PXLogConfiguration.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXLogConfiguration.java,v 1.2 2005/02/05 02:29:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -143,14 +143,26 @@ public class PXLogConfiguration extends Object
 	 * this method has no effect if it has already been configured (without subsequent
 	 * unconfigure).
 	 */
-	public static void configure()
+	public static void configure(String pixoryHome)
 	{
 		if (!_isConfigured)
 		{
+			String configurationPath = null;
 			try
 			{
-				String configurationPath = configurationFilePath();
-
+				if ((pixoryHome != null) || (!pixoryHome.equals("")))
+				{
+					configurationPath = PXPathUtility.pathByAppendingPathComponent(
+							pixoryHome,
+							CONFIGURATION_DIR_NAME);
+					configurationPath = PXPathUtility.pathByAppendingPathComponent(
+							configurationPath,
+							CONFIGURATION_FILE_NAME);
+				}
+				else
+				{
+				   configurationPath = configurationFilePath();
+				}
 				if (configurationPath != null)
 				{
 					logInternal(
@@ -178,6 +190,11 @@ public class PXLogConfiguration extends Object
 		}
 	}
 
+	public static void configure()
+	{
+		configure(null);
+	}
+	
 	/**
 	 * log messages about the LogConfiguration process; they're sent to
 	 * System.out
