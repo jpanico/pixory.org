@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: build.xml,v 1.1 2004/11/23 04:26:54 jpanico Exp $
+ $Id: build.xml,v 1.2 2005/02/05 02:30:04 jpanico Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -29,6 +29,12 @@
 	<property name="root.dir" location="."/>
 	<import file="${root.dir}/config/general.xml"/>
 
+	<target name="info">
+		<echo message="You are using Java version ${java.version}"/>
+		<echo message="You are using home folder ${user.home}"/>
+		<echo message="You are using boot classpath ${sun.boot.class.path}"/>
+	</target>
+	
 	<target name="build">
 		<ant dir="${web-app.dir}" target="compile" inheritAll="false"/>
 		<ant dir="${doc.dir}" target="build" inheritAll="false"/>
