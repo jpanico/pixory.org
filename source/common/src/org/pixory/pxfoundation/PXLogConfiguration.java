@@ -1,4 +1,4 @@
-// $Id: PXLogConfiguration.java,v 1.2 2005/02/05 02:29:36 jpanico Exp $
+// $Id: PXLogConfiguration.java,v 1.3 2006/01/20 10:26:55 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -150,7 +150,7 @@ public class PXLogConfiguration extends Object
 			String configurationPath = null;
 			try
 			{
-				if ((pixoryHome != null) || (!pixoryHome.equals("")))
+				if ((pixoryHome == null) || (!pixoryHome.equals("")))
 				{
 					configurationPath = PXPathUtility.pathByAppendingPathComponent(
 							pixoryHome,

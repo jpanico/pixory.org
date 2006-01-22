@@ -37,7 +37,7 @@ public class PXImageReaderUtilityTestCase extends TestCase
 	private static final Log LOG = LogFactory.getLog( PXImageReaderUtilityTestCase.class);
 
 	private static final String TEST_DATA_DIRECTORY_NAME = "test.data";
-	private static final String TEST_IMAGE_NAME = "test.JPG";
+	private static final String TEST_IMAGE_NAME = "test.jpg";
 
 	private static File _testDataDirectory;
 
