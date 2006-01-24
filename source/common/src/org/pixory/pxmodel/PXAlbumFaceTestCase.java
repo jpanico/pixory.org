@@ -1,4 +1,4 @@
-// $Id: PXAlbumFaceTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXAlbumFaceTestCase.java,v 1.3 2006/01/19 16:42:13 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -366,7 +366,9 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		assertEquals( anAlbum.getCreationDate(), anAlbum.getLastUpdateDate());
 
 		Date aCreateDate = anAlbum.getCreationDate();
-
+		 // have to do a sleep otherwise, with these fast computers the time stays the same.
+		Thread.sleep(1000);
+		
 		aTransaction = aSession.beginTransaction();
 
 		anAlbum.setName( "testTimestamps.update");
@@ -392,7 +394,7 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		assertEquals( "testTimestamps.update", anAlbum.getName());
 
 		assertEquals( aCreateDate, anAlbum.getCreationDate());
-		assertTrue( !aCreateDate.equals( anAlbum.getLastUpdateDate()));
+		assertTrue(!aCreateDate.equals( anAlbum.getLastUpdateDate()));
 		assertTrue( PXDateUtility.equalsWithinMinute(
 			anAlbum.getCreationDate(),
 			anAlbum.getLastUpdateDate()));
@@ -429,9 +431,10 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		aSession.save( anAlbum);
 
 		aTransaction.commit();
-
+		
+		Thread.sleep(100);  
 		Date aCutoffDate = new Date();
-		Thread.sleep( 100);
+		
 
 		aTransaction = aSession.beginTransaction();
 
@@ -442,6 +445,7 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		anAlbum.setName( "testRemoveFacesBefore.after.0");
 
 		aSession.save( anAlbum);
+
 
 		anAlbum = new PXAlbumFace(
 			PXUUIDHexGenerator.getDefaultGenerator().generate());
