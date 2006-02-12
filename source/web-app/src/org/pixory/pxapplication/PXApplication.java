@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.6 2005/02/05 02:29:41 jpanico Exp $
+// $Id: PXApplication.java,v 1.7 2006/01/20 10:53:20 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -112,7 +112,7 @@ public class PXApplication extends PXApplicationServlet implements
 		try
 		{
 			super.init( config_);
-	        //	fetch Pixory home. For databse and logging.
+	        //	fetch Pixory home. For database and logging.
 			String dataloc = getInitParameter(PIXORY_HOME);
 			PXLogConfiguration.configure(dataloc);
 			LOG.info(Context.getDescription());

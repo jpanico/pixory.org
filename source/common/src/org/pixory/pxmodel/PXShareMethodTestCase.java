@@ -1,4 +1,4 @@
-// $Id: PXShareMethodTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXShareMethodTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -21,11 +21,11 @@ package org.pixory.pxmodel;
 import java.util.List;
 
 import junit.framework.TestCase;
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Hibernate;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.expression.Expression;
+import org.hibernate.Criteria;
+import org.hibernate.Hibernate;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -136,11 +136,9 @@ public class PXShareMethodTestCase extends TestCase
 
 		aSession = anObjectStore.getThreadSession();
 
-		someAlbums = aSession.find(
-			"from org.pixory.pxmodel.PXAlbumFace as album where album.shareMethod = ?",
-			PXShareMethod.PUBLIC,
-			Hibernate.entity( PXShareMethod.class));
-
+		String findQuery = "from org.pixory.pxmodel.PXAlbumFace as album where album.shareMethod = :shareMethod";
+		someAlbums = aSession.createQuery(findQuery).setEntity("shareMethod",PXShareMethod.PUBLIC).list();
+			
 		assertNotNull( someAlbums);
 		assertEquals( 1, someAlbums.size());
 

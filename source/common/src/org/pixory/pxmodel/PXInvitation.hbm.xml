@@ -1,11 +1,13 @@
 <?xml version="1.0"?>
 <!DOCTYPE hibernate-mapping PUBLIC
         "-//Hibernate/Hibernate Mapping DTD//EN"
-        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
 
-	<class name="org.pixory.pxmodel.PXInvitation" table="PX_INVITATION">
+	<class name="org.pixory.pxmodel.PXInvitation" 
+	       table="PX_INVITATION"
+	       proxy="org.pixory.pxmodel.PXInvitation">
       
 		<id column="id" name="id" type="string" unsaved-value="null">
 			<generator class="uuid.hex"/>

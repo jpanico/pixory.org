@@ -1,4 +1,4 @@
-// $Id: PXShare.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXShare.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -20,9 +20,10 @@ package org.pixory.pxmodel;
 import java.util.Date;
 import java.util.List;
 
-import net.sf.hibernate.Hibernate;
-import net.sf.hibernate.Session;
+import org.hibernate.Session;
 
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -95,10 +96,9 @@ public class PXShare extends PXPersistentObject
 
 			if (aSession != null)
 			{
-				getEffective = aSession.find(
-					"from share in class org.pixory.pxmodel.PXShare where share.album.shareMethod = ?",
-					PXShareMethod.LIST,
-					Hibernate.entity( PXShareMethod.class));
+				String  findQuery = "from org.pixory.pxmodel.PXShare as share where share.album.shareMethod = :shareMethod";
+				 
+				getEffective = aSession.createQuery(findQuery).setEntity("shareMethod", PXShareMethod.LIST).list();
 			}
 		}
 		catch (Exception e)
@@ -108,4 +108,31 @@ public class PXShare extends PXPersistentObject
 
 		return getEffective;
 	}
+	
+	/**
+	 * Equals and hashcode. We cannot use the ID, since this
+	 * is filled when persisted, which is not working when building more shares at the
+	 * same time before persisting. 
+	 * We try to define a business key equality here. 
+	 * 
+	 */
+	private String buskeyeq(){
+		return this.getAlbum().getName() + this.getSharee().getName() + this.getSharer().getName();
+	}
+	
+	
+	public boolean equals(Object other)
+	{
+	    if ( !(other instanceof PXShare) ) return false;
+	        PXShare castOther = (PXShare) other;
+	        return new EqualsBuilder()
+	            .append(this.buskeyeq(), castOther.buskeyeq())
+	            .isEquals();
+	    }
+
+	    public int hashCode() {
+	        return new HashCodeBuilder()
+	            .append(this.buskeyeq())
+	            .toHashCode();
+	    }
 }

@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreVersion2.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXObjectStoreVersion2.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -21,9 +21,9 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-import net.sf.hibernate.HibernateException;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -98,7 +98,8 @@ public class PXObjectStoreVersion2 extends PXObjectStoreVersion
 	{
 		Session aSession = objectStore.createSession();
 
-		List someAlbums = aSession.find( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String findQuery = "from org.pixory.pxmodel.PXAlbumFace as album";
+		List someAlbums = aSession.createQuery(findQuery).list();
 
 		if ((someAlbums != null) && (someAlbums.size() > 0))
 		{

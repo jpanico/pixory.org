@@ -1,13 +1,15 @@
 <?xml version="1.0"?>
 <!DOCTYPE hibernate-mapping PUBLIC
         "-//Hibernate/Hibernate Mapping DTD//EN"
-        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
 
-	<class name="org.pixory.pxmodel.PXAlbumFace" table="ALBUM_FACE">
+	<class name="org.pixory.pxmodel.PXAlbumFace" 
+	       table="ALBUM_FACE"
+	       proxy="org.pixory.pxmodel.PXAlbumFace">
       
-		<id column="id" name="id" type="string" unsaved-value="null">
+		<id column="id" name="id" type="java.lang.String" unsaved-value="null">
 			<generator class="assigned"/>
 		</id>
 
@@ -23,7 +25,10 @@
 		<property name="creationDate" type="timestamp"/>
 		<property name="lastUpdateDate" type="timestamp"/>
 
-		<many-to-one name="shareMethod" column="share_method_id" />
+		<many-to-one name="shareMethod" 
+		             class="org.pixory.pxmodel.PXShareMethod"
+		             column="share_method_id"
+		             cascade="none" />
    
 		<set name="invitations" cascade="all" lazy="true">
 			<key column="album_id" />

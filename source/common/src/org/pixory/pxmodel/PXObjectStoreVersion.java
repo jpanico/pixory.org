@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreVersion.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXObjectStoreVersion.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -26,13 +26,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import net.sf.hibernate.HibernateException;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.cfg.Configuration;
-import net.sf.hibernate.dialect.Dialect;
-import net.sf.hibernate.dialect.HSQLDialect;
-import net.sf.hibernate.tool.hbm2ddl.DatabaseMetadata;
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.dialect.Dialect;
+import org.hibernate.dialect.HSQLDialect;
+import org.hibernate.tool.hbm2ddl.DatabaseMetadata;
 
 import org.apache.commons.lang.ArrayUtils;
 import org.apache.commons.lang.StringUtils;
@@ -46,7 +46,7 @@ import org.pixory.pxfoundation.PXStringUtility;
 
 /**
  * This class is designed to help ease the "evolution" of the Hibernate model
- * and accompanying hsqldb schmea that underlie the ObjectStore. Each instance
+ * and accompanying hsqldb schema that underlie the ObjectStore. Each instance
  * (version number) knows how to generate DDL/DML to bring the schema
  * "up-to-date" from the previous instance.
  * 
@@ -302,7 +302,7 @@ class PXObjectStoreVersion extends Object
 	 * @return the version number of the schema in the supplied store. -1
 	 *         indicates that there is no existing schema (no db), so you are
 	 *         starting from scratch. 0 indicates that the schema predates this
-	 *         schema tracking technique (there is no schmea tracking) table.
+	 *         schema tracking technique (there is no schema tracking) table.
 	 *         Otherwise, the value comes from the schema tracking column of
 	 *         PX_SYSTEM. N.B. can't use Hibernate mapped classes to get this
 	 *         value, since this method should work even if called before
@@ -353,7 +353,8 @@ class PXObjectStoreVersion extends Object
 				{
 					aSession = store.createSession();
 
-					List someSystems = aSession.find( "from system in class org.pixory.pxmodel.PXSystem");
+					String findSystemsQuery = "from org.pixory.pxmodel.PXSystem as system";
+					List someSystems = aSession.createQuery(findSystemsQuery).list();
 
 					if ((someSystems != null) && (someSystems.size() > 0))
 					{

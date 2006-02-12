@@ -1,4 +1,4 @@
-// $Id: GroupInfoEditor.java,v 1.5 2005/01/18 22:34:39 jpanico Exp $
+// $Id: GroupInfoEditor.java,v 1.6 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,8 +23,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.logging.Log;

@@ -1,11 +1,13 @@
 <?xml version="1.0"?>
 <!DOCTYPE hibernate-mapping PUBLIC
         "-//Hibernate/Hibernate Mapping DTD//EN"
-        "http://hibernate.sourceforge.net/hibernate-mapping-2.0.dtd">
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
 
 <hibernate-mapping>
 
-  <class name="org.pixory.pxmodel.PXShareMethod" table="PX_SHARE_METHOD">
+  <class name="org.pixory.pxmodel.PXShareMethod"
+         table="PX_SHARE_METHOD"
+         proxy="org.pixory.pxmodel.PXShareMethod">
       
     <id column="id" name="id" type="string" unsaved-value="null">
       <generator class="assigned"/>
@@ -13,7 +15,7 @@
 
     <property name="name" type="string" not-null="true"/>
 	<property name="description" type="string"/>
-
+	
   </class>  
 
 </hibernate-mapping>

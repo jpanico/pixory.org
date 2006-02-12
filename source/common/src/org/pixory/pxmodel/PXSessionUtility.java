@@ -1,4 +1,4 @@
-// $Id: PXSessionUtility.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXSessionUtility.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -24,9 +24,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.HibernateException;
-import net.sf.hibernate.ObjectNotFoundException;
-import net.sf.hibernate.Session;
+import org.hibernate.HibernateException;
+import org.hibernate.ObjectNotFoundException;
+import org.hibernate.Query;
+import org.hibernate.Session;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -45,6 +46,9 @@ public class PXSessionUtility extends Object
 	/**
 	 * the hibernate method throws an exception if a row doesn't exist for the
 	 * id. Here we trap them and just return null
+	 * From Pixory 0.5.3 to 0.5.4 the session.load is refactored to a session.get
+	 * Reason that pre 0.5.4 catched the exception when loading failed and 
+	 * returned a null. This is the default behaviour of get().
 	 */
 	public static Object tryLoad(Session session, Class clazz, Serializable id)
 		throws SQLException, HibernateException
@@ -53,14 +57,7 @@ public class PXSessionUtility extends Object
 
 		if (session != null)
 		{
-			try
-			{
-				tryLoad = session.load( clazz, id);
-			}
-			catch (ObjectNotFoundException anException)
-			{
-				LOG.debug( anException.getMessage());
-			}
+			tryLoad = session.get(clazz,id);
 		}
 		return tryLoad;
 	}
@@ -77,10 +74,12 @@ public class PXSessionUtility extends Object
 		{
 			String aClassName = clazz.getName();
 			String aSetString = getSetString( ids);
+			// I can't get the in clause to work
+			//with named parameters. Some Hibernate funkyness. RP
 			String aQueryString = "from " + aClassName
-				+ " object where object.id in " + aSetString;
-
-			getObjectsForIds = session.find( aQueryString);
+				+ " subject where subject.id in " + aSetString; 
+			Query q = session.createQuery(aQueryString);
+			getObjectsForIds = q.list();
 		}
 		return getObjectsForIds;
 	}

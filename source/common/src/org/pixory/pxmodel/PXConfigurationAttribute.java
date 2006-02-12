@@ -1,4 +1,4 @@
-// $Id: PXConfigurationAttribute.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXConfigurationAttribute.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -16,6 +16,10 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 package org.pixory.pxmodel;
+
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
+
 
 /**
  * each instance describes a per UserAccount possible configuration parameter
@@ -95,5 +99,24 @@ public class PXConfigurationAttribute extends PXPersistentObject
 	{
 		_attributeType = attributeType;
 	}
+	
+	/**
+	 * Equals method compares not on object identity, but on equality of id
+	 */
+	
+	public boolean equals(Object other)
+	{
+	    if ( !(other instanceof PXConfigurationAttribute) ) return false;
+	    PXConfigurationAttribute castOther = (PXConfigurationAttribute) other;
+	        return new EqualsBuilder()
+	            .append(this.getName(), castOther.getName())
+	            .isEquals();
+	    }
+
+	    public int hashCode() {
+	        return new HashCodeBuilder()
+	            .append(getName())
+	            .toHashCode();
+	    }
 
 }

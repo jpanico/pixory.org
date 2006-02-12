@@ -1,4 +1,4 @@
-// $Id: PXShareMethod.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXShareMethod.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -16,6 +16,9 @@
 // along with this program; if not, write to the Free Software
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.
 package org.pixory.pxmodel;
+
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
 
 public class PXShareMethod extends PXPersistentObject
 {
@@ -116,4 +119,23 @@ public class PXShareMethod extends PXPersistentObject
 		}
 		return fromString;
 	}
+	/**
+	 * Equals method compares not on object identity, but on equality of business key
+	 * Which is the name in this case.
+	 */
+	
+	public boolean equals(Object other)
+	{
+	    if ( !(other instanceof PXShareMethod) ) return false;
+	        PXShareMethod castOther = (PXShareMethod) other;
+	        return new EqualsBuilder()
+	            .append(getName() + getIsDeleted(), castOther.getName() + castOther.getIsDeleted())
+	            .isEquals();
+	    }
+
+	    public int hashCode() {
+	        return new HashCodeBuilder()
+	            .append(getName() + getIsDeleted())
+	            .toHashCode();
+	    }
 }

@@ -1,4 +1,4 @@
-// $Id: PXUserAccountTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXUserAccountTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,10 +23,10 @@ import java.util.Iterator;
 import java.util.List;
 
 import junit.framework.TestCase;
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.expression.Expression;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -68,7 +68,8 @@ public class PXUserAccountTestCase extends TestCase
 		// make sure we start with empty ConfigurationValueTable, so
 		// we can check counts
 		Transaction aTransaction = aSession.beginTransaction();
-		aSession.delete( "from configurationValue in class org.pixory.pxmodel.PXConfigurationValue");
+		String deleteQuery = "delete from org.pixory.pxmodel.PXConfigurationValue as configurationValue";
+		aSession.createQuery(deleteQuery).executeUpdate();
 		aTransaction.commit();
 
 		PXUserAccount anAccount = new PXUserAccount( "march", "hare");
@@ -149,7 +150,8 @@ public class PXUserAccountTestCase extends TestCase
 
 		// make sure we start with empty UserAccount table
 		Transaction aTransaction = aSession.beginTransaction();
-		aSession.delete( "from userAccount in class org.pixory.pxmodel.PXUserAccount");
+		String deleteQuery = "delete from org.pixory.pxmodel.PXUserAccount as userAccount";
+		aSession.createQuery(deleteQuery).executeUpdate();
 		aTransaction.commit();
 
 		PXUserAccount anAccount = null;
@@ -205,7 +207,9 @@ public class PXUserAccountTestCase extends TestCase
 
 		// make sure we start with empty UserAccount table
 		Transaction aTransaction = aSession.beginTransaction();
-		aSession.delete( "from userAccount in class org.pixory.pxmodel.PXUserAccount");
+		
+		String deleteQuery = "delete from org.pixory.pxmodel.PXUserAccount as userAccount";
+		aSession.createQuery(deleteQuery).executeUpdate();
 		aTransaction.commit();
 
 		assertNotNull( PXUserAccount.getAdminAccount());
@@ -249,7 +253,8 @@ public class PXUserAccountTestCase extends TestCase
 
 		// make sure we start with empty UserAccount table
 		aTransaction = aSession.beginTransaction();
-		aSession.delete( "from userAccount in class org.pixory.pxmodel.PXUserAccount");
+		
+		aSession.createQuery(deleteQuery).executeUpdate();
 		aTransaction.commit();
 
 		anAccount = PXUserAccount.getAdminAccount();

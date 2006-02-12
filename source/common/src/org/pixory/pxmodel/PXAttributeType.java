@@ -1,4 +1,4 @@
-// $Id: PXAttributeType.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXAttributeType.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -19,16 +19,14 @@ package org.pixory.pxmodel;
 
 import java.util.Date;
 
-import net.sf.hibernate.PersistentEnum;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 /**
- * A typesafe enum used to tell what type an Attribute may hold Attribute are
- * mono-typed This pattern is a Hibernate recognized value type
+ * A typesafe enum used to tell what type an Attribute may hold.
+ * 
  */
-public class PXAttributeType extends Object implements PersistentEnum
+public class PXAttributeType
 {
 	private static final Log LOG = LogFactory.getLog( PXAttributeType.class);
 

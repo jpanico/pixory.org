@@ -1,4 +1,4 @@
-// $Id: PXObjectStore.java,v 1.2 2004/12/17 21:12:29 jpanico Exp $
+// $Id: PXObjectStore.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -33,17 +33,18 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
 
-import net.sf.hibernate.CallbackException;
-import net.sf.hibernate.HibernateException;
-import net.sf.hibernate.Interceptor;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.SessionFactory;
-import net.sf.hibernate.cfg.Configuration;
-import net.sf.hibernate.cfg.Environment;
-import net.sf.hibernate.dialect.Dialect;
-import net.sf.hibernate.dialect.HSQLDialect;
-import net.sf.hibernate.type.Type;
-import net.sf.hibernate.util.JDBCExceptionReporter;
+import org.hibernate.CallbackException;
+import org.hibernate.EmptyInterceptor;
+import org.hibernate.HibernateException;
+import org.hibernate.Interceptor;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+import org.hibernate.cfg.Environment;
+import org.hibernate.dialect.Dialect;
+import org.hibernate.dialect.HSQLDialect;
+import org.hibernate.type.Type;
+import org.hibernate.util.JDBCExceptionReporter;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -53,7 +54,7 @@ import org.apache.commons.logging.LogFactory;
 // DB and we would expect first failure to occurr there. Unfortunately
 // it seems that Hibernate is trapping the failure when the DB is
 // already in use, so exceptions will not occurr until later.
-public class PXObjectStore extends Object implements Interceptor
+public class PXObjectStore extends EmptyInterceptor implements Interceptor
 {
 	private static final Log LOG = LogFactory.getLog( PXObjectStore.class);
 
@@ -65,8 +66,8 @@ public class PXObjectStore extends Object implements Interceptor
 	public static final String PASSWORD = "";
 	public static final String POOL_SIZE = "5";
 	public static final Dialect DIALECT = new HSQLDialect();
-	public static final String TRANSACTION_STRATEGY = "net.sf.hibernate.transaction.JDBCTransactionFactory";
-	public static final String CACHE_PROVIDER_CLASS = "net.sf.hibernate.cache.HashtableCacheProvider";
+	public static final String TRANSACTION_STRATEGY = "org.hibernate.transaction.JDBCTransactionFactory";
+	public static final String CACHE_PROVIDER_CLASS = "org.hibernate.cache.EhCacheProvider";
 
 	/**
 	 * the values here correspond to java.sql.DatabaseMetaData.getTableTypes()
@@ -101,6 +102,9 @@ public class PXObjectStore extends Object implements Interceptor
 			Environment.TRANSACTION_STRATEGY,
 			TRANSACTION_STRATEGY);
 		_storeProperties.put( Environment.CACHE_PROVIDER, CACHE_PROVIDER_CLASS);
+		
+		// Settng the batch size to zero makes debugging somewhat easier.
+		//_storeProperties.put(Environment.STATEMENT_BATCH_SIZE,"0");
 	}
 
 	/**
@@ -650,14 +654,6 @@ public class PXObjectStore extends Object implements Interceptor
 
 	public void postFlush(Iterator entities) throws CallbackException
 	{
-	}
-
-	/**
-	 * @return null selects the default behaviour
-	 */
-	public Boolean isUnsaved(Object entity)
-	{
-		return null;
 	}
 
 	/**

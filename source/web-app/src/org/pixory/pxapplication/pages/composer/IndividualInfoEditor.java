@@ -1,4 +1,4 @@
-// $Id: IndividualInfoEditor.java,v 1.3 2005/01/15 01:42:05 jpanico Exp $
+// $Id: IndividualInfoEditor.java,v 1.4 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,8 +18,8 @@
 
 package org.pixory.pxapplication.pages.composer;
 
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.logging.Log;

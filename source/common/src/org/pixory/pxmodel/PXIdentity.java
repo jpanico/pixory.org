@@ -1,4 +1,4 @@
-// $Id: PXIdentity.java,v 1.2 2005/01/15 01:42:07 jpanico Exp $
+// $Id: PXIdentity.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,6 +23,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -306,4 +308,34 @@ public abstract class PXIdentity extends PXPersistentObject implements Serializa
 			}
 		}
 	}
+	
+	public String getType()
+	{
+		return "PXIdentity";
+	}
+	/**
+	 * Equals method compares not on object identity, but on equality of business keys.
+	 * The business key is on Name and isDeleted. Theoretically an Identity 
+	 * can exist with the same name and isdeleted. Since the Table per Class hierarchy
+	 * is used here (for instance a Group and Person)
+	 * This cannot be solved by taking the classname (getClass().getName() ) in the equation too, 
+	 * since this can change when the bytecode manipulator kicks in.
+	 * So added is a typefield to the different classes.
+	 */
+	
+	public boolean equals(Object other)
+	{
+		 if ( !(other instanceof PXIdentity) ) return false;
+		     PXIdentity casted = (PXIdentity)other;
+		         return new EqualsBuilder()
+	            .append(this.getName() + this.getIsDeleted() + this.getType() , 
+	            		 casted.getName() + casted.getIsDeleted() + casted.getType())
+	            .isEquals();
+	    }
+
+	    public int hashCode() {
+	        return new HashCodeBuilder()
+	            .append(this.getName() + this.getIsDeleted() + this.getType())
+	            .toHashCode();
+	    }
 }

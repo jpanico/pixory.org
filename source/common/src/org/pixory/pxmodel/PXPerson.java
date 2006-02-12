@@ -1,4 +1,4 @@
-// $Id: PXPerson.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXPerson.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -25,8 +25,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.Session;
+import org.hibernate.Session;
 
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -622,5 +624,9 @@ public class PXPerson extends PXIdentity
 			}
 		}
 	}
-
+	
+	public String getType()
+	{
+		return "PXPerson";
+	}
 }

@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreTestCase.java,v 1.2 2004/11/29 16:02:07 jpanico Exp $
+// $Id: PXObjectStoreTestCase.java,v 1.3 2005/02/05 02:29:38 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -20,14 +20,15 @@ package org.pixory.pxmodel;
 
 import java.io.File;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
 import junit.framework.TestCase;
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.expression.Expression;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -197,7 +198,16 @@ public class PXObjectStoreTestCase extends TestCase
 		Set someContacts = anAdmin.getContacts();
 
 		assertNotNull( someContacts);
-		assertEquals( 25, someContacts.size());
+		
+		PXPerson person;
+		Iterator iter = someContacts.iterator();
+		while (iter.hasNext()){
+			person = (PXPerson)iter.next();
+			LOG.debug(person.getName());
+		}
+
+        //	MUM and DAD are added twice in the contacts DB so one is not punt into the set
+		assertEquals( 24, someContacts.size());  
 
 		anAdmin.addContact( "test1Upgrade@pixory.org", "test1Upgrade");
 		anAdminAccount.setConfiguration(
@@ -235,7 +245,8 @@ public class PXObjectStoreTestCase extends TestCase
 		someContacts = anAdmin.getContacts();
 
 		assertNotNull( someContacts);
-		assertEquals( 26, someContacts.size());
+		 //	MUM and DAD are added twice in the contacts DB so one is not put into the set
+		assertEquals( 25, someContacts.size());
 
 		aStore.closeThreadSession();
 		aStore.teardown();
@@ -280,7 +291,8 @@ public class PXObjectStoreTestCase extends TestCase
 		Set someContacts = anAdmin.getContacts();
 
 		assertNotNull( someContacts);
-		assertEquals( 32, someContacts.size());
+		//One item extra in database. However this one is being filtered since it has the smae hashcode.
+		assertEquals( 31, someContacts.size());
 
 		aStore.closeThreadSession();
 

@@ -1,4 +1,4 @@
-// $Id: PXAlbumFace.java,v 1.2 2004/12/01 21:17:10 jpanico Exp $
+// $Id: PXAlbumFace.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -25,10 +25,11 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.Hibernate;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
+import org.apache.commons.lang.builder.EqualsBuilder;
+import org.apache.commons.lang.builder.HashCodeBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
@@ -214,10 +215,8 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 
 				if (aSession != null)
 				{
-					List someAlbums = aSession.find(
-						"from album in class org.pixory.pxmodel.PXAlbumFace where album.path = ?",
-						path,
-						Hibernate.STRING);
+					String queryString = "from org.pixory.pxmodel.PXAlbumFace album where album.path = :path";
+					List someAlbums = aSession.createQuery(queryString).setString("path", path).list();
 
 					if ((someAlbums != null) && (someAlbums.size() > 0))
 					{
@@ -256,10 +255,9 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 
 			aTransaction = aSession.beginTransaction();
 
-			aSession.delete(
-				"from album in class org.pixory.pxmodel.PXAlbumFace where album.lastUpdateDate < ?",
-				lastUpdateDate,
-				Hibernate.TIMESTAMP);
+			String queryString = "delete org.pixory.pxmodel.PXAlbumFace album where album.lastUpdateDate < :lastUpdateDate";
+			
+			aSession.createQuery(queryString).setTimestamp("lastUpdateDate",lastUpdateDate).executeUpdate();
 
 			aTransaction.commit();
 		}
@@ -513,7 +511,8 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 	 * high level convenience that adds and subtracts shares to ensure that the
 	 * receivers shares precisely match the provided list; any added shares use
 	 * the invocation time as the shareDate The entire operation is performed in
-	 * a single Transaction against the currrent threadSession
+	 * a single Transaction against the currrent threadSession.
+	 * However if a transaction is already running it will use that transaction.
 	 * 
 	 * @param sharees
 	 *           Set of PXIdentity
@@ -547,11 +546,17 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 			if ((someToAdd.size() > 0) || (someToRemove.size() > 0))
 			{
 				Transaction aTransaction = null;
+				boolean commitTransaction = false;
 				try
 				{
 					Session aSession = PXObjectStore.getInstance().getThreadSession();
-
-					aTransaction = aSession.beginTransaction();
+					
+					aTransaction = aSession.getTransaction();
+					if (aTransaction==null)
+					{
+					   aTransaction = aSession.beginTransaction();
+					   commitTransaction = true;
+					}
 
 					Iterator anIterator = someToAdd.iterator();
 					while (anIterator.hasNext())
@@ -566,8 +571,10 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 						PXIdentity aSharee = (PXIdentity) anIterator.next();
 						this.removeShare( aSharee, aSession);
 					}
-
-					aTransaction.commit();
+					if (commitTransaction)
+					{
+					   aTransaction.commit();
+					}
 				}
 				catch (Exception e)
 				{
@@ -916,5 +923,25 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 			}
 		}
 	}
+	/**
+	 * Equals method compares not on object identity, but on equality of id
+	 */
+	
+	public boolean equals(Object other)
+	{
+	 
+	    if ( !(other instanceof PXAlbumFace) ) return false;
+	        PXAlbumFace castOther = (PXAlbumFace) other;
+	        return new EqualsBuilder()
+	            .append(this.getAlbumPath()+this.getName(), castOther.getAlbumPath()+ castOther.getName())
+	            .isEquals();
+	    }
+
+	public int hashCode()
+	{
+	      return new HashCodeBuilder()
+	           .append(getAlbumPath() + this.getName())
+	           .toHashCode();
+	    }
 
 }

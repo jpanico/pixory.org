@@ -1,4 +1,4 @@
-// $Id: PXConfigurationAttributeTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXConfigurationAttributeTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -21,9 +21,9 @@ package org.pixory.pxmodel;
 import java.util.List;
 
 import junit.framework.TestCase;
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

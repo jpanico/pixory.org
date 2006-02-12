@@ -1,4 +1,4 @@
-// $Id: PXShareTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXShareTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -24,10 +24,10 @@ import java.util.List;
 import java.util.Set;
 
 import junit.framework.TestCase;
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.expression.Expression;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -263,7 +263,9 @@ public class PXShareTestCase extends TestCase
 
 		aTransaction.commit();
 		anObjectStore.closeThreadSession();
-
+		aSession = anObjectStore.getThreadSession();
+		aTransaction = aSession.beginTransaction();
+		
 		aSharer = (PXPerson) PXModelTestSuite.getObjectForKeyValue(
 			PXPerson.class,
 			"name",
@@ -295,8 +297,11 @@ public class PXShareTestCase extends TestCase
 		anAlbum.setShares( someSharees, aSharer);
 		assertEquals( 2, anAlbum.getShares().size());
 		assertEquals( 2, anAlbum.getAllSharees().size());
-
+		aTransaction.commit();
 		anObjectStore.closeThreadSession();
+		
+		aSession = anObjectStore.getThreadSession();
+		aTransaction = aSession.beginTransaction();
 		anAlbum = (PXAlbumFace) PXModelTestSuite.getObjectForKeyValue(
 			PXAlbumFace.class,
 			"name",
@@ -310,7 +315,7 @@ public class PXShareTestCase extends TestCase
 		assertEquals( 1, anAlbum.getShares().size());
 		assertEquals( 1, anAlbum.getAllSharees().size());
 		assertTrue( anAlbum.getAllSharees().contains( aSharee1));
-
+		aTransaction.commit();
 		anObjectStore.closeThreadSession();
 
 		anAlbum = (PXAlbumFace) PXModelTestSuite.getObjectForKeyValue(
@@ -358,7 +363,7 @@ public class PXShareTestCase extends TestCase
 		PXPerson aSharee1 = aSharer.addContact( "aSharee1@pixory.org", "aSharee1");
 
 		aTransaction.commit();
-
+		aTransaction = aSession.beginTransaction();
 		anAlbum = (PXAlbumFace) PXModelTestSuite.getObjectForKeyValue(
 			PXAlbumFace.class,
 			"name",
@@ -378,7 +383,8 @@ public class PXShareTestCase extends TestCase
 		someNames.add( "anOther");
 
 		anAlbum.setSharesFromContactNames( someNames, aSharer);
-
+		aTransaction.commit();
+		
 		anObjectStore.closeThreadSession();
 
 		anAlbum = (PXAlbumFace) PXModelTestSuite.getObjectForKeyValue(
@@ -421,7 +427,7 @@ public class PXShareTestCase extends TestCase
 		PXAlbumFace aPrivateAlbum = new PXAlbumFace(
 			PXUUIDHexGenerator.getDefaultGenerator().generate());
 		Set someSharees = new HashSet();
-
+        assertTrue(someSharees.isEmpty());
 		someSharees.add( anOther);
 
 		Transaction aTransaction = aSession.beginTransaction();
@@ -441,22 +447,22 @@ public class PXShareTestCase extends TestCase
 		aSession.save( aSharer);
 		aSession.save( anOther);
 
-		aTransaction.commit();
+		aSession.getTransaction().commit();
 
 		anObjectStore.closeThreadSession();
 
 		aSession = anObjectStore.getThreadSession();
+		
+		List someShares =
+					aSession.createQuery(
+						"from share in class org.pixory.pxmodel.PXShare").list();
+		assertNotNull(someShares);
+		assertEquals(2, someShares.size());
 
-		//		List someShares =
-		//			aSession.find(
-		//				"from share in class org.pixory.pxmodel.PXShare");
-		//		assertNotNull(someShares);
-		//		assertEquals(2, someShares.size());
-
-		List someShares = PXShare.getEffectiveSharesWithContacts();
+		someShares = PXShare.getEffectiveSharesWithContacts();
 
 		assertNotNull( someShares);
-		assertEquals( 1, someShares.size());
+        assertEquals( 1, someShares.size());
 
 		Iterator aShareIterator = someShares.iterator();
 		while (aShareIterator.hasNext())

@@ -1,4 +1,4 @@
-// $Id: PXUUIDGenerator.java,v 1.1 2004/11/23 03:47:03 jpanico Exp $
+// $Id: PXUUIDGenerator.java,v 1.2 2005/02/05 02:29:36 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -19,7 +19,7 @@ package org.pixory.pxfoundation;
 
 import java.net.InetAddress;
 
-import net.sf.hibernate.id.UUIDHexGenerator;
+import org.hibernate.id.UUIDHexGenerator;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

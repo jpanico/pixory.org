@@ -1,4 +1,4 @@
-// $Id: PXAlbumFaceTestCase.java,v 1.3 2006/01/19 16:42:13 tsapul Exp $
+// $Id: PXAlbumFaceTestCase.java,v 1.4 2006/01/24 15:19:27 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,10 +23,9 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Hibernate;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -80,10 +79,12 @@ public class PXAlbumFaceTestCase extends PXTestCase
 
 		// first, lets clean out the table
 		Transaction aTransaction = aSession.beginTransaction();
-		aSession.delete( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlDelete = "delete org.pixory.pxmodel.PXAlbumFace album";
+		aSession.createQuery(hqlDelete).executeUpdate();
 		aTransaction.commit();
 
-		List someAlbums = aSession.find( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlList = "from org.pixory.pxmodel.PXAlbumFace album";
+		List someAlbums = aSession.createQuery(hqlList).list();
 		assertEquals( 0, someAlbums.size());
 
 		File aTestAlbumPath = PXModelTestSuite.getTestAlbumDirectory();
@@ -93,7 +94,7 @@ public class PXAlbumFaceTestCase extends PXTestCase
 
 		PXAlbumFace.updateFaceForAlbum( anAlbumContent);
 
-		someAlbums = aSession.find( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		someAlbums = aSession.createQuery(hqlList).list();
 		assertEquals( 1, someAlbums.size());
 
 		PXAlbumFace aFace = (PXAlbumFace) someAlbums.get( 0);
@@ -138,7 +139,8 @@ public class PXAlbumFaceTestCase extends PXTestCase
 
 		Session aSession = anObjectStore.getThreadSession();
 
-		List someAlbums = aSession.find( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlList = "from org.pixory.pxmodel.PXAlbumFace album";
+		List someAlbums = aSession.createQuery(hqlList).list();
 		assertEquals( 0, someAlbums.size());
 
 		anObjectStore.closeThreadSession();
@@ -153,10 +155,12 @@ public class PXAlbumFaceTestCase extends PXTestCase
 
 		// first, lets clean out the table
 		Transaction aTransaction = aSession.beginTransaction();
-		aSession.delete( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlDelete = "delete org.pixory.pxmodel.PXAlbumFace";
+		aSession.createQuery(hqlDelete).executeUpdate();
 		aTransaction.commit();
 
-		List someAlbums = aSession.find( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlList = "from org.pixory.pxmodel.PXAlbumFace album";
+		List someAlbums = aSession.createQuery(hqlList).list();
 		assertEquals( 0, someAlbums.size());
 
 		aTransaction = aSession.beginTransaction();
@@ -171,24 +175,22 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		anAlbumFace.setEndDate( new Date());
 
 		aSession.save( anAlbumFace);
+		
+		PXAlbumFace anAlbumFace2 = new PXAlbumFace();
+		anAlbumFace2.setId( anIdGenerator.generate());
+		anAlbumFace2.setPath( "/bb/cc/dd");
+		anAlbumFace2.setName( "my album");
+		anAlbumFace2.setStartDate( new Date());
+		anAlbumFace2.setEndDate( new Date());
+		anAlbumFace2.setIsPublic( Boolean.TRUE);
 
-		anAlbumFace = new PXAlbumFace();
-
-		anAlbumFace.setId( anIdGenerator.generate());
-		anAlbumFace.setPath( "/bb/cc/dd");
-		anAlbumFace.setName( "my album");
-		anAlbumFace.setStartDate( new Date());
-		anAlbumFace.setEndDate( new Date());
-		anAlbumFace.setIsPublic( Boolean.TRUE);
-
-		aSession.save( anAlbumFace);
-		aTransaction.commit();
+		aSession.save( anAlbumFace2);
+		aTransaction.commit(); 
 
 		// now see if we can fetch them properly
-		someAlbums = aSession.find(
-			"from album in class org.pixory.pxmodel.PXAlbumFace where album.isPublic = ?",
-			Boolean.TRUE,
-			Hibernate.BOOLEAN);
+    	String hqlPublicList = "from org.pixory.pxmodel.PXAlbumFace album where album.isPublic = :ispublic";
+		
+		someAlbums = aSession.createQuery(hqlPublicList).setBoolean("ispublic", true).list();
 		assertNotNull( someAlbums);
 		assertEquals( 1, someAlbums.size());
 
@@ -201,20 +203,16 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		anAlbumFace.setIsPublic( Boolean.FALSE);
 		aTransaction.commit();
 
-		// ok we're done with this session
-		aSession.close();
-
+		anObjectStore.closeThreadSession();
 		aSession = anObjectStore.createSession();
 
-		someAlbums = aSession.find(
-			"from album in class org.pixory.pxmodel.PXAlbumFace where album.isPublic = ?",
-			Boolean.FALSE,
-			Hibernate.BOOLEAN);
+		
+		someAlbums = aSession.createQuery(hqlPublicList).setBoolean("ispublic", false).list();
 
 		assertNotNull( someAlbums);
 		assertEquals( 2, someAlbums.size());
 
-		aSession.close();
+		anObjectStore.closeThreadSession();
 
 	}
 
@@ -409,7 +407,8 @@ public class PXAlbumFaceTestCase extends PXTestCase
 		Transaction aTransaction = aSession.beginTransaction();
 
 		// first, lets clean out the table
-		aSession.delete( "from album in class org.pixory.pxmodel.PXAlbumFace");
+		String hqlDelete = "delete from org.pixory.pxmodel.PXAlbumFace album";
+		aSession.createQuery(hqlDelete).executeUpdate();
 		aTransaction.commit();
 
 		aTransaction = aSession.beginTransaction();

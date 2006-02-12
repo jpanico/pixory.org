@@ -1,4 +1,4 @@
-// $Id: PXPersonTestCase.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXPersonTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,10 +23,10 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.Criteria;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
-import net.sf.hibernate.expression.Expression;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -194,7 +194,8 @@ public class PXPersonTestCase extends PXTestCase
 		Session aSession = anObjectStore.getThreadSession();
 
 		// clean out any prior Identities
-		aSession.delete( "from org.pixory.pxmodel.PXIdentity");
+		String deleteQuery = "delete from org.pixory.pxmodel.PXIdentity";
+		aSession.createQuery(deleteQuery).executeUpdate();
 
 		PXPerson aJoe = (PXPerson) new PXPerson( "joe blow", null);
 
@@ -223,7 +224,8 @@ public class PXPersonTestCase extends PXTestCase
 
 		aSession = anObjectStore.getThreadSession();
 
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson");
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		SZQualifier aJoeQualifier = new SZQualifier.KeyValue(
 			"name",
@@ -291,7 +293,9 @@ public class PXPersonTestCase extends PXTestCase
 	{
 		PXObjectStore anObjectStore = PXModelTestSuite.getLatestObjectStore();
 		Session aSession = anObjectStore.getThreadSession();
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='joe blow'";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
@@ -316,7 +320,9 @@ public class PXPersonTestCase extends PXTestCase
 	{
 		PXObjectStore anObjectStore = PXModelTestSuite.getLatestObjectStore();
 		Session aSession = anObjectStore.getThreadSession();
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='joe blow'";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
@@ -340,7 +346,9 @@ public class PXPersonTestCase extends PXTestCase
 	{
 		PXObjectStore anObjectStore = PXModelTestSuite.getLatestObjectStore();
 		Session aSession = anObjectStore.getThreadSession();
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='joe blow'";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
@@ -378,7 +386,7 @@ public class PXPersonTestCase extends PXTestCase
 
 		aSession = anObjectStore.getThreadSession();
 
-		somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
@@ -395,7 +403,9 @@ public class PXPersonTestCase extends PXTestCase
 	{
 		PXObjectStore anObjectStore = PXModelTestSuite.getLatestObjectStore();
 		Session aSession = anObjectStore.getThreadSession();
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='joe blow'";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
@@ -421,7 +431,8 @@ public class PXPersonTestCase extends PXTestCase
 		PXObjectStore anObjectStore = PXModelTestSuite.getLatestObjectStore();
 		Session aSession = anObjectStore.getThreadSession();
 
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='joe blow'";
+		List somePeople = aSession.createQuery(findQuery).list();
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
 		PXPerson aJoe = (PXPerson) somePeople.get( 0);
@@ -443,7 +454,8 @@ public class PXPersonTestCase extends PXTestCase
 		anObjectStore.closeThreadSession();
 
 		aSession = anObjectStore.getThreadSession();
-		somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='joe blow'");
+		
+		somePeople = aSession.createQuery(findQuery).list();
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());
 		aJoe = (PXPerson) somePeople.get( 0);
@@ -476,7 +488,8 @@ public class PXPersonTestCase extends PXTestCase
 		anObjectStore.closeThreadSession();
 
 		aSession = anObjectStore.getThreadSession();
-		List somePeople = aSession.find( "from org.pixory.pxmodel.PXPerson where name='test delete'");
+		String findQuery = "from org.pixory.pxmodel.PXPerson as person where person.name='test delete'";
+		List somePeople = aSession.createQuery(findQuery).list();
 
 		assertNotNull( somePeople);
 		assertEquals( 1, somePeople.size());

@@ -1,4 +1,4 @@
-// $Id: PXApplicationVisit.java,v 1.1 2004/11/23 04:10:37 jpanico Exp $
+// $Id: PXApplicationVisit.java,v 1.2 2005/02/05 02:29:41 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -24,7 +24,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import net.sf.hibernate.Session;
+import org.hibernate.Session;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

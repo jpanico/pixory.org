@@ -1,4 +1,4 @@
-// $Id: PXAlbumManager.java,v 1.5 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXAlbumManager.java,v 1.6 2005/02/07 01:00:18 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -27,9 +27,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-import net.sf.hibernate.Hibernate;
-import net.sf.hibernate.ObjectNotFoundException;
-import net.sf.hibernate.Session;
+import org.hibernate.ObjectNotFoundException;
+import org.hibernate.Session;
 
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.logging.Log;
@@ -410,11 +409,11 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		try
 		{
 			Session session = PXObjectStore.getInstance().getThreadSession();
-
-			uncheckedAlbums = session.find(
-				"from org.pixory.pxmodel.PXAlbumFace as album where album.shareMethod = ?",
-				PXShareMethod.PUBLIC,
-				Hibernate.entity( PXShareMethod.class));
+			
+			// I assume that Hibernate can guess the Entity Type.
+			uncheckedAlbums = session.createQuery(
+				"from org.pixory.pxmodel.PXAlbumFace album where album.shareMethod = :shareMethod").setEntity(
+						  "shareMethod",PXShareMethod.PUBLIC).list();
 		}
 		catch (Exception anException)
 		{
@@ -448,7 +447,7 @@ public class PXAlbumManager extends Object implements SZNotification.Observer
 		{
 			Session aSession = PXObjectStore.getInstance().getThreadSession();
 
-			uncheckedAlbums = aSession.find( "from org.pixory.pxmodel.PXAlbumFace as album");
+			uncheckedAlbums = aSession.createQuery("from org.pixory.pxmodel.PXAlbumFace album").list();
 		}
 		catch (Exception anException)
 		{

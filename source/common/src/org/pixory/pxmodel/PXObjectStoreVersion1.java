@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreVersion1.java,v 1.1 2004/11/23 03:47:06 jpanico Exp $
+// $Id: PXObjectStoreVersion1.java,v 1.2 2005/02/05 02:29:38 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -23,9 +23,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.ListIterator;
 
-import net.sf.hibernate.HibernateException;
-import net.sf.hibernate.Session;
-import net.sf.hibernate.Transaction;
+import org.hibernate.HibernateException;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
