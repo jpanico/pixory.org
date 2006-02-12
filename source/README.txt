@@ -1,6 +1,5 @@
 
-Pixory can be compiled, run, and tested only under JDK 1.4.2. It will not work under
-Java 1.5.
+Pixory can be compiled, run, and tested under JDK 1.4.2 and up. 
 
 The Pixory build system (build.xml files) requires Ant 1.6.2+. 
 
