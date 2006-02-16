@@ -1,4 +1,4 @@
-// $Id: PXAlbumFace.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXAlbumFace.java,v 1.4 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -552,7 +552,7 @@ public class PXAlbumFace extends PXPersistentObject implements PXAlbum,
 					Session aSession = PXObjectStore.getInstance().getThreadSession();
 					
 					aTransaction = aSession.getTransaction();
-					if (aTransaction==null)
+					if (!aTransaction.isActive())
 					{
 					   aTransaction = aSession.beginTransaction();
 					   commitTransaction = true;
