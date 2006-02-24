@@ -1,4 +1,4 @@
-// $Id: PXConfigurationAttribute.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXConfigurationAttribute.java,v 1.3 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -102,6 +102,10 @@ public class PXConfigurationAttribute extends PXPersistentObject
 	
 	/**
 	 * Equals method compares not on object identity, but on equality of id
+	 * However the current hashcode is not correct either, since each User can have it's 
+	 * configuration attribute. So getName() isn't unique unfortunately.
+	 * However I assume that a select is done beforehand on the user. And then it should be unique.
+	 * 
 	 */
 	
 	public boolean equals(Object other)
