@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- $Id: faq.xml,v 1.3 2005/02/05 02:29:59 jpanico Exp $
+ $Id: faq.xml,v 1.5 2006/01/20 14:11:40 tsapul Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -171,7 +171,7 @@
 					Will Pixory run on the Java 1.5 platform?
 			  </question>
 			  <answer>
-					Yes since version 0.5.5 it does.
+					Yes since version 0.5.4 it does.
 			  </answer>
 		</qandaentry> 
       <qandaentry >
@@ -180,7 +180,7 @@
             </question>
             <answer>
             	<strong>In theory</strong> Pixory should run on any Java 1.4 or 1.5 runtime (JRE). However,
-            	Pixory has been tested thoroughly only on Windows 2000, Windows XP, OS X.3 (panther), 
+            	Pixory has been tested thoroughly only on Windows 2000, Windows XP, OS X 10.4 (tiger), 
             	and most major Linux distros that are built on a 2.4+ Linux kernel. There are reports
             	of people successfully running on Solaris. Pixory is known to <strong>not</strong>
             	run properly on some Linux systems based on the 2.2 kernel. Also, since Pixory relies heavily on multi-threading, we suspect that you will
@@ -255,7 +255,7 @@
             <answer>
                 Yes. Pixory is distributed in two different packagings: as a standalone Java
                 application, and as a Java Servlet 2.3 Web Application. If you want to run
-                Pixory as a "Web Application" you should download the pixory-webapp.zip.
+                Pixory as a "Web Application" you should download the pixory-webapp-x.y.x.zip.
             </answer>
        </qandaentry> 
        <qandaentry>
@@ -293,6 +293,8 @@
                 </ul>
                 </html>
                 Depending on your "App Server" you probably need to restart your webapplication or server.
+                <emphasize>However</emphasize> this feature will change in the future. So no guarantees are made
+                for future extensibility
             </answer>
        </qandaentry> 
        <qandaentry>
@@ -393,7 +395,8 @@
             </question>
             <answer>
               On the Logout page there is a pulldown (logout by default) you can
-                use to select a shutdown.
+                use to select a shutdown. However this will only work when executing standalone.
+                When running in a servlet container you can shutdown Pixory by stopping the web application.
             </answer>
        </qandaentry> 
        <qandaentry>
@@ -404,6 +407,39 @@
               No.
             </answer>
        </qandaentry> 
+       <qandaentry>
+            <question>
+                 I'm getting the error: "WAN initialization
+                 is not allowed by the current Pixory configuration" What's up with that?
+            </question>
+            <answer>
+                 The wan initialization check is a security measure. Suppose that you 
+                 install Pixory, but before you complete the basic configuration page
+                 someone from the Internet navigates to Pixory. They too will get the
+                 basic Configuration page and will have an opportunity to complete the
+                 configuration and hijack the application.
+                 So if Pixory has not yet been "initialized" (had the required fields
+                 on the basic configuration page filled in), it checks the ip address
+                 of all incoming requests and makes sure that the client belongs to the
+                 same LAN as the server that is running Pixory. Here LAN is defined by
+                 this subnet mask: 0.0.0.255. The idea is that all machines on the lan
+                 are friendly, whereas all machines outside the lan are hostile.
+                 To allow wan initialization you have to launch the JVM with this flag:
+                 -Dwan.initialization.enabled=true
+            </answer>
+       </qandaentry> 
+        <qandaentry>
+            <question>
+                 OK I understand the WAN initialization, but my Pixory instance is hosted
+                 and I have no control over JVM flags.
+            </question>
+            <answer>
+				Add a startup servlet to the pixory web.xml file and just put one line 
+				of code in the init() method: System.setProperty("wan.initialization.enabled","true");
+            </answer>
+       </qandaentry> 
+   
+       
        
     </qandadiv>
         
