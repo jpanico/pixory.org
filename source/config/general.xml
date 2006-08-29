@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: general.xml,v 1.4 2005/02/05 02:29:42 jpanico Exp $
+ $Id: general.xml,v 1.5 2006/01/20 11:05:02 tsapul Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -64,7 +64,7 @@
 		<pathelement location="${common.build.dir}"/>
 		<pathelement location="${classes.build.dir}"/>
 		<path refid="external.classpath"/>
-		<pathelement location="${lib.dir}/junit*.jar"/>
+		<pathelement location="${lib.dir}/junit-4.1.jar"/>
 		<!-- needed by BrowserLauncher to find NSWorkSpace -->
 		<pathelement location="/System/Library/Java"/>
 	</path>
@@ -72,7 +72,7 @@
 	<path id="test.classpath">
 		<pathelement location="${test.dir}"/>
 		<path refid="external.classpath"/>
-		<pathelement location="${lib.dir}/junit*.jar"/>
+		<pathelement location="${lib.dir}/junit-4.1.jar"/>
 	</path>
 	
 	<path id="docgen.classpath">
