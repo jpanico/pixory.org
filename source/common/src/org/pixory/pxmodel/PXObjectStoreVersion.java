@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreVersion.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXObjectStoreVersion.java,v 1.3 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -63,14 +63,13 @@ import org.pixory.pxfoundation.PXStringUtility;
  * The actual ObjectStore database is tagged with a version number through the
  * PXSystem persistent class/table.
  */
-class PXObjectStoreVersion extends Object
+class PXObjectStoreVersion
 {
 	private static final Log LOG = LogFactory.getLog( PXObjectStoreVersion.class);
 
 	public static final Dialect DIALECT = new HSQLDialect();
 	public static final Integer PRE_DB_STORE_VERSION_NUMBER = new Integer( -1);
-	public static final Integer PRE_TRACKING_STORE_VERSION_NUMBER = new Integer(
-		0);
+	public static final Integer PRE_TRACKING_STORE_VERSION_NUMBER = new Integer(0);
 
 	private static final String SYSTEM_TABLE_NAME = "PX_SYSTEM";
 
