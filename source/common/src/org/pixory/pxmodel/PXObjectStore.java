@@ -1,4 +1,4 @@
-// $Id: PXObjectStore.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXObjectStore.java,v 1.4 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -73,7 +73,7 @@ public class PXObjectStore extends EmptyInterceptor implements Interceptor
 	 * the values here correspond to java.sql.DatabaseMetaData.getTableTypes()
 	 */
 	private static final String USER_TABLE_TYPE = "TABLE";
-	private static final String SYSTEM_TABLE_TYPE = "SYSTEM TABLE";
+//	private static final String SYSTEM_TABLE_TYPE = "SYSTEM TABLE";
 
 	private static PXObjectStore _instance;
 
@@ -137,7 +137,7 @@ public class PXObjectStore extends EmptyInterceptor implements Interceptor
 		{
 			try
 			{
-				String aUrl = null;
+				String aUrl;
 				if (datasetIdentifier != null)
 				{
 					aUrl = URL_PREFIX + datasetIdentifier;
@@ -226,11 +226,13 @@ public class PXObjectStore extends EmptyInterceptor implements Interceptor
 	}
 
 	/**
-	 * executes an HSQLDb SHUTDOWN
+	 * executes an HSQLDb SHUTDOWN SCRIPT.
+     * This will clear the cached data: pixory.data
 	 */
 	private void shutdown()
 	{
-		this.applyUpdateStatement( "SHUTDOWN");
+        this.applyUpdateStatement( "SET SCRIPTFORMAT TEXT" );
+        this.applyUpdateStatement( "SHUTDOWN SCRIPT");
 	}
 
 	public boolean isSetup()
