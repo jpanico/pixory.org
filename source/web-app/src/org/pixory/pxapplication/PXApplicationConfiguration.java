@@ -1,4 +1,4 @@
-// $Id: PXApplicationConfiguration.java,v 1.2 2005/02/05 02:29:41 jpanico Exp $
+// $Id: PXApplicationConfiguration.java,v 1.3 2006/01/20 10:53:20 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -45,8 +45,7 @@ import org.pixory.pxapplication.pages.composer.BasicConfiguration;
  * PXApplication instance.
  *  
  */
-public class PXApplicationConfiguration extends Object implements
-	SZNotification.Observer
+public class PXApplicationConfiguration  implements	SZNotification.Observer
 {
 	private static final Log LOG = LogFactory.getLog( PXApplicationConfiguration.class);
 
@@ -104,7 +103,7 @@ public class PXApplicationConfiguration extends Object implements
 	 * run from an open directory structure, whereas deployment mode indicates
 	 * that web application will be run from a war in lib dir
 	 */
-	private static final String RUN_DEVELOPMENT_FLAG_KEY = "run.development";
+//	private static final String RUN_DEVELOPMENT_FLAG_KEY = "run.development";
 
 	/**
 	 * a key to a System property that could be set on the command line; when
@@ -119,8 +118,8 @@ public class PXApplicationConfiguration extends Object implements
 	 */
 	private static final String EXCEPTION_DISPLAY_ENABLED_KEY = "exception.display.enabled";
 
-	private static final String BROWSER_LAUNCH_ENABLED_KEY = "browser.launch";
-	private static final Boolean DEFAULT_BROWSER_LAUNCH_ENABLED = Boolean.TRUE;
+//	private static final String BROWSER_LAUNCH_ENABLED_KEY = "browser.launch";
+//	private static final Boolean DEFAULT_BROWSER_LAUNCH_ENABLED = Boolean.TRUE;
 
 	/**
 	 * a key to a System property that could be set on the command line; when
@@ -150,7 +149,7 @@ public class PXApplicationConfiguration extends Object implements
 	private PXApplication _application;
 	private Boolean _isLoginDisabled;
 	private Boolean _isExceptionDisplayEnabled;
-	private Boolean _isBrowserLaunchEnabled;
+	//private Boolean _isBrowserLaunchEnabled;
 	private String _defaultDatabasePath;
 	private File _tempUploadDirectory;
 	private Boolean _isStandalone;
@@ -533,30 +532,29 @@ public class PXApplicationConfiguration extends Object implements
 		}
 	}
 
-	public boolean isRunDevelopment()
-	{
-		return Boolean.getBoolean( RUN_DEVELOPMENT_FLAG_KEY);
-	}
-
-	public boolean isLoginDisabled()
-	{
-		if (_isLoginDisabled == null)
-		{
-			String aLoginDisabledString = System.getProperty( LOGIN_DISABLED_KEY);
-			if ((aLoginDisabledString != null)
-				&& (aLoginDisabledString.equalsIgnoreCase( "true")))
-			{
-				_isLoginDisabled = Boolean.TRUE;
-				LOG.info( "login is disabled");
-			}
-			else
-			{
-				_isLoginDisabled = Boolean.FALSE;
-				LOG.info( "login is enabled");
-			}
-		}
-		return _isLoginDisabled.booleanValue();
-	}
+//	public boolean isRunDevelopment()
+//	{
+//		return Boolean.getBoolean( RUN_DEVELOPMENT_FLAG_KEY);
+//	}
+    public boolean isLoginDisabled()
+    {
+        if (_isLoginDisabled == null)
+        {
+            String aLoginDisabledString = System.getProperty( LOGIN_DISABLED_KEY);
+            if ((aLoginDisabledString != null)
+                && (aLoginDisabledString.equalsIgnoreCase( "true")))
+            {
+                _isLoginDisabled = Boolean.TRUE;
+                LOG.info( "login is disabled");
+            }
+            else
+            {
+                _isLoginDisabled = Boolean.FALSE;
+                LOG.info( "login is enabled");
+            }
+        }
+        return _isLoginDisabled.booleanValue();
+    }
 
 	public boolean isExceptionDisplayEnabled()
 	{
@@ -578,36 +576,35 @@ public class PXApplicationConfiguration extends Object implements
 		return _isExceptionDisplayEnabled.booleanValue();
 	}
 
-	public boolean isBrowserLaunchEnabled()
-	{
-		if (_isBrowserLaunchEnabled == null)
-		{
-			_isBrowserLaunchEnabled = DEFAULT_BROWSER_LAUNCH_ENABLED;
-
-			String aLaunchEnabledString = System.getProperty( BROWSER_LAUNCH_ENABLED_KEY);
-			if (aLaunchEnabledString != null)
-			{
-				_isBrowserLaunchEnabled = Boolean.valueOf( aLaunchEnabledString);
-			}
-
-			if (_isBrowserLaunchEnabled.booleanValue() == true)
-			{
-				LOG.info( "browser launch is enabled");
-			}
-			else
-			{
-				LOG.info( "browser launch is disabled");
-			}
-		}
-		return _isBrowserLaunchEnabled.booleanValue();
-	}
-
-	public boolean isWanInitializationEnabled()
-	{
-		return PXBooleanUtility.getBoolean(
-			WAN_INITIALIZATION_ENABLED_KEY,
-			DEFAULT_WAN_INITIALIZATION_ENABLED.booleanValue());
-	}
+//	public boolean isBrowserLaunchEnabled()
+//	{
+//		if (_isBrowserLaunchEnabled == null)
+//		{
+//			_isBrowserLaunchEnabled = DEFAULT_BROWSER_LAUNCH_ENABLED;
+//
+//			String aLaunchEnabledString = System.getProperty( BROWSER_LAUNCH_ENABLED_KEY);
+//			if (aLaunchEnabledString != null)
+//			{
+//				_isBrowserLaunchEnabled = Boolean.valueOf( aLaunchEnabledString);
+//			}
+//
+//			if (_isBrowserLaunchEnabled.booleanValue() == true)
+//			{
+//				LOG.info( "browser launch is enabled");
+//			}
+//			else
+//			{
+//				LOG.info( "browser launch is disabled");
+//			}
+//		}
+//		return _isBrowserLaunchEnabled.booleanValue();
+//	}
+    public boolean isWanInitializationEnabled()
+    {
+        return PXBooleanUtility.getBoolean(
+            WAN_INITIALIZATION_ENABLED_KEY,
+            DEFAULT_WAN_INITIALIZATION_ENABLED.booleanValue());
+    }
 
 	public boolean isPasswordResetRequested()
 	{
