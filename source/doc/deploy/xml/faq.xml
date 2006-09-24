@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
- $Id: faq.xml,v 1.5 2006/01/20 14:11:40 tsapul Exp $
+ $Id: faq.xml,v 1.6 2006/08/01 20:38:56 tsapul Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -146,13 +146,10 @@
             <answer>
                 <html>
                     <ul style="text-indent: 1em; margin-top: 0em;">
-                            <li>	Java 1.4+ or 1.5+ runtime (JRE) installed on your system (Windows/linux)
+                            <li>	Java 1.4+ or 1.5+ runtime (JRE) installed on your system (Windows/linux/OS X)
                             </li>
-                             <li>	Java 1.4.2+ or 1.5 runtime (JRE) installed on your system (OS X)
-                            </li>
-                            <li>	64MB RAM (Windows)
-                            </li>
-                            <li>	75MB RAM (OS X/Linux)
+
+                            <li>	75MB RAM
                             </li>
                             <li>	broadband always-on internet connection
                             </li>
@@ -437,7 +434,18 @@
 				Add a startup servlet to the pixory web.xml file and just put one line 
 				of code in the init() method: System.setProperty("wan.initialization.enabled","true");
             </answer>
-       </qandaentry> 
+       </qandaentry>
+            <qandaentry>
+            <question>
+                I cannot deploy the webapp in Jetty.
+            </question>
+            <answer>
+               You probably got the error java.lang.NoClassDefFoundError: org/apache/log4j/Category.
+               Jetty 5 uses an older version of  log4j. So it is one of those annoying Classloader
+               thingees. It can be solved by putting a log4j 1.2.9 (and up) jar in the /ext folder
+               of your Jetty distribution.
+            </answer>
+       </qandaentry>
    
        
        

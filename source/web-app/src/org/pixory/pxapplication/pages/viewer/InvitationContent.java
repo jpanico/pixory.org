@@ -1,4 +1,4 @@
-// $Id: InvitationContent.java,v 1.1 2004/11/23 04:10:17 jpanico Exp $
+// $Id: InvitationContent.java,v 1.2 2005/02/05 02:29:38 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,6 +18,25 @@
 
 package org.pixory.pxapplication.pages.viewer;
 
+import org.apache.commons.lang.ObjectUtils;
+import org.apache.commons.lang.Validate;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.apache.tapestry.IEngine;
+import org.apache.tapestry.IRequestCycle;
+import org.pixory.pxapplication.PXApplication;
+import org.pixory.pxapplication.PXApplicationConfiguration;
+import org.pixory.pxapplication.PXApplicationConstants;
+import org.pixory.pxapplication.components.PXAlbumPageService;
+import org.pixory.pxfoundation.*;
+import org.pixory.pximage.PXImage;
+import org.pixory.pxmodel.PXAlbumContent;
+import org.pixory.pxmodel.PXPerson;
+import org.pixory.pxmodel.PXSettings;
+import org.pixory.pxmodel.PXUserAccount;
+import org.pixory.pxtapestry.PXImageService;
+import org.pixory.pxtapestry.PXRequestCycleUtility;
+
 import java.io.InputStream;
 import java.net.URI;
 import java.net.URL;
@@ -25,39 +44,12 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
-import org.apache.commons.lang.ObjectUtils;
-import org.apache.commons.lang.Validate;
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-import org.apache.tapestry.IEngine;
-import org.apache.tapestry.IRequestCycle;
-
-import org.pixory.pxfoundation.PXInvalidTemplateException;
-import org.pixory.pxfoundation.PXResourceLocation;
-import org.pixory.pxfoundation.PXResourceLocator;
-import org.pixory.pxfoundation.PXStreamUtility;
-import org.pixory.pxfoundation.PXTemplate;
-
-import org.pixory.pxtapestry.PXImageService;
-import org.pixory.pxtapestry.PXRequestCycleUtility;
-
-import org.pixory.pximage.PXImage;
-
-import org.pixory.pxmodel.PXAlbumContent;
-import org.pixory.pxmodel.PXPerson;
-import org.pixory.pxmodel.PXUserAccount;
-
-import org.pixory.pxapplication.PXApplication;
-import org.pixory.pxapplication.PXApplicationConfiguration;
-import org.pixory.pxapplication.PXApplicationConstants;
-import org.pixory.pxapplication.components.PXAlbumPageService;
-
 /**
  * This class generates the text or html content for email based album
  * invitations. It's not formally a Tapestry page, but I think of it as a pseudo page.
  * It is part of the Viewer UI
  */
-public class InvitationContent extends Object
+public class InvitationContent
 {
 	private static final String SENDER_NAME_TEMPLATE_KEY = "sender.name";
 	private static final String ALBUM_NAME_TEMPLATE_KEY = "album.name";
@@ -337,9 +329,11 @@ public class InvitationContent extends Object
 		if (_cycle != null)
 		{
 			PXApplicationConfiguration applicationConfiguration = PXApplication.getApplication().getConfiguration();
-			String host = applicationConfiguration.getWanHostname();
 
-			if (host == null)
+            PXSettings settings = PXSettings.getSettings();
+            String host = settings.getWanHostname();
+
+            if (host == null)
 			{
 				host = PXRequestCycleUtility.getServerHost( _cycle);
 			}
