@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="org.pixory.pxmodel.PXSettings"
+	       table="PX_SETTINGS"
+	       proxy="org.pixory.pxmodel.PXSettings">
+      
+		<id column="id" name="id" type="string" unsaved-value="null">
+			<generator class="uuid.hex"/>
+		</id>
+        <property name="imageDirectory" type="java.lang.String" />
+        <property name="ignoreDirectories" type="java.lang.String" />
+        <property name="smtphost" type="java.lang.String" />
+        <property name="smtpuser" type="java.lang.String" />
+        <property name="smtppass" type="java.lang.String" />
+        <property name="authenticate" type="java.lang.Boolean" />
+        <property name="allowComposerWanlogin" type="java.lang.Boolean" />
+        <property name="enableBackthumb" type="java.lang.Boolean" />
+        <property name="ftpPort" type="java.lang.Integer" />
+        <property name="installed" type="java.lang.Boolean" />
+        <property name="maskWanPort" type="java.lang.Boolean" />
+        <property name="servletPort" type="java.lang.Integer" />
+        <property name="wanHostname" type="java.lang.String" />
+
+    </class>
+
+</hibernate-mapping>
+

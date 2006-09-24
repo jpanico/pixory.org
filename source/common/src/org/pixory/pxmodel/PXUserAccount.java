@@ -1,4 +1,4 @@
-// $Id: PXUserAccount.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXUserAccount.java,v 1.3 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -17,23 +17,21 @@
 // Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 package org.pixory.pxmodel;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.hibernate.Criteria;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Expression;
-
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
 import org.pixory.pxfoundation.PXCipher;
 import org.pixory.pxfoundation.PXPasswordGenerator;
 import org.pixory.pxfoundation.SZQualifier;
+
+import java.util.Collection;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  */
@@ -71,49 +69,6 @@ public class PXUserAccount extends PXPersistentObject
 		this.setPasswordFromClear( clearPassword);
 	}
 
-	/**
-	 * the Account is considered 'configured' if there is a non-null imageRoot
-	 * value
-	 */
-	public static Boolean existsConfiguredAdminAccount()
-	{
-		Boolean exists = Boolean.FALSE;
-		PXUserAccount anAdminAccount = getAdminAccount();
-
-		if (anAdminAccount != null)
-		{
-			try
-			{
-				if (anAdminAccount.getConfiguration( PXConfigurationAttribute.IMAGE_ROOT) != null)
-				{
-					exists = Boolean.TRUE;
-				}
-			}
-			catch (Exception e)
-			{
-				LOG.warn( null, e);
-			}
-		}
-		return exists;
-	}
-
-	/**
-	 * removes the IMAGE_ROOT configuration value from the admin account, if it
-	 * exists
-	 */
-	public static void unconfigureAdminAccount()
-	{
-		PXUserAccount anAdminAccount = getAdminAccount();
-
-		if (anAdminAccount != null)
-		{
-			anAdminAccount.setConfiguration(
-				PXConfigurationAttribute.IMAGE_ROOT,
-				null);
-
-			saveAccount( anAdminAccount);
-		}
-	}
 
 	/**
 	 * right now there should be only 1 admin account; this method first tries to
@@ -355,7 +310,7 @@ public class PXUserAccount extends PXPersistentObject
 				fetchAccount = (PXUserAccount) aSession.load(
 					PXUserAccount.class,
 					accountId);
-			}
+            }
 			catch (Exception e)
 			{
 				LOG.warn( null, e);

@@ -18,7 +18,7 @@
 		<property name="clearPassword" type="string" />
 		<property name="isAdmin" type="boolean" not-null="true"/>
 				
-		<many-to-one name="person" column="person_id" cascade="save-update"/>
+		<many-to-one name="person" column="person_id" cascade="save-update" lazy="false"/>
 
 		<set name="configurationValues" cascade="all" lazy="true">
 			<key column="account_id" />

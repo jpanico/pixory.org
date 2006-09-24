@@ -1,4 +1,4 @@
-// $Id: PXUserAccountTestCase.java,v 1.2 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXUserAccountTestCase.java,v 1.3 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,18 +18,17 @@
 
 package org.pixory.pxmodel;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-
 import junit.framework.TestCase;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Expression;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 /**
  * tests and demonstrates the or-mapping techniques used for the PXUserAccount
@@ -213,7 +212,6 @@ public class PXUserAccountTestCase extends TestCase
 		aTransaction.commit();
 
 		assertNotNull( PXUserAccount.getAdminAccount());
-		assertEquals( Boolean.FALSE, PXUserAccount.existsConfiguredAdminAccount());
 
 		PXUserAccount anAccount = new PXUserAccount( "liv", "tyler");
 
@@ -222,7 +220,6 @@ public class PXUserAccountTestCase extends TestCase
 		aTransaction.commit();
 
 		assertNotNull( PXUserAccount.getAdminAccount());
-		assertEquals( Boolean.FALSE, PXUserAccount.existsConfiguredAdminAccount());
 
 		anAccount = new PXUserAccount( "lily", "flower");
 		anAccount.setIsAdmin( Boolean.TRUE);
@@ -233,7 +230,6 @@ public class PXUserAccountTestCase extends TestCase
 
 		anAccount = PXUserAccount.getAdminAccount();
 		assertNotNull( anAccount);
-		assertEquals( Boolean.FALSE, PXUserAccount.existsConfiguredAdminAccount());
 
 		anAccount.setConfiguration(
 			PXConfigurationAttribute.IMAGE_ROOT,
@@ -246,10 +242,6 @@ public class PXUserAccountTestCase extends TestCase
 		aSession = PXObjectStore.getInstance().getThreadSession();
 
 		assertNotNull( PXUserAccount.getAdminAccount());
-		assertEquals( Boolean.TRUE, PXUserAccount.existsConfiguredAdminAccount());
-
-		PXUserAccount.unconfigureAdminAccount();
-		assertEquals( Boolean.FALSE, PXUserAccount.existsConfiguredAdminAccount());
 
 		// make sure we start with empty UserAccount table
 		aTransaction = aSession.beginTransaction();
@@ -277,7 +269,6 @@ public class PXUserAccountTestCase extends TestCase
 			"f:\\images");
 
 		PXUserAccount.saveAccount( anAccount);
-		assertEquals( Boolean.TRUE, PXUserAccount.existsConfiguredAdminAccount());
 
 		anObjectStore.closeThreadSession();
 
