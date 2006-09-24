@@ -1,4 +1,4 @@
-// $Id: PXComposerVisit.java,v 1.2 2005/01/14 21:49:48 jpanico Exp $
+// $Id: PXComposerVisit.java,v 1.3 2005/02/05 02:29:41 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,23 +18,20 @@
 
 package org.pixory.pxapplication;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
-
+import org.pixory.pxapplication.pages.composer.AdvancedConfiguration;
+import org.pixory.pxapplication.pages.composer.BasicConfiguration;
 import org.pixory.pxfoundation.PXFilePath;
 import org.pixory.pxfoundation.PXStringUtility;
 import org.pixory.pxfoundation.SZNotification;
-
-import org.pixory.pxmodel.PXConfigurationAttribute;
 import org.pixory.pxmodel.PXFileFilters;
+import org.pixory.pxmodel.PXSettings;
 import org.pixory.pxmodel.PXUserAccount;
 
-import org.pixory.pxapplication.pages.composer.AdvancedConfiguration;
-import org.pixory.pxapplication.pages.composer.BasicConfiguration;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PXComposerVisit extends PXApplicationVisit implements
 	SZNotification.Observer
@@ -141,41 +138,42 @@ public class PXComposerVisit extends PXApplicationVisit implements
 		_lightboxSelectionIndex = lightboxSelectionIndex;
 	}
 
-	private String[] getIgnoreDirectoryNames()
+    /**
+     * Previously this method fetched ignoreDirectories from each user
+     * I think this was just used for the adminUser. So now fetch it from Settings.
+     * So it isn't tied to any user anymore, but to global settings.
+     *
+     */
+    private String[] getIgnoreDirectoryNames()
 	{
 		if (_ignoreDirectoryNames == null)
 		{
-			PXUserAccount anAccount = this.getUserAccount();
 
-			LOG.debug( "getting ignore dir names for account: " + anAccount);
 
-			if (anAccount != null)
+            PXSettings settings = PXSettings.getSettings();
+            String anIgnoreString = settings.getIgnoreDirectories();
+
+			LOG.debug( "anIgnoreString: " + anIgnoreString);
+
+			if (anIgnoreString != null)
 			{
-				String anIgnoreString = (String) anAccount.getConfiguration( PXConfigurationAttribute.IGNORE_DIRECTORIES);
+				_ignoreDirectoryNames = PXStringUtility.tokens(anIgnoreString, IGNORE_DIRS_SEPARATOR);
 
-				LOG.debug( "anIgnoreString: " + anIgnoreString);
-
-				if (anIgnoreString != null)
+				if (_ignoreDirectoryNames != null)
 				{
-					_ignoreDirectoryNames = PXStringUtility.tokens(
-						anIgnoreString,
-						IGNORE_DIRS_SEPARATOR);
-
-					if (_ignoreDirectoryNames != null)
+					for (int i = 0; i < _ignoreDirectoryNames.length; i++)
 					{
-						for (int i = 0; i < _ignoreDirectoryNames.length; i++)
-						{
-							_ignoreDirectoryNames[i] = _ignoreDirectoryNames[i].trim();
-						}
+						_ignoreDirectoryNames[i] = _ignoreDirectoryNames[i].trim();
 					}
 				}
 			}
-			if (_ignoreDirectoryNames == null)
-			{
-				_ignoreDirectoryNames = new String[0];
-			}
-
+		 }
+		if (_ignoreDirectoryNames == null)
+		{
+			_ignoreDirectoryNames = new String[0];
 		}
+
+
 		if (_ignoreDirectoryNames.length > 0)
 		{
 			return _ignoreDirectoryNames;

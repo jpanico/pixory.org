@@ -1,4 +1,4 @@
-/// $Id: PXAlbumPageService.java,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+/// $Id: PXAlbumPageService.java,v 1.2 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -20,12 +20,6 @@ package org.pixory.pxapplication.components;
 
 
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
-import javax.servlet.ServletException;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.ApplicationRuntimeException;
@@ -37,14 +31,17 @@ import org.apache.tapestry.engine.ILink;
 import org.apache.tapestry.link.StaticLink;
 import org.apache.tapestry.request.RequestContext;
 import org.apache.tapestry.request.ResponseOutputStream;
-
-import org.pixory.pxfoundation.PXInvocation;
-import org.pixory.pxfoundation.PXMethodNotImplementedException;
-
-import org.pixory.pxtapestry.PXRequestContextUtility;
-
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationConfiguration;
+import org.pixory.pxfoundation.PXInvocation;
+import org.pixory.pxfoundation.PXMethodNotImplementedException;
+import org.pixory.pxmodel.PXSettings;
+import org.pixory.pxtapestry.PXRequestContextUtility;
+
+import javax.servlet.ServletException;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * For linking to ViewerAlbumPage pages
@@ -59,221 +56,221 @@ import org.pixory.pxapplication.PXApplicationConfiguration;
  */
 public class PXAlbumPageService extends AbstractService
 {
-	 private static final Log LOG = LogFactory.getLog( PXAlbumPageService.class);
+     private static final Log LOG = LogFactory.getLog( PXAlbumPageService.class);
 
-	public static final String NAME = "pxalbumpage";
+    public static final String NAME = "pxalbumpage";
 
-	public void service(
-		IEngineServiceView engine_,
-		IRequestCycle cycle_,
-		ResponseOutputStream output_)
-		throws ServletException, IOException
-	{
-		String[] context = this.getServiceContext( cycle_.getRequestContext());
+    public void service(
+        IEngineServiceView engine_,
+        IRequestCycle cycle_,
+        ResponseOutputStream output_)
+        throws ServletException, IOException
+    {
+        String[] context = this.getServiceContext( cycle_.getRequestContext());
 
-		if ((context == null) || (context.length < 1) || (context.length > 2))
-		{
-			String message = "wrong number of context parameters for service: "
-				+ this.getName();
+        if ((context == null) || (context.length < 1) || (context.length > 2))
+        {
+            String message = "wrong number of context parameters for service: "
+                + this.getName();
 
-			throw new ApplicationRuntimeException( message);
-		}
+            throw new ApplicationRuntimeException( message);
+        }
 
-		String targetPageName = context[0];
-		PXAlbumPage targetPage = null;
+        String targetPageName = context[0];
+        PXAlbumPage targetPage = null;
 
-		try
-		{
-			targetPage = (PXAlbumPage) cycle_.getPage( targetPageName);
-		}
-		catch (ClassCastException ex)
-		{
-			String message = "page: " + targetPage + " is not compatible with the expected interface for this service: " + PXAlbumPage.class;
-			throw new ApplicationRuntimeException( message, ex);
-		}
+        try
+        {
+            targetPage = (PXAlbumPage) cycle_.getPage( targetPageName);
+        }
+        catch (ClassCastException ex)
+        {
+            String message = "page: " + targetPage + " is not compatible with the expected interface for this service: " + PXAlbumPage.class;
+            throw new ApplicationRuntimeException( message, ex);
+        }
 
-		Object[] parameters = this.getParameters(cycle_);
+        Object[] parameters = this.getParameters(cycle_);
 
-		cycle_.setServiceParameters(parameters);
+        cycle_.setServiceParameters(parameters);
 
-		String albumId = null;
-		Integer albumPageNumber = null;
-		
-		if( (parameters != null) && (parameters.length > 0) )
-		{
-			albumId = (String)parameters[0];
-			
-			if (parameters.length > 1)
-			{
-				albumPageNumber = new Integer( (String)parameters[1]);
-			}
-		}
-		
-		targetPage.activateAlbumPage(albumId, albumPageNumber, cycle_);
+        String albumId = null;
+        Integer albumPageNumber = null;
 
-		cycle_.activate(targetPage);
+        if( (parameters != null) && (parameters.length > 0) )
+        {
+            albumId = (String)parameters[0];
 
-		if (context.length == 2)
-		{
-			String listenerMethodName = context[1];
-			Object[] listenerArgs = { cycle_ };
-			PXInvocation listenerInvocation = new PXInvocation(
-				listenerMethodName,
-				listenerArgs);
+            if (parameters.length > 1)
+            {
+                albumPageNumber = new Integer( (String)parameters[1]);
+            }
+        }
 
-			try
-			{
-				listenerInvocation.invoke( targetPage);
-			}
-			catch (Exception e)
-			{
-				String message = "could invoke listener method: "
-					+ listenerMethodName + " on target page: " + targetPageName;
-				throw new ApplicationRuntimeException( message, e);
-			}
-		}
-		
-		// Render the response.
-		engine_.renderResponse(cycle_, output_);
-	}
+        targetPage.activateAlbumPage(albumId, albumPageNumber, cycle_);
 
-	/**
-	 * I don't understand why this is in the IEngineService Interface. It does
-	 * not look generalized enough to me, and it is only called by the
-	 * corresponding Component anyhow.
-	 */
-	public ILink getLink(
-		IRequestCycle cycle_,
-		IComponent component_,
-		Object[] parameters_)
-	{
-		String message = "You should be using getLink(IRequestCycle,IComponent,String, String, Object[]) instead";
-		throw new PXMethodNotImplementedException( message);
-	}
-	
-	public static String constructUrl(
-		IRequestCycle cycle_,
-		IComponent component_,
-		String targetPageName_,
-		String listenerMethodName_,
-		String albumId_,
-		Integer albumPageNumber_,
-		boolean forceWan_)
-	{
-		String constructUrl = null;
-		
-		if (targetPageName_ == null)
-		{
-			String message = "Missing required parameter 'targetPageName_'";
+        cycle_.activate(targetPage);
 
-			throw new ApplicationRuntimeException( message, component_, null, null);
-		}
+        if (context.length == 2)
+        {
+            String listenerMethodName = context[1];
+            Object[] listenerArgs = { cycle_ };
+            PXInvocation listenerInvocation = new PXInvocation(
+                listenerMethodName,
+                listenerArgs);
 
-		if (albumId_ == null)
-		{
-			String message = "Missing required parameter 'albumId_'";
+            try
+            {
+                listenerInvocation.invoke( targetPage);
+            }
+            catch (Exception e)
+            {
+                String message = "could invoke listener method: "
+                    + listenerMethodName + " on target page: " + targetPageName;
+                throw new ApplicationRuntimeException( message, e);
+            }
+        }
 
-			throw new ApplicationRuntimeException( message, component_, null, null);
-		}
-		
-		List contextList = new ArrayList();
+        // Render the response.
+        engine_.renderResponse(cycle_, output_);
+    }
 
-		contextList.add( targetPageName_);
+    /**
+     * I don't understand why this is in the IEngineService Interface. It does
+     * not look generalized enough to me, and it is only called by the
+     * corresponding Component anyhow.
+     */
+    public ILink getLink(
+        IRequestCycle cycle_,
+        IComponent component_,
+        Object[] parameters_)
+    {
+        String message = "You should be using getLink(IRequestCycle,IComponent,String, String, Object[]) instead";
+        throw new PXMethodNotImplementedException( message);
+    }
 
-		if (listenerMethodName_ != null)
-		{
-			contextList.add( listenerMethodName_);
-		}
+    public static String constructUrl(
+        IRequestCycle cycle_,
+        IComponent component_,
+        String targetPageName_,
+        String listenerMethodName_,
+        String albumId_,
+        Integer albumPageNumber_,
+        boolean forceWan_)
+    {
+        String constructUrl = null;
 
-		String[] context = new String[contextList.size()];
+        if (targetPageName_ == null)
+        {
+            String message = "Missing required parameter 'targetPageName_'";
 
-		context = (String[]) contextList.toArray( context);
+            throw new ApplicationRuntimeException( message, component_, null, null);
+        }
 
-		List parameterList = new ArrayList();
+        if (albumId_ == null)
+        {
+            String message = "Missing required parameter 'albumId_'";
 
-		parameterList.add( albumId_);
+            throw new ApplicationRuntimeException( message, component_, null, null);
+        }
 
-		if (albumPageNumber_ != null)
-		{
-			parameterList.add( albumPageNumber_.toString());
-		}
+        List contextList = new ArrayList();
 
-		String[] parameters = new String[parameterList.size()];
+        contextList.add( targetPageName_);
 
-		parameters = (String[]) parameterList.toArray( parameters);
+        if (listenerMethodName_ != null)
+        {
+            contextList.add( listenerMethodName_);
+        }
 
-		PXAlbumPageService service = (PXAlbumPageService) cycle_.getEngine().getService(
-			NAME);
-		ILink link = service.constructLink(
-			cycle_,
-			NAME,
-			context,
-			parameters,
-			false);
+        String[] context = new String[contextList.size()];
 
-		if (link != null)
-		{
-			RequestContext requestContext = cycle_.getRequestContext();
-			boolean forWan = !PXRequestContextUtility.isRequestFromLan( requestContext);
+        context = (String[]) contextList.toArray( context);
 
-			if (forceWan_ || forWan)
-			{
-				PXApplication application = PXApplication.getApplication();
-				PXApplicationConfiguration configuration = application.getConfiguration();
+        List parameterList = new ArrayList();
 
-				String wanHostname = configuration.getWanHostname();
-				Integer wanPortInteger = configuration.getWanPort();
-				int wanPort = 0;
+        parameterList.add( albumId_);
 
-				if (wanPortInteger != null)
-				{
-					wanPort = wanPortInteger.intValue();
-				}
+        if (albumPageNumber_ != null)
+        {
+            parameterList.add( albumPageNumber_.toString());
+        }
 
-				constructUrl = link.getAbsoluteURL(
-					requestContext.getScheme(),
-					wanHostname,
-					wanPort,
-					null,
-					true);
-			}
-			else
-			{
-				constructUrl = link.getAbsoluteURL();
-			}
-		}
+        String[] parameters = new String[parameterList.size()];
 
-		return constructUrl;
-	}
-	
-	public ILink getLink(
-		IRequestCycle cycle_,
-		IComponent component_,
-		String targetPageName_,
-		String listenerMethodName_,
-		String albumId_,
-		Integer albumPageNumber_,
-		boolean forceWan_)
-	{
-		ILink getLink = null;
-		String url = constructUrl(
-			cycle_,
-			component_,
-			targetPageName_,
-			listenerMethodName_,
-			albumId_,
-			albumPageNumber_,
-			forceWan_);
+        parameters = (String[]) parameterList.toArray( parameters);
 
-		if (url != null)
-		{
-			getLink = new StaticLink( url);
-		}
-		return getLink;
-	}
-	
-	public String getName()
-	{
-		return NAME;
-	}
+        PXAlbumPageService service = (PXAlbumPageService) cycle_.getEngine().getService(
+            NAME);
+        ILink link = service.constructLink(
+            cycle_,
+            NAME,
+            context,
+            parameters,
+            false);
+
+        if (link != null)
+        {
+            RequestContext requestContext = cycle_.getRequestContext();
+            boolean forWan = !PXRequestContextUtility.isRequestFromLan( requestContext);
+
+            if (forceWan_ || forWan)
+            {
+                PXApplication application = PXApplication.getApplication();
+                PXApplicationConfiguration configuration = application.getConfiguration();
+
+                String wanHostname = PXSettings.getSettings().getWanHostname();
+                Integer wanPortInteger = configuration.getWanPort();
+                int wanPort = 0;
+
+                if (wanPortInteger != null)
+                {
+                    wanPort = wanPortInteger.intValue();
+                }
+
+                constructUrl = link.getAbsoluteURL(
+                    requestContext.getScheme(),
+                    wanHostname,
+                    wanPort,
+                    null,
+                    true);
+            }
+            else
+            {
+                constructUrl = link.getAbsoluteURL();
+            }
+        }
+
+        return constructUrl;
+    }
+
+    public ILink getLink(
+        IRequestCycle cycle_,
+        IComponent component_,
+        String targetPageName_,
+        String listenerMethodName_,
+        String albumId_,
+        Integer albumPageNumber_,
+        boolean forceWan_)
+    {
+        ILink getLink = null;
+        String url = constructUrl(
+            cycle_,
+            component_,
+            targetPageName_,
+            listenerMethodName_,
+            albumId_,
+            albumPageNumber_,
+            forceWan_);
+
+        if (url != null)
+        {
+            getLink = new StaticLink( url);
+        }
+        return getLink;
+    }
+
+    public String getName()
+    {
+        return NAME;
+    }
 }
