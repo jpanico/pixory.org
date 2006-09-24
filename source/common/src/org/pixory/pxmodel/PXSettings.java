@@ -186,4 +186,15 @@ public class PXSettings extends PXPersistentObject
 			LOG.warn( null, e);
 		}
     }
+
+    /**
+     * This method clears the imagefolder. This will trigger a new configuration, where
+     * the user can reenter all (including a new password)
+     *
+     */
+	public static void unconfigure() {
+		PXSettings settings = PXSettings.getSettings();
+		settings.setImageDirectory("");
+		PXSettings.updateSettings(settings);
+	}
 }

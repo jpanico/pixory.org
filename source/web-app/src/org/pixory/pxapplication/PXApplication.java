@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.8 2006/02/12 19:24:43 tsapul Exp $
+// $Id: PXApplication.java,v 1.9 2006/09/24 17:34:49 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -177,9 +177,10 @@ public class PXApplication extends PXApplicationServlet implements
 
 			if (aConfiguration.isPasswordResetRequested())
 			{
-				//PXUserAccount.unconfigureAdminAccount();
-                //RP changed this. I think this is deprecated. Log a warn to be sure
-                LOG.warn("Is password reset requesten occured. Did not expect this.");
+				//we want a new change to configure. We can do this by resetting the imagefolder.
+				// ....which is not very friendly
+				// @TODO refactor this 
+				PXSettings.unconfigure();
             }
 		}
 		catch (ServletException e)
