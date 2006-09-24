@@ -19,12 +19,11 @@
 
 package org.pixory.pxmodel;
 
-import java.util.List;
-
 import junit.framework.TestCase;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+
+import java.util.List;
 
 public class PXObjectStoreVersionTestCase extends TestCase
 {
@@ -78,7 +77,7 @@ public class PXObjectStoreVersionTestCase extends TestCase
 		List allVersions = PXObjectStoreVersion.getAllVersions();
 
 		assertNotNull( allVersions);
-		assertEquals( 4, allVersions.size());
+		assertEquals( 5, allVersions.size());
 
 		PXObjectStoreVersion theZeroVersion = PXObjectStoreVersion.getVersion( new Integer(
 			0));
@@ -88,11 +87,11 @@ public class PXObjectStoreVersionTestCase extends TestCase
 		List someVersions = PXObjectStoreVersion.getVersionsBetween( null, null);
 
 		assertNotNull( someVersions);
-		assertEquals( 4, someVersions.size());
+		assertEquals( 5, someVersions.size());
 
 		someVersions = PXObjectStoreVersion.getVersionsBetween(
-			new Integer( 4),
-			new Integer( 5));
+			new Integer( 5),
+			new Integer( 6));
 		assertNull( someVersions);
 	}
 

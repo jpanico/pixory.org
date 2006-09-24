@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreTestCase.java,v 1.3 2005/02/05 02:29:38 jpanico Exp $
+// $Id: PXObjectStoreTestCase.java,v 1.4 2006/02/12 19:26:17 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,22 +18,20 @@
 
 package org.pixory.pxmodel;
 
+import junit.framework.TestCase;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Expression;
+import org.pixory.pxfoundation.PXUUIDHexGenerator;
+
 import java.io.File;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-
-import junit.framework.TestCase;
-import org.hibernate.Criteria;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Expression;
-
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
-import org.pixory.pxfoundation.PXUUIDHexGenerator;
 
 /**
  * The idea here is to catch something in an ObjectStoreVersion upgrade that
@@ -118,7 +116,7 @@ public class PXObjectStoreTestCase extends TestCase
 		PXObjectStore aStore = PXModelTestSuite.upgradeVersionedObjectStore( aVersion);
 		Integer aStoreVersion = PXObjectStoreVersion.getDatabaseVersionNumber( aStore);
 
-		assertEquals( 3, aStoreVersion.intValue());
+		assertEquals( 4, aStoreVersion.intValue());
 
 		Session aSession = aStore.getThreadSession();
 		// first make sure we can read the Face that is already in the db
@@ -164,7 +162,7 @@ public class PXObjectStoreTestCase extends TestCase
 
 		Integer aStoreVersion = PXObjectStoreVersion.getDatabaseVersionNumber( aStore);
 
-		assertEquals( 3, aStoreVersion.intValue());
+		assertEquals( 4, aStoreVersion.intValue());
 
 		Session aSession = aStore.getThreadSession();
 		// first make sure we can read the Face that is already in the db
@@ -260,7 +258,7 @@ public class PXObjectStoreTestCase extends TestCase
 
 		Integer aStoreVersion = PXObjectStoreVersion.getDatabaseVersionNumber( aStore);
 
-		assertEquals( 3, aStoreVersion.intValue());
+		assertEquals( 4, aStoreVersion.intValue());
 
 		Session aSession = aStore.getThreadSession();
 		// first make sure we can read the Face that is already in the db
@@ -291,7 +289,7 @@ public class PXObjectStoreTestCase extends TestCase
 		Set someContacts = anAdmin.getContacts();
 
 		assertNotNull( someContacts);
-		//One item extra in database. However this one is being filtered since it has the smae hashcode.
+		//One item extra in database. However this one is being filtered since it has the same hashcode.
 		assertEquals( 31, someContacts.size());
 
 		aStore.closeThreadSession();
@@ -325,4 +323,102 @@ public class PXObjectStoreTestCase extends TestCase
 		aStore.teardown();
 		PXModelTestSuite.deleteTestDBs();
 	}
+
+    public void test3Upgrade() throws Exception{
+        Integer aVersion = new Integer(3);
+		PXObjectStore aStore = PXModelTestSuite.upgradeVersionedObjectStore( aVersion);
+
+		Integer aStoreVersion = PXObjectStoreVersion.getDatabaseVersionNumber( aStore);
+
+		assertEquals( 4, aStoreVersion.intValue());
+
+		Session aSession = aStore.getThreadSession();
+
+        // Just a quick check to see if we are testing against the correct db.
+        Criteria aCriteria = aSession.createCriteria( PXAlbumFace.class);
+
+		List someAlbums = aCriteria.list();
+
+		assertNotNull( someAlbums);
+		assertEquals( 1, someAlbums.size());
+        PXAlbumFace anAlbum = (PXAlbumFace) someAlbums.get( 0);
+
+		assertEquals( "album1", anAlbum.getName());
+
+
+        //ok this is the db I expected
+        //And is the new table added?
+        aCriteria = aSession.createCriteria(PXSettings.class);
+
+        List settings = aCriteria.list();
+        assertNotNull( settings);
+		assertEquals( 1, settings.size());
+        PXSettings pxSetting = (PXSettings)settings.get(0);
+        // look if imagefolder property is transferred correctly and old one removed
+        assertEquals("/Users/ronald/images",pxSetting.getImageDirectory());
+
+        String findQuery = "from org.pixory.pxmodel.PXUserAccount as userAccount where userAccount.isAdmin = TRUE";
+	    List someUsers = aSession.createQuery(findQuery).list();
+
+	    if ((someUsers != null) && (someUsers.size() > 0))
+        {
+          PXUserAccount adminUser = (PXUserAccount)someUsers.get(0);
+          String imageFolder = (String)adminUser.getConfiguration(PXConfigurationAttribute.IMAGE_ROOT);
+          String ignoreDirs = (String)adminUser.getConfiguration(PXConfigurationAttribute.IGNORE_DIRECTORIES);
+          assertEquals("", imageFolder);
+          assertEquals("", ignoreDirs);  
+        }
+
+        /*
+        the next tests are dependent on the data in the Preferences. This is a test on a local system
+         Ronald's MacBook. I don't want to add it manually, test it and then remove it. Perhaps I will later.
+        assertEquals(Boolean.TRUE,pxSetting.getAllowComposerWanlogin());
+
+        assertEquals(Boolean.FALSE, pxSetting.getAuthenticate());
+
+        assertEquals(Boolean.TRUE, pxSetting.getEnableBackthumb());
+
+        assertEquals(new Integer(6666), pxSetting.getFtpPort());
+
+        assertEquals(Boolean.TRUE, pxSetting.getInstalled());
+
+        assertEquals(Boolean.TRUE, pxSetting.getMaskWanPort());
+
+        assertEquals(new Integer(5555), pxSetting.getServletPort());
+
+        assertEquals("smtphost.nl" ,pxSetting.getSmtphost());
+
+        assertEquals("pass", pxSetting.getSmtppass());
+
+        assertEquals("user", pxSetting.getSmtpuser());
+
+        assertEquals("wop.nl",pxSetting.getWanHostname());
+*/
+
+        aStore.closeThreadSession();
+
+		aStore.teardown();
+		PXModelTestSuite.deleteTestDBs();
+
+    }
+
+    public void testShutdownScriptStore4() throws Exception{
+        PXObjectStore aStore = PXModelTestSuite.getLatestObjectStore();
+
+
+        //execute the new database shutdown procedure (OLD one is just SHUTDOWN)
+
+
+		aStore.teardown();
+
+        File aTestDataDir = PXModelTestSuite.getTestDataDirectory();
+        File latestDBDir = new File(aTestDataDir, "testdb." + PXObjectStoreVersion.getLatestVersionNumber());
+
+        String[] someDataFiles = latestDBDir.list();
+
+        //there should be 2 files. .properties and .script in Store4 instead of the extra .data
+        assertEquals( 2, someDataFiles.length);
+        PXModelTestSuite.deleteTestDBs();
+    }
+
 }

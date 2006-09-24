@@ -1,4 +1,4 @@
-// $Id: PXAlbumContentTestCase.java,v 1.2 2004/11/29 16:02:08 jpanico Exp $
+// $Id: PXAlbumContentTestCase.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,25 +18,21 @@
 
 package org.pixory.pxmodel;
 
+import junit.framework.TestCase;
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.pixory.pxfoundation.PXExtensionFileFilter;
+import org.pixory.pxfoundation.PXFileUtility;
+import org.pixory.pxfoundation.PXObjectUtility;
+import org.pixory.pximage.PXFileImage;
+import org.pixory.pximage.PXImage;
+import org.pixory.pximage.PXManagedThumbnail;
+import org.pixory.pxmodel.types.PageOrdering;
+
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
 import java.util.List;
-
-import junit.framework.TestCase;
-
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
-
-import org.pixory.pxfoundation.PXExtensionFileFilter;
-import org.pixory.pxfoundation.PXFileUtility;
-import org.pixory.pxfoundation.PXObjectUtility;
-
-import org.pixory.pximage.PXFileImage;
-import org.pixory.pximage.PXImage;
-import org.pixory.pximage.PXManagedThumbnail;
-
-import org.pixory.pxmodel.types.PageOrdering;
 
 public class PXAlbumContentTestCase extends TestCase
 {
@@ -140,9 +136,9 @@ public class PXAlbumContentTestCase extends TestCase
 		assertTrue( anAlbumContent.getPhotoCount() == 4);
 		assertEquals( anAlbumContent.getPhoto( 3).getName(), "04.jpg");
 
-		assertTrue( anAlbumContent.getIsPublic().booleanValue());
+		assertFalse( anAlbumContent.getIsPublic().booleanValue());
 		assertEquals(
-			PXAlbumContent.PUBLIC_SHARE_METHOD,
+			PXAlbumContent.URL_SHARE_METHOD,
 			anAlbumContent.getShareMethod());
 	}
 
@@ -213,7 +209,7 @@ public class PXAlbumContentTestCase extends TestCase
 		assertEquals( 4, somePhotos.size());
 
 		assertNotNull( someNonPrivatePhotos);
-		assertEquals( 3, someNonPrivatePhotos.size());
+		assertEquals( 4, someNonPrivatePhotos.size());
 
 		PXPhoto aPhoto = anAlbum.getPhotoAt( 0);
 
@@ -222,17 +218,17 @@ public class PXAlbumContentTestCase extends TestCase
 		someNonPrivatePhotos = anAlbum.getNonPrivatePhotos();
 
 		assertNotNull( someNonPrivatePhotos);
-		assertEquals( 2, someNonPrivatePhotos.size());
+		assertEquals( 3, someNonPrivatePhotos.size());
 
 		// was at 0, move to 3
 		anAlbum.movePhoto( aPhoto, 3);
 
 		aPhoto = anAlbum.getNonPrivatePhotoAt( 3);
 
-		assertNull( aPhoto);
+		assertNotNull( aPhoto);
 
 		aPhoto = anAlbum.getNonPrivatePhotoAt( 2);
-		assertEquals( "04.jpg", aPhoto.getName());
+		assertEquals( "03.jpg", aPhoto.getName());
 
 		aPhoto = anAlbum.getPhotoAt( 3);
 

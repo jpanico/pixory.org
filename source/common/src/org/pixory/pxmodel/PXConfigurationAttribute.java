@@ -1,4 +1,4 @@
-// $Id: PXConfigurationAttribute.java,v 1.3 2006/02/12 19:26:17 tsapul Exp $
+// $Id: PXConfigurationAttribute.java,v 1.4 2006/02/24 09:12:46 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -26,26 +26,42 @@ import org.apache.commons.lang.builder.HashCodeBuilder;
  */
 public class PXConfigurationAttribute extends PXPersistentObject
 {
-	public static final PXConfigurationAttribute IMAGE_ROOT = new PXConfigurationAttribute(
+    /**
+     * @deprecated Please now use PXSettings.getImageRoot
+     */
+    public static final PXConfigurationAttribute IMAGE_ROOT = new PXConfigurationAttribute(
 		"1",
 		"imageRoot",
 		PXAttributeType.STRING);
-	public static final PXConfigurationAttribute SMTP_AUTHENTICATE = new PXConfigurationAttribute(
+    /**
+    * @deprecated Please now use PXSettings.getSmtpAuthenticate
+    */
+    public static final PXConfigurationAttribute SMTP_AUTHENTICATE = new PXConfigurationAttribute(
 		"2",
 		"smtpAuthenticate",
 		PXAttributeType.BOOLEAN);
-	public static final PXConfigurationAttribute SMTP_USERNAME = new PXConfigurationAttribute(
+	/**
+     * @deprecated Please now use PXSettings.getSmtpUser
+    */
+    public static final PXConfigurationAttribute SMTP_USERNAME = new PXConfigurationAttribute(
 		"3",
 		"smtpUsername",
 		PXAttributeType.STRING);
+    /**
+     * @deprecated Please now use PXSettings.getSmtpPass
+     */
 	public static final PXConfigurationAttribute SMTP_PASSWORD = new PXConfigurationAttribute(
 		"4",
 		"smtpPassword",
 		PXAttributeType.STRING);
-	public static final PXConfigurationAttribute LIGHTBOX_IMAGE_QUALITY = new PXConfigurationAttribute(
+
+    public static final PXConfigurationAttribute LIGHTBOX_IMAGE_QUALITY = new PXConfigurationAttribute(
 		"5",
 		"lightboxImageQuality",
 		PXAttributeType.STRING);
+    /**
+     * @deprecated Please now use PXSettings.getIgnoreDirectories
+     */
 	public static final PXConfigurationAttribute IGNORE_DIRECTORIES = new PXConfigurationAttribute(
 		"6",
 		"ignoreDirectories",
