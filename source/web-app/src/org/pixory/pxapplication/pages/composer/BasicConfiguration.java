@@ -1,4 +1,4 @@
-// $Id: BasicConfiguration.java,v 1.2 2005/01/14 21:49:47 jpanico Exp $
+// $Id: BasicConfiguration.java,v 1.3 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,9 +18,6 @@
 
 package org.pixory.pxapplication.pages.composer;
 
-import java.util.Iterator;
-import java.util.Map;
-
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IBinding;
@@ -29,19 +26,19 @@ import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.PageRedirectException;
 import org.apache.tapestry.valid.IValidator;
 import org.apache.tapestry.valid.ValidField;
-
-import org.pixory.pxfoundation.SZNotification;
-
-import org.pixory.pxtapestry.PXRequestContextUtility;
-
-import org.pixory.pxmodel.PXConfigurationAttribute;
-import org.pixory.pxmodel.PXPerson;
-import org.pixory.pxmodel.PXUserAccount;
-
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationConfiguration;
 import org.pixory.pxapplication.PXApplicationVisit;
 import org.pixory.pxapplication.pages.Message;
+import org.pixory.pxfoundation.PXFilePath;
+import org.pixory.pxfoundation.SZNotification;
+import org.pixory.pxmodel.PXPerson;
+import org.pixory.pxmodel.PXSettings;
+import org.pixory.pxmodel.PXUserAccount;
+import org.pixory.pxtapestry.PXRequestContextUtility;
+
+import java.util.Iterator;
+import java.util.Map;
 
 public class BasicConfiguration extends ApplicationComposerFormPage
 {
@@ -175,8 +172,10 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 	{
 		if (_imageRoot == null)
 		{
-			_imageRoot = (String) this.getAdminAccount().getConfiguration(
-				PXConfigurationAttribute.IMAGE_ROOT);
+           PXFilePath filePath = getApplicationConfiguration().getImageRoot();
+           if (filePath != null){
+              _imageRoot = getApplicationConfiguration().getImageRoot().getPath();
+           }
 		}
 		return _imageRoot;
 	}
@@ -260,7 +259,7 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 	{
 		if (_smtpHost == null)
 		{
-			_smtpHost = this.getApplicationConfiguration().getSmtpHost();
+			_smtpHost = PXSettings.getSettings().getSmtphost();
 		}
 		return _smtpHost;
 	}
@@ -274,8 +273,9 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 	{
 		if (_smtpAuthenticate == null)
 		{
-			_smtpAuthenticate = this.getApplicationConfiguration().getSmtpAuth();
-		}
+		  _smtpAuthenticate = PXSettings.getSettings().getAuthenticate();
+
+        }
 		return _smtpAuthenticate;
 	}
 
@@ -288,7 +288,7 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 	{
 		if (_smtpUsername == null)
 		{
-			_smtpUsername = this.getApplicationConfiguration().getSmtpAuthUsername();
+			_smtpUsername = PXSettings.getSettings().getSmtpuser();
 		}
 		return _smtpUsername;
 	}
@@ -302,7 +302,7 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 	{
 		if (_smtpPassword == null)
 		{
-			_smtpPassword = this.getApplicationConfiguration().getSmtpAuthPassword();
+			_smtpPassword = PXSettings.getSettings().getSmtppass();
 		}
 		return _smtpPassword;
 	}
@@ -320,9 +320,6 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 		{
 			PXUserAccount account = this.getAdminAccount();
 
-			account.setConfiguration(
-				PXConfigurationAttribute.IMAGE_ROOT,
-				this.getImageRoot());
 			account.setUsername( this.getUsername());
 
 			String password = this.getPassword();
@@ -339,14 +336,17 @@ public class BasicConfiguration extends ApplicationComposerFormPage
 
 			PXUserAccount.saveAccount( account);
 
-			PXApplicationConfiguration applicationConfiguration = this.getApplicationConfiguration();
+	        PXSettings settings = PXSettings.getSettings();
 
-			applicationConfiguration.setSmtpHost( _smtpHost);
-			applicationConfiguration.setSmtpAuth( _smtpAuthenticate);
-			applicationConfiguration.setSmtpAuthUsername( _smtpUsername);
-			applicationConfiguration.setSmtpAuthPassword( _smtpPassword);
+			settings.setSmtphost( _smtpHost);
+			settings.setAuthenticate( _smtpAuthenticate);
+			settings.setSmtpuser( _smtpUsername);
+			settings.setSmtppass( _smtpPassword);
+            settings.setImageDirectory(_imageRoot);
 
-			PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
+            PXSettings.updateSettings(settings);
+
+            PXApplicationVisit visit = (PXApplicationVisit) this.getVisit();
 			visit.setUserAccount( account);
 
 			this.notifyChangeListeners();

@@ -1,4 +1,4 @@
-// $Id: AdvancedConfiguration.java,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+// $Id: AdvancedConfiguration.java,v 1.2 2005/02/05 02:29:40 jpanico Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -21,18 +21,13 @@ package org.pixory.pxapplication.pages.composer;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
-
-import org.pixory.pxfoundation.PXJob;
-import org.pixory.pxfoundation.SZNotification;
-
-import org.pixory.pxtapestry.PXRunning;
-
-import org.pixory.pxmodel.PXConfigurationAttribute;
-import org.pixory.pxmodel.PXUserAccount;
-
 import org.pixory.pxapplication.PXApplication;
 import org.pixory.pxapplication.PXApplicationConfiguration;
 import org.pixory.pxapplication.classes.PXRebuildStoreRunner;
+import org.pixory.pxfoundation.PXJob;
+import org.pixory.pxfoundation.SZNotification;
+import org.pixory.pxmodel.PXSettings;
+import org.pixory.pxtapestry.PXRunning;
 
 public class AdvancedConfiguration extends ApplicationComposerFormPage
 	implements PXRunning
@@ -52,17 +47,10 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	private Integer _ftpPort;
 	private Boolean _allowComposerWanLogin;
 	private Boolean _enableBackgroundThumbnailing;
-	private PXUserAccount _adminAccount;
-	private PXApplicationConfiguration _applicationConfiguration;
+    private String _ignoreDirectories;
 
-	public PXUserAccount getAdminAccount()
-	{
-		if (_adminAccount == null)
-		{
-			_adminAccount = PXUserAccount.getAdminAccount();
-		}
-		return _adminAccount;
-	}
+    private PXApplicationConfiguration _applicationConfiguration;
+
 
 	public PXApplicationConfiguration getApplicationConfiguration()
 	{
@@ -77,7 +65,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_wanHostname == null)
 		{
-			_wanHostname = this.getApplicationConfiguration().getWanHostname();
+			_wanHostname = PXSettings.getSettings().getWanHostname();
 		}
 		return _wanHostname;
 	}
@@ -91,7 +79,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_maskWanPort == null)
 		{
-			_maskWanPort = this.getApplicationConfiguration().getMaskWanPort();
+			_maskWanPort = PXSettings.getSettings().getMaskWanPort();
 		}
 		return _maskWanPort;
 	}
@@ -105,7 +93,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_port == null)
 		{
-			_port = this.getApplicationConfiguration().getConfiguredServletPort();
+			_port = PXSettings.getSettings().getServletPort();  //@dit was configuredServletPort
 		}
 		return _port;
 	}
@@ -119,7 +107,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_ftpPort == null)
 		{
-			_ftpPort = this.getApplicationConfiguration().getFtpPort();
+			_ftpPort = PXSettings.getSettings().getFtpPort();
 		}
 		return _ftpPort;
 	}
@@ -133,7 +121,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_enableBackgroundThumbnailing == null)
 		{
-			_enableBackgroundThumbnailing = this.getApplicationConfiguration().getBackgroundThumbnailingEnabled();
+			_enableBackgroundThumbnailing = PXSettings.getSettings().getEnableBackthumb();
 		}
 		return _enableBackgroundThumbnailing;
 	}
@@ -147,7 +135,7 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 	{
 		if (_allowComposerWanLogin == null)
 		{
-			_allowComposerWanLogin = this.getApplicationConfiguration().getAllowComposerWanLogin();
+			_allowComposerWanLogin = PXSettings.getSettings().getAllowComposerWanlogin();
 		}
 		return _allowComposerWanLogin;
 	}
@@ -159,15 +147,16 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 
 	public String getIgnoreDirectories()
 	{
-		return (String) this.getAdminAccount().getConfiguration(
-			PXConfigurationAttribute.IGNORE_DIRECTORIES);
+        if (_ignoreDirectories == null)
+		{
+			_ignoreDirectories = PXSettings.getSettings().getIgnoreDirectories();
+		}
+		return _ignoreDirectories;
 	}
 
 	public void setIgnoreDirectories(String ignoreDirectories)
 	{
-		this.getAdminAccount().setConfiguration(
-			PXConfigurationAttribute.IGNORE_DIRECTORIES,
-			ignoreDirectories);
+		_ignoreDirectories = ignoreDirectories;
 	}
 
 	public void submitForm(IRequestCycle cycle)
@@ -175,17 +164,17 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 		String aValidationFailure = this.validateFormValues( cycle);
 
 		if (aValidationFailure == null)
-		{
-			PXApplicationConfiguration theApplicationConfiguration = PXApplication.getApplication().getConfiguration();
+		{   
+            PXSettings settings = PXSettings.getSettings();
+            settings.setServletPort(_port);
+			settings.setFtpPort( _ftpPort);
+			settings.setWanHostname( _wanHostname);
+			settings.setMaskWanPort( _maskWanPort);
+			settings.setAllowComposerWanlogin( _allowComposerWanLogin);
+			settings.setEnableBackthumb( _enableBackgroundThumbnailing);
+            settings.setIgnoreDirectories(_ignoreDirectories);
+            PXSettings.updateSettings(settings);
 
-			theApplicationConfiguration.setConfiguredServletPort( _port);
-			theApplicationConfiguration.setFtpPort( _ftpPort);
-			theApplicationConfiguration.setWanHostname( _wanHostname);
-			theApplicationConfiguration.setMaskWanPort( _maskWanPort);
-			theApplicationConfiguration.setAllowComposerWanLogin( _allowComposerWanLogin);
-			theApplicationConfiguration.setBackgroundThumbnailingEnabled( _enableBackgroundThumbnailing);
-
-			PXUserAccount.saveAccount( this.getAdminAccount());
 
 			this.notifyChangeListeners();
 
@@ -285,7 +274,6 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 
 	public void detach()
 	{
-		_adminAccount = null;
 		_applicationConfiguration = null;
 
 		_wanHostname = null;
@@ -294,8 +282,9 @@ public class AdvancedConfiguration extends ApplicationComposerFormPage
 		_ftpPort = null;
 		_allowComposerWanLogin = null;
 		_enableBackgroundThumbnailing = null;
+        _ignoreDirectories = null;
 
-		super.detach();
+        super.detach();
 	}
 
 }
