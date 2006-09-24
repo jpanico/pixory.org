@@ -1,4 +1,4 @@
-// $Id: PXApplication.java,v 1.7 2006/01/20 10:53:20 tsapul Exp $
+// $Id: PXApplication.java,v 1.8 2006/02/12 19:24:43 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -18,47 +18,36 @@
 
 package org.pixory.pxapplication;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-
-import javax.servlet.ServletConfig;
-import javax.servlet.ServletContext;
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.apache.tapestry.IRequestCycle;
 import org.apache.tapestry.multipart.DefaultMultipartDecoder;
-
-import org.pixory.pxfoundation.PXFilePath;
-import org.pixory.pxfoundation.PXJob;
-import org.pixory.pxfoundation.PXLogConfiguration;
-import org.pixory.pxfoundation.PXPathUtility;
-import org.pixory.pxfoundation.SZNotification;
-
-import org.pixory.pxnet.PXServletUtility;
-
-import org.pixory.pxtapestry.PXApplicationServlet;
-import org.pixory.pxtapestry.PXImageService;
-
-import org.pixory.pxftp.PXFtpServer;
-
-import org.pixory.pxmodel.PXAlbumManager;
-import org.pixory.pxmodel.PXObjectStore;
-import org.pixory.pxmodel.PXObjectStoreException;
-import org.pixory.pxmodel.PXUserAccount;
-
 import org.pixory.pxapplication.classes.PXApplicationThumbnailer;
 import org.pixory.pxapplication.net.PXApplicationFtpConnectionDelegate;
 import org.pixory.pxapplication.pages.composer.AdvancedConfiguration;
 import org.pixory.pxapplication.pages.composer.BasicConfiguration;
+import org.pixory.pxfoundation.*;
+import org.pixory.pxftp.PXFtpServer;
+import org.pixory.pxmodel.PXAlbumManager;
+import org.pixory.pxmodel.PXObjectStore;
+import org.pixory.pxmodel.PXObjectStoreException;
+import org.pixory.pxmodel.PXSettings;
+import org.pixory.pxnet.PXServletUtility;
+import org.pixory.pxtapestry.PXApplicationServlet;
+import org.pixory.pxtapestry.PXImageService;
+
+import javax.servlet.ServletConfig;
+import javax.servlet.ServletContext;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.File;
+import java.io.IOException;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PXApplication extends PXApplicationServlet implements
 	SZNotification.Observer
@@ -117,14 +106,7 @@ public class PXApplication extends PXApplicationServlet implements
 			PXLogConfiguration.configure(dataloc);
 			LOG.info(Context.getDescription());
 			PXApplicationConfiguration aConfiguration = this.getConfiguration();
-			
-			// fetch the instance under which some settings are stored in the Preferences.
-			String instance = getInitParameter(USER_INSTANCE);
-			if (instance!=null && !instance.equals(""))
-			{	
-			   aConfiguration.setUserInstance(instance);
-			} 
-			
+
 			String aPath = dataloc + File.separator	+ "data" + File.separator + "pixory";
 
 		    String databasePath = PXPathUtility.pathByNormalizingSeparators(aPath);
@@ -141,12 +123,12 @@ public class PXApplication extends PXApplicationServlet implements
 
 			anObjectStore.viewWillOpen();
 
-			PXFilePath anImageRoot = aConfiguration.getImageRoot();
+            PXFilePath anImageRoot = aConfiguration.getImageRoot();
 
 			if (anImageRoot != null)
 			{
-				PXAlbumManager anAlbumManager = PXAlbumManager.getInstance();
-				anAlbumManager.setAlbumRoot( anImageRoot.getFile());
+            PXAlbumManager anAlbumManager = PXAlbumManager.getInstance();
+			anAlbumManager.setAlbumRoot( anImageRoot.getFile());
 			}
 
 			SZNotification.Center.defaultCenter().addObserver(
@@ -195,8 +177,10 @@ public class PXApplication extends PXApplicationServlet implements
 
 			if (aConfiguration.isPasswordResetRequested())
 			{
-				PXUserAccount.unconfigureAdminAccount();
-			}
+				//PXUserAccount.unconfigureAdminAccount();
+                //RP changed this. I think this is deprecated. Log a warn to be sure
+                LOG.warn("Is password reset requesten occured. Did not expect this.");
+            }
 		}
 		catch (ServletException e)
 		{
@@ -229,7 +213,7 @@ public class PXApplication extends PXApplicationServlet implements
 			_ftpServer = new PXFtpServer(
 				"PXApplicationFtpServer",
 				PXApplicationFtpConnectionDelegate.getInstance(),
-				this.getConfiguration().getFtpPort().intValue());
+				PXSettings.getSettings().getFtpPort().intValue());
 		}
 		return _ftpServer;
 	}
@@ -244,7 +228,7 @@ public class PXApplication extends PXApplicationServlet implements
 		{
 			PXJob aThumbnailerJob = this.getJob( BACKGROUND_THUMBNAILER_JOB_KEY);
 
-			if (this.getConfiguration().getBackgroundThumbnailingEnabled().booleanValue())
+			if (PXSettings.getSettings().getEnableBackthumb().booleanValue())
 			{
 				if ((aThumbnailerJob == null)
 					|| (aThumbnailerJob.getStatus() == PXJob.ABORTED))
