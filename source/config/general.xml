@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
- $Id: general.xml,v 1.6 2006/08/29 18:36:56 tsapul Exp $
+ $Id: general.xml,v 1.7 2006/09/24 20:55:23 tsapul Exp $
 
  Pixory - the personal image server
  Copyright 2004-2005 Joe Panico
@@ -52,7 +52,7 @@
 		<exclude name="xalan-2.7.0.jar"/>
 		<exclude name="serializer-2.7.0.jar"/>
 		
-		<exclude name="junit*.jar"/>
+		<exclude name="junit-3.8.2.jar"/>
 		
 	</fileset>
 	
@@ -64,7 +64,7 @@
 		<pathelement location="${common.build.dir}"/>
 		<pathelement location="${classes.build.dir}"/>
 		<path refid="external.classpath"/>
-		<pathelement location="${lib.dir}/junit*.jar"/>
+		<pathelement location="${lib.dir}/junit-3.8.2.jar"/>
 		<!-- needed by BrowserLauncher to find NSWorkSpace -->
 		<pathelement location="/System/Library/Java"/>
 	</path>
@@ -72,7 +72,7 @@
 	<path id="test.classpath">
 		<pathelement location="${test.dir}"/>
 		<path refid="external.classpath"/>
-		<pathelement location="${lib.dir}/junit*.jar"/>
+		<pathelement location="${lib.dir}/junit-3.8.2.jar"/>
 	</path>
 	
 	<path id="docgen.classpath">

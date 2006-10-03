@@ -1,4 +1,4 @@
-// $Id: PXObjectStoreTestCase.java,v 1.4 2006/02/12 19:26:17 tsapul Exp $
+// $Id: PXObjectStoreTestCase.java,v 1.5 2006/09/24 17:02:36 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -343,7 +343,7 @@ public class PXObjectStoreTestCase extends TestCase
 		assertEquals( 1, someAlbums.size());
         PXAlbumFace anAlbum = (PXAlbumFace) someAlbums.get( 0);
 
-		assertEquals( "album1", anAlbum.getName());
+		assertEquals( "Wintersport Ortisei", anAlbum.getName());
 
 
         //ok this is the db I expected

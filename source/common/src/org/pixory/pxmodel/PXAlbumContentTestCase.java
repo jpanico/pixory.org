@@ -1,4 +1,4 @@
-// $Id: PXAlbumContentTestCase.java,v 1.3 2005/02/05 02:29:39 jpanico Exp $
+// $Id: PXAlbumContentTestCase.java,v 1.4 2006/09/24 16:58:33 tsapul Exp $
 //
 // Pixory - the personal image server
 // Copyright 2004-2005 Joe Panico
@@ -135,7 +135,7 @@ public class PXAlbumContentTestCase extends TestCase
 			PXModelTestSuite.TEST_ALBUM_NAME);
 		assertTrue( anAlbumContent.getPhotoCount() == 4);
 		assertEquals( anAlbumContent.getPhoto( 3).getName(), "04.jpg");
-
+      
 		assertFalse( anAlbumContent.getIsPublic().booleanValue());
 		assertEquals(
 			PXAlbumContent.URL_SHARE_METHOD,
