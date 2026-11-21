@@ -1,0 +1,11 @@
+// Cloudflare Workers settings for pixory.org: serve the files in this repo as a static site.
+// There is no Worker script; every request is answered from the files below.
+{
+  "name": "pixory-org",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./",
+    // Missing pages get the standard 404 response.
+    "not_found_handling": "none"
+  }
+}

@@ -1,0 +1,5 @@
+# Files in this repo that are not part of the website (same format as .gitignore)
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
