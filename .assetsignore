@@ -3,3 +3,5 @@
 .gitignore
 .assetsignore
 wrangler.jsonc
+# Temporary files Wrangler writes in the repo folder while deploying
+.wrangler
