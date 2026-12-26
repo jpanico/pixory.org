@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="org.pixory.pxmodel.PXIdentity" 
+	       discriminator-value="identity"
+	       table="PX_IDENTITY"
+	       proxy="org.pixory.pxmodel.PXIdentity">
+      
+		<id column="id" name="id" type="string" unsaved-value="null">
+			<generator class="uuid.hex"/>
+		</id>
+		<discriminator column="type" type="string"/>
+		
+		<property name="name" type="string" not-null="true"/>
+  		<property name="isDeleted" type="boolean"/> 
+		
+		<set name="contactsOf" table="PX_CONTACT" lazy="true" inverse="true" >
+			<key column="to_id" />
+			<many-to-many class="org.pixory.pxmodel.PXPerson" column="from_id"/>
+		</set>
+		
+		<set name="groups" table="PX_MEMBERSHIP" lazy="true" inverse="true" >
+			<key column="to_id" />
+			<many-to-many class="org.pixory.pxmodel.PXGroup" column="from_id"/>
+		</set>
+		
+		<set name="invitationReceipts" cascade="all" lazy="true">
+			<key column="identity_id" />
+			<one-to-many class="org.pixory.pxmodel.PXInvitationRecipient" />
+		</set>
+		
+		<set name="toShares" cascade="all" lazy="true">
+			<key column="sharee_id" />
+			<one-to-many class="org.pixory.pxmodel.PXShare" />
+		</set>
+		
+		<subclass name="org.pixory.pxmodel.PXPerson" discriminator-value="person">
+			
+			<set name="emailAddresses" cascade="all" lazy="false">
+				<key column="person_id" />
+				<one-to-many class="org.pixory.pxmodel.PXEmailAddress" />
+			</set>
+		
+			<set name="contacts" table="PX_CONTACT" cascade="all" lazy="false">
+				<key column="from_id" />
+				<many-to-many class="org.pixory.pxmodel.PXIdentity" column="to_id"/>
+			</set>
+			
+			<set name="userAccounts" cascade="all" lazy="false">
+				<key column="person_id" />
+				<one-to-many class="org.pixory.pxmodel.PXUserAccount" />
+			</set>
+
+		</subclass>
+		
+		<subclass name="org.pixory.pxmodel.PXGroup" discriminator-value="group">
+		
+			<set name="members" table="PX_MEMBERSHIP" lazy="true" >
+				<key column="from_id" />
+				<many-to-many class="org.pixory.pxmodel.PXIdentity" column="to_id"/>
+			</set>
+			
+		</subclass>
+		
+	</class>  
+
+</hibernate-mapping>
+

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXGridFrame.jwc,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.pixory.pxtapestry.PXGridFrame" allow-body="yes" allow-informal-parameters="no">
+
+	<parameter name="source" type="java.util.List" direction="custom">
+		<description>
+		The source of values.
+		</description>
+	</parameter>
+	<parameter name="numRows" type="int" direction="custom" required="yes"/>
+	<parameter name="numColumns" type="int" direction="custom" required="yes"/>
+	<parameter name="value" direction="custom">
+		<description>
+		If provided, then on each iteration, the value property is updated.
+		</description>
+	</parameter>
+	<parameter name="startIndex" direction="custom"/>
+	<parameter name="gridFrameTableClass" direction="custom">
+		<description>
+		css class for grid table that holds cells
+		</description>
+	</parameter>
+	<parameter name="gridCellClass" direction="custom">
+		<description>
+		css class for grid table cells
+		</description>
+	</parameter>
+
+	<component id="gridFrameTable" type="Any">
+		<static-binding name="element">table</static-binding>
+		<inherited-binding name="class" parameter-name="gridFrameTableClass"/> 
+	</component>
+
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="rowIndexes"/>
+		<binding name="value" expression="currentRowIndex"/>
+	</component>
+
+	<component id="columnIterator" type="Foreach">
+		<binding name="source" expression="columnIndexes"/>
+		<binding name="value" expression="currentColumnIndex"/>
+	</component>
+
+	<component id="gridCell" type="Any">
+		<static-binding name="element">td</static-binding>
+		<inherited-binding name="class" parameter-name="gridCellClass"/> 
+		<binding name="width" expression="cellWidthString"/>
+		<binding name="height" expression="cellHeightString"/>
+	</component>
+
+	<component id="cellHasContents" type="Conditional">
+		<binding name="condition" expression="hasCurrentCell"/>
+	</component>
+
+	<component id="wrapped" type="RenderBody"/>
+
+</component-specification>

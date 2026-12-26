@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<!-- Area labels -->
+	<entry key="photos-area-label">photos</entry>
+	<entry key="contacts-area-label">contacts</entry>
+	<entry key="sharing-area-label">sharing</entry>
+	<entry key="configure-area-label">configure</entry>
+	<entry key="logout-area-label">logout</entry>
+	
+	<!-- Section labels -->
+	<entry key="byalbum-section-label">by album</entry>
+	<entry key="individuals-section-label">individuals</entry>
+	<entry key="groups-section-label">groups</entry>
+	<entry key="sharing-section-label">sharing</entry>
+	<entry key="basic-section-label">basic</entry>
+	<entry key="advanced-section-label">advanced</entry>
+	<entry key="advanced-section-label">advanced</entry>
+	<entry key="album-properties-section-label">album props.</entry>
+	
+	<!-- page labels -->
+	<entry key="lightbox-label">lightbox</entry>
+	<entry key="album-attributes-editor-label">attributes</entry>
+	<entry key="album-flow-editor-label">flow</entry>
+	<entry key="album-sharing-editor-label">sharing</entry>
+	<entry key="album-cover-editor-label">cover</entry>
+	<entry key="album-invitor-label">invite</entry>
+	<entry key="album-transfer-label">transfer</entry>
+	
+	<entry key="album-page-editor-label">page text</entry>
+	<entry key="photo-info-editor-label">photo info</entry>
+	
+	<entry key="individual-list-editor-label">individuals</entry>
+	<entry key="group-list-editor-label">groups</entry>
+	
+	<entry key="individual-info-editor-label">indiv. info</entry>
+	<entry key="group-info-editor-label">group info</entry>
+	
+	<entry key="memberships-label">memberships</entry>
+	<entry key="identity-shares-label">sharing</entry>
+	
+	<!-- static StaticSubject labels -->
+	<entry key="individuals-subject-label">individuals</entry>
+	<entry key="groups-subject-label">groups</entry>
+	<entry key="sharing-subject-label">sharing</entry>
+	<entry key="basic-configuration-subject-label">basic</entry>
+	<entry key="advanced-configuration-subject-label">advanced</entry>
+	<entry key="album-properties-configuration-subject-label">property sets</entry>
+	
+</properties>
+

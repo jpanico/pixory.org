@@ -1,0 +1,127 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AlbumPage.html,v 1.1 2004/11/23 04:10:16 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004-2005 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<table id="content_table">
+			<tr>
+				<td>
+					<table id="album_header_table"  >
+						<tr >
+							<td id="album_name_cell">
+								<span jwcid="albumName"/>
+							</td>
+	
+							<td id="album_control_cell">
+								<table class="thintable">
+									<tr>
+										<td class="button">
+											<span jwcid="homeLink">
+												<span jwcid="homeIcon"/>
+											</span>
+										</td>
+										<td class="button">
+											<span jwcid="indexLink">
+												<span jwcid="indexIcon"/>
+											</span>
+										</td>
+										<td class="control">
+											<span jwcid="control"/>
+										</td>
+										<td class="label">
+											<span jwcid="pageLabel"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+					</table> <!-- album_header_table -->
+	
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+			<tr>
+				<td >
+					<table class="album_image_table">
+						<tr >
+							<td >
+								<span jwcid="hasPageImage">
+									<table class="thintable">
+										<tr>
+											<td class="image_properties">
+												<span jwcid="showImageProperties">
+													<span jwcid="imagePropertiesString"/>
+												</span>
+											</td>
+											<td >
+												<span jwcid="showImageMetadata">
+													<span jwcid="popoutImageMetadataLink">
+														<span jwcid="infoPageImage"/>
+													</span>
+												</span>
+											</td>
+										</tr>
+										<tr>
+											<td colspan="2"><span jwcid="popoutFullPhotoLink"><span jwcid="pageImage" class="image"/></span></td>
+										</tr>
+									</table> <!-- thintable -->
+								</span>
+								<span jwcid="hasNoPageImage">
+									<span key="missing-image"/>
+								</span>
+							</td>
+						</tr>
+						<span jwcid="shouldDisplayFilename">
+							<tr>
+								<span jwcid="filenameCell" >
+									<span jwcid="albumPageFileName"/>
+								</span>
+							</tr>
+						</span>
+						<tr >
+							<span jwcid="captionCell" >
+								<span jwcid="imageCaption"/>
+							</span>
+						</tr>
+					</table> <!-- album_image_table -->
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+			<tr>
+				<td class="album_narrative_cell" >
+					<span jwcid="pageNarrative"/>
+				</td>
+			</tr>
+	
+		</table>
+	
+	</span>
+
+</span>

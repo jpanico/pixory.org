@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXPropertiesTable.jwc,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.pixory.pxtapestry.PXPropertiesTable" allow-informal-parameters="yes">
+
+	<parameter name="properties" type="java.util.Map" required="no" direction="in"/> 
+	<parameter name="tableStyleClass" required="no" direction="custom"/> 
+	<parameter name="tableCaption" required="no" direction="custom"/> 
+  
+	<bean name="propertyClass" class="org.apache.tapestry.bean.EvenOdd"/>
+	
+	<component id="tableTable" type="Any">
+		<static-binding name="element">table</static-binding>
+		<inherited-binding name="class" parameter-name="tableStyleClass"/> 
+	</component>
+        
+	<component id="insertCaption" type="Insert">
+		<inherited-binding name="value" parameter-name="tableCaption"/> 
+	</component>
+        	
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="keys"/>
+		<binding name="value" expression="key"/>
+		<static-binding name="element">tr</static-binding>
+		<binding name="class" expression="beans.propertyClass.next"/>
+	</component>
+
+	<component id="insertKey" type="Insert">
+		<binding name="value" expression="components.rowIterator.value"/>
+	</component>
+
+	<component id="insertValue" type="Insert">
+		<binding name="value" expression="value"/>
+	</component>
+
+</component-specification>

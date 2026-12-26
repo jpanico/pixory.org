@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXShowMessage.jwc,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+	
+<component-specification class="org.pixory.pxtapestry.PXShowMessage" allow-informal-parameters="no">
+  
+	<parameter name="message" type="java.lang.String" required="no"/>
+	<parameter name="type" type="org.pixory.pxtapestry.PXShowMessage.MessageType" direction="custom" required="yes"/>
+	<parameter name="runningRefresh" type="java.lang.Integer" direction="custom" required="no"/>
+  
+	<component id="signIcon" type="Image">
+		<binding name="image" expression="signIcon"/>
+	</component>
+
+	<component id="showSign" type="Conditional">
+		<inherited-binding name="condition" parameter-name="message"/>
+	</component>
+
+	<component id="showMessage" type="Conditional">
+		<inherited-binding name="condition" parameter-name="message"/>
+	</component>
+  
+	<component id="messageCell" type="Any">
+		<static-binding name="element">td</static-binding>
+        <binding name="class" expression="messageCellCssClass"/>
+	</component>
+	
+    <component id="insertMessage"  type="InsertText">
+        <inherited-binding name="value" parameter-name="message"/>
+    </component>
+
+    <component id="includeRunningLink" type="Conditional">
+        <binding name="condition" expression="includeRunningLink"/>
+    </component>
+
+    <component id="runningLink"  type="DirectLink">
+        <binding name="listener" expression="listeners.checkRunning"/>
+    </component>
+  
+    <private-asset name="successSignIcon" resource-path="/org/pixory/pxtapestry/success.icon.32.png"/>
+    <private-asset name="warnSignIcon" resource-path="/org/pixory/pxtapestry/warn.icon.32.png"/>
+    <private-asset name="errorSignIcon" resource-path="/org/pixory/pxtapestry/error.icon.32.png"/>
+    <private-asset name="runningSignIcon" resource-path="/org/pixory/pxtapestry/running.icon.33.gif"/>
+
+</component-specification>

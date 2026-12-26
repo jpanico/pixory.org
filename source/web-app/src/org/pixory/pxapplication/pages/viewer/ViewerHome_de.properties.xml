@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="public-albums">Publizierte Fotoalben</entry>
+	<entry key="by">von</entry>
+	<entry key="albums-for-you">Meine Alben</entry>
+	<entry key="from">von</entry>
+	<entry key="if-you-were-logged-in-message">Wenn Sie angemeldet sind, können Sie noch mehr sehen. Hier bitte anmelden.</entry>
+	<entry key="welcome">Willkommen</entry>
+	<entry key="logout">Abmelden</entry>
+	<entry key="sorry-no-albums-message">Keine Alben publiziert für </entry>
+	<entry key="begins">Beginn</entry>
+	<entry key="images">Bilder</entry>
+	
+	<entry key="date-format-pattern">d. MMM.</entry>
+</properties>
+

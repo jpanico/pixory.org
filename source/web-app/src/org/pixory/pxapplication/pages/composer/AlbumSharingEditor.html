@@ -1,0 +1,132 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AlbumSharingEditor.html,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004-2005 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<span jwcid="scripts"/>
+	
+		<table class="thintable">
+	
+			<tr>
+				<td class="editor_content_cell">
+					<table class="editor_table">
+						
+						<span jwcid="form">
+						<tr>
+							<td class="thintable">
+								<table class="thintable">
+									<tr>
+										<td class="submit_cell">
+											<span jwcid="saveButton" class="submit_button"/>
+										</td>
+										<td class="message_cell">
+											<span jwcid="showMessage"/>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<tr>
+							<td >
+								<hr/>
+							</td>
+						</tr>
+						<tr>
+							<td class="group_cell">
+								<table class="wide_group_table">
+									<tr>
+										<td colspan="2" class="heading">
+											<span key="album-sharing-label"/>
+										</td>
+									</tr>
+									<tr>
+										<td class="label">
+											<span key="share-this-label"/>
+										</td>
+										<td class="form_cell">
+											<span jwcid="shareMethodSelection" class="form_field"/>
+											<span jwcid="submitMethodField" />
+											<span jwcid="contactsField" />
+										</td>
+									</tr>
+																	
+								</table> <!-- group_table -->
+	
+							</td>
+						</tr>
+						</span> <!-- end form -->
+						
+						<span jwcid="showShares">
+						<tr>
+							<td >
+								<hr/>
+							</td>
+						</tr>
+						
+						<tr>
+							<td class="group_cell">
+								<table class="editor_table">
+									<tr>
+										<td class="heading" colspan="3">
+											<span key="share-with-label"/>
+										</td>
+									</tr>
+									<tr>
+										<td class="type_header">
+											<span key="type"/>
+										</td>
+										<td class="name_header">
+											<span key="name"/>
+										</td>
+										<td class="contact_selector_icon">
+											<span jwcid="popoutContactsLink">
+												<span jwcid="contactImage"/>
+											</span>
+										</td>
+									</tr>
+									<span jwcid="rowIterator">
+										<td>
+											<span jwcid="rowTypeImage" />
+										</td>
+										<td colspan="2">
+											<span jwcid="selectRowLink">
+												<span jwcid="rowName" />
+											</span>
+										</td>
+									</span>
+	
+								</table> <!-- rowgroup_table -->
+	
+							</td>
+						</tr>
+						</span>
+						
+					</table> <!-- editor_table -->
+					
+				</td>
+			</tr>
+	
+		</table> <!-- end thintable -->
+	
+	</span> <!-- end pageDecorator -->
+
+</span>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumPage.page,v 1.3 2004/12/20 16:38:11 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.viewer.AlbumPage">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+	<component id="albumName" type="Insert">
+		<binding name="value" expression="albumContent.displayName"/>
+	</component>
+
+	<component id="homeLink" type="ExternalLink">
+		<static-binding name="page">Home</static-binding>
+		<message-binding name="title" key="home"/>
+	</component>
+	
+	<component id="homeIcon" type="Image">
+		<binding name="image" expression="assets.homeIcon"/>
+	</component>
+	
+	<component id="indexLink" type="PXAlbumPageLink">
+		<static-binding name="page">AlbumIndex</static-binding>
+		<binding name="albumId" expression="albumId"/>
+		<binding name="albumPageNumber" expression="pageNumber"/>
+		<message-binding name="title" key="index"/>
+	</component>
+
+	<component id="indexIcon" type="Image">
+		<binding name="image" expression="assets.indexIcon"/>
+	</component>
+
+	<component id="control" type="pxtapestry:PXPagingControl">
+		<binding name="firstLinkUrl" expression="firstPageUrl"/>
+		<binding name="previousLinkUrl" expression="previousPageUrl"/>
+		<binding name="nextLinkUrl" expression="nextPageUrl"/>
+		<binding name="lastLinkUrl" expression="lastPageUrl"/>
+	</component>
+
+	<component id="pageLabel" type="Insert">
+		<binding name="value" expression="pageLabel"/>
+	</component>
+
+	<component id="showImageProperties" type="Conditional">
+		<binding name="condition" expression="showImageProperties"/>
+	</component>
+
+	<component id="imagePropertiesString" type="Insert">
+		<binding name="value" expression="imagePropertiesString"/>
+	</component>
+
+	<component id="showImageMetadata" type="Conditional">
+		<binding name="condition" expression="showImageMetadata"/>
+	</component>
+
+	<component id="popoutImageMetadataLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@IMAGE_METADATA_WINDOW_HEIGHT"/>
+		<binding name="url" expression="imageMetadataUrl"/>
+	</component>
+
+	<component id="infoPageImage" type="Image">
+		<binding name="image" expression="assets.infoIcon"/>
+		<message-binding name="title" key="photo-info-label"/>
+	</component>
+
+	<component id="popoutFullPhotoLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@FULLPHOTO_POPOUT_WINDOW_NAME"/>
+		<binding name="url" expression="fullPhotoUrl"/>
+		<binding name="windowHeight" expression="popoutWindowHeight"/>
+		<binding name="windowWidth" expression="popoutWindowWidth"/>
+	</component>
+
+	<component id="hasPageImage" type="Conditional">
+		<binding name="condition" expression="hasPageImage"/>
+	</component>
+
+	<component id="hasNoPageImage" type="Conditional">
+		<binding name="condition" expression="! hasPageImage"/>
+	</component>
+
+	<component id="pageImage" type="pxtapestry:PXImageComponent">
+		<binding name="image" expression="pageImage"/>
+		<message-binding name="title" key="click-on-image"/>
+	</component>
+
+	<component id="shouldDisplayFilename" type="Conditional">
+		<binding name="condition" expression="albumContent.displayFilenames"/>
+	</component>
+	
+	<component id="filenameCell" type="Any">
+		<static-binding name="element">td</static-binding>
+		<static-binding name="class">filename</static-binding>
+		<binding name="width" expression="pageImageWidth"/>
+	</component>
+	
+	<component id="albumPageFileName" type="Insert">
+		<binding name="value" expression="photo.name"/>
+	</component>
+	
+	<component id="captionCell" type="Any">
+		<static-binding name="element">td</static-binding>
+		<static-binding name="class">caption</static-binding>
+		<binding name="width" expression="pageImageWidth"/>
+	</component>
+	
+	<component id="imageCaption" type="Insert">
+		<binding name="value" expression="photo.caption"/>
+	</component>
+
+	<component id="pageNarrative" type="InsertText">
+		<binding name="value" expression="photo.narrative"/>
+	</component>
+
+	<context-asset name="homeIcon" path="/images/home.24.gif"/>
+	
+	<context-asset name="indexIcon" path="/images/index.24.gif"/>
+
+	<context-asset name="infoIcon" path="/images/info.13.gif"/>
+
+</page-specification>

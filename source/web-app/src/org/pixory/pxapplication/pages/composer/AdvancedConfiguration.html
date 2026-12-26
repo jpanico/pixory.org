@@ -1,0 +1,216 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: AdvancedConfiguration.html,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004-2005 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+
+	<span jwcid="pageDecorator">
+	
+	
+		<span jwcid="form">
+		<table class="editor_table">
+			<tr>
+				<td class="thintable">
+					<table class="thintable">
+						<tr>
+							<td class="submit_cell">
+								<span jwcid="saveButton" class="submit_button"/>
+							</td>
+							<td class="message_cell">
+								<span jwcid="showMessage"/>
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td >
+					<hr/>
+				</td>
+			</tr>
+			
+			<tr>
+				<td class="group_cell">
+					<table class="wide_group_table">
+						<tr>
+							<td colspan="2" class="heading">
+								<span key="network-label"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span jwcid="wanHostnameLabel"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="wanHostnameField" class="long_text_field"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span key="mask-wan-port-label"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="maskWanPortCheckbox" class="form_field"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span jwcid="portLabel"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="portField" class="short_text_field"/>
+								<span class="footnote">
+									*
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span jwcid="ftpPortLabel"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="ftpPortField" class="short_text_field"/>
+								<span class="footnote">
+									*
+								</span>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span key="allow-wan-login-label"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="allowComposerWanLoginCheckbox" class="form_field"/>
+							</td>
+						</tr>
+	
+					</table> <!-- wide_group_table -->
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td class="group_cell">
+					<table class="wide_group_table">
+						<tr>
+							<td colspan="2" class="heading">
+								<span key="scaled-images-label"/>
+							</td>
+						</tr>
+						<tr>
+							<td class="label">
+								<span key="background-thumbnailing-label"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="enableBackgroundThumbnailingCheckbox" class="form_field"/>
+							</td>
+						</tr>
+	
+					</table> <!-- wide_group_table -->
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td class="group_cell">
+					<table class="wide_group_table">
+						<tr>
+							<td colspan="2" class="heading">
+								<span key="indexing-label"/>
+							</td>
+						</tr>
+	
+						<tr>
+							<td class="label">
+								<span key="rebuild-label"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="rebuildStoreLink" class="text_button" style="color: black;">
+									<span key="now"/>
+								</span>
+							</td>
+						</tr>
+												
+					</table> <!-- wide_group_table -->
+				</td>
+			</tr>
+			
+			<tr>
+				<td>
+					<hr/>
+				</td>
+			</tr>
+	
+			<tr>
+				<td class="group_cell">
+					<table class="wide_group_table">
+						<tr>
+							<td colspan="2" class="heading">
+								<span key="ignore-directories-label"/>
+							</td>
+						</tr>
+	
+						<tr>
+							<td class="label">
+								<span key="ignore-directories-names-label"/>
+							</td>
+							<td class="form_cell">
+								<span jwcid="ignoreDirectoriesField" class="long_text_field"/>
+								<span class="footnote">
+									+
+								</span>
+							</td>
+						</tr>
+	
+						<!-- spacer row -->
+						<tr>
+							<td colspan="2" >
+								&nbsp; 
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" class="footnote">
+								* &nbsp; <span key="required"/>
+							</td>
+						</tr>
+						<tr>
+							<td colspan="2" class="footnote">
+											+ &nbsp; <span key="comma-separated-list"/> 
+							</td>
+						</tr>
+	
+					</table> <!-- wide_group_table -->
+				</td>
+			</tr>
+		</table> <!-- editor_table -->
+		</span> <!-- end form -->
+	
+	</span>
+
+</span>

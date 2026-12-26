@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: Memberships.page,v 1.1 2004/11/23 04:10:34 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.Memberships">
+  
+	<component id="pageDecorator" type="ComposerDecorator"/>
+
+	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+	
+	<component id="identityName" type="Insert">
+		<binding name="value" expression="contactName"/>
+	</component>
+	
+	<component id="hasMemberships" type="Conditional">
+		<binding name="condition" expression="hasMemberships"/>
+	</component>
+	
+	<component id="hasNoMemberships" type="Conditional">
+		<binding name="condition" expression="! hasMemberships"/>
+	</component>
+	
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="rows"/>
+		<binding name="value" expression="row"/>
+		<static-binding name="element">tr</static-binding>
+		<binding name="class" expression="beans.rowClass.next"/>
+	</component>
+	
+	<component id="selectRowLink" type="ActionLink">
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowName" type="Insert">
+		<binding name="value" expression="row.name"/>
+	</component>
+	
+</page-specification>

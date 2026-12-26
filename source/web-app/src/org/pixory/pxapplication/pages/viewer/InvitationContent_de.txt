@@ -1,0 +1,22 @@
+{user.message}
+	
+----------------------------------------------------------------------------	
+Sie wurden von {sender.name} eingeladen ein Fotoalbum mit dem Titel
+"{album.name}" anzuschauen. Um das Album anzusehen, benutzen Sie bitte
+die folgende URL: 
+
+{album.url}
+{if display.credentials}
+
+
+Sie werden nach dem Benutzernamen und einem Passwort gefragt:
+
+Benutzername: {recipient.username}
+Passwort    : {recipient.password}
+{endif display.credentials}
+
+
+viele Grüße,
+
+Ihr Team Pixory
+

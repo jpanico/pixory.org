@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+ $Id: log.configuration.run.xml,v 1.9 2005/02/05 02:29:42 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+
+<log4j:configuration xmlns:log4j='http://jakarta.apache.org/log4j/' debug="false">
+
+	<appender name="stdout" class="org.apache.log4j.ConsoleAppender">
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="%d{HH:mm:ss,SSS} %p (%t) [%C{4} %M] - %m%n"/>
+		</layout>
+	</appender>
+
+	<category name="org.pixory" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<category name="org.pixory.pxfoundation.PXStringBundle" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+			   
+	<category name="org.pixory.pxapplication.PXNavigationTree" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<category name="org.mortbay" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<category name="org.apache" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+			   
+	<category name="org.apache.tapestry" additivity="false">
+		<priority value="info" />
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<!-- this configures debugging information for the mail system -->
+	<category name="org.pixory.pxnet.PXMailSender" additivity="false">
+		<priority value="info"/>
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<!-- this configures hibernate (object-relational mapping) -->
+	<category name="org.hibernate" additivity="false">
+		<priority value="info"/>
+		<appender-ref ref="stdout" />
+	</category>
+
+	<!-- turns off the incredibly spammy property handling stuff -->
+	<category name="org.apache.tapestry.util.prop" additivity="false">
+		<priority value="info"/>
+		<appender-ref ref="stdout" />
+	</category>
+	
+	<!-- turns off the incredibly spammy enahce handling stuff -->
+	<category name="org.apache.tapestry.enhance" additivity="false">
+		<priority value="info"/>
+		<appender-ref ref="stdout" />
+	</category>
+
+	<root>
+		<priority value ="info" />
+		<appender-ref ref="stdout" />
+	</root>
+
+</log4j:configuration>

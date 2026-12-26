@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: PXTapestry.library,v 1.1 2004/11/23 03:47:05 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE library-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+	
+<library-specification>
+
+    <service name="pximage" class="org.pixory.pxtapestry.PXImageService"/>
+        
+    <component-type type="PXImageComponent" specification-path="/org/pixory/pxtapestry/PXImageComponent.jwc"/>
+    <component-type type="PXPageDecorator" specification-path="/org/pixory/pxtapestry/PXPageDecorator.jwc"/>
+    <component-type type="PXMenuBar" specification-path="/org/pixory/pxtapestry/PXMenuBar.jwc"/>
+    <component-type type="PXPathBar" specification-path="/org/pixory/pxtapestry/PXPathBar.jwc"/>
+    <component-type type="PXPopoutLink" specification-path="/org/pixory/pxtapestry/PXPopoutLink.jwc"/>
+    <component-type type="PXShowMessage" specification-path="/org/pixory/pxtapestry/PXShowMessage.jwc"/>
+    <component-type type="PXMenuPane" specification-path="/org/pixory/pxtapestry/PXMenuPane.jwc"/>
+    <component-type type="PXListTraversor" specification-path="/org/pixory/pxtapestry/PXListTraversor.jwc"/>
+    <component-type type="PXPagingControl" specification-path="/org/pixory/pxtapestry/PXPagingControl.jwc"/>
+    <component-type type="PXPropertiesTable" specification-path="/org/pixory/pxtapestry/PXPropertiesTable.jwc"/>
+    <component-type type="PXGrid" specification-path="/org/pixory/pxtapestry/PXGrid.jwc"/>
+    <component-type type="PXGridFrame" specification-path="/org/pixory/pxtapestry/PXGridFrame.jwc"/>
+    <component-type type="PXDatePicker" specification-path="/org/pixory/pxtapestry/PXDatePicker.jwc"/>
+
+</library-specification>

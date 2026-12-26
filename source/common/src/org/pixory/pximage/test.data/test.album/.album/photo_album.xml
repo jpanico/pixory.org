@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+========================================================================
+ $Id: photo_album.xml,v 1.2 2004/11/18 21:42:33 jpanico Exp $ 
+========================================================================
+-->
+
+
+<photo_album>
+  <name>test.album</name>
+  <date>4/19/02</date>
+  <last_modified>4/19/02</last_modified>
+  <cover_photo_number>none</cover_photo_number>
+  <narrative/>
+  <photo>
+    <name>image0.JPG</name>
+    <date>4/19/02</date>
+    <last_modified>4/19/02</last_modified>
+    <caption/>
+    <narrative/></photo>
+  <photo>
+    <name>image1.JPG</name>
+    <date>4/19/02</date>
+    <last_modified>4/19/02</last_modified>
+    <caption/>
+    <narrative/></photo>
+  <photo>
+    <name>image2.JPG</name>
+    <date>4/19/02</date>
+    <last_modified>4/19/02</last_modified>
+    <caption/>
+    <narrative/></photo>
+  <photo>
+    <name>image3.JPG</name>
+    <date>4/19/02</date>
+    <last_modified>4/19/02</last_modified>
+    <caption/>
+    <narrative/></photo>
+  <photo>
+    <name>image4.gif</name>
+    <date>4/19/02</date>
+    <last_modified>4/19/02</last_modified>
+    <caption/>
+    <narrative/></photo></photo_album>

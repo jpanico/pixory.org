@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: build.xml,v 1.3 2005/02/05 02:30:04 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<project name="web-app" default="compile">
+
+	<property name="root.dir" location=".."/>
+	<import file="${root.dir}/config/general.xml"/>
+	
+	<property name="context.src.dir" location="${basedir}/context"/>
+	
+	<!-- 
+		this doubles as a 
+		special hack to get the Eclipse Java Builder to create complete web apps;
+		add as a builder right after the default Java Builder
+	-->
+	<target name="init">
+		<!-- copy basic webApp structure over -->
+		<copy todir="${web-app.build.dir}">
+			<fileset dir="${context.src.dir}"/>
+		</copy>
+		
+		<mkdir dir="${classes.build.dir}"/>
+		
+	</target>
+
+	<target name="compile" depends="init">
+		
+		<ant dir="${common.dir}" target="compile" inheritAll="false"/>
+
+		<javac 
+			target="1.4"
+			source="1.4"
+			srcdir="${src.dir}" 
+			destdir="${classes.build.dir}" 
+			debug="on" 
+			deprecation="off" 
+			verbose="off"
+			classpathref="build-run.classpath">
+			
+			<patternset refid="non.test.sources"/>
+		</javac>
+		
+		<copy file="${root.dir}/config/dist.properties" 
+			todir="${classes.build.dir}/org/pixory/pxapplication"/>
+
+		<copy todir="${classes.build.dir}">		
+			<fileset dir="${src.dir}">
+				<patternset refid="tapestry.resources"/>
+			</fileset>
+		</copy>
+		
+		<copy todir="${deploy.build.dir}">		
+			<fileset dir="${web-app.dir}/deploy"/>
+		</copy>
+
+	</target>
+
+	<!-- run the app from the open directory structure -->
+	<target name="run" depends="compile">
+
+		<copy 
+			file="${config.dir}/log.configuration.run.xml" 
+			tofile="${web-app.build.dir}/log/log.configuration.xml"/>		
+		
+		<property file="${config.dir}/run.properties" />
+			
+		<java 
+			classname="ServletContainer" 
+			fork="true" 
+			dir="${web-app.build.dir}" 
+			jvm="java">
+			
+			<jvmarg line="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5000" />
+			
+			<classpath refid="build-run.classpath"/>
+			
+			<!-- the defaults come from the config/run.properties file. override using java system properties -->
+			<sysproperty key="run.development" value="${run.development}"/>
+			<sysproperty key="java.awt.headless" value="${java.awt.headless}"/>
+			<sysproperty key="exception.display.enabled" value="${exception.display.enabled}"/>
+			<sysproperty key="browser.launch" value="${browser.launch}"/>
+			<sysproperty key="login.disabled" value="${login.disabled}"/>
+			<sysproperty key="wan.initialization.enabled" value="${wan.initialization.enabled}"/>
+			<sysproperty key="password.reset" value="${password.reset}"/>
+			<sysproperty key="hsqldb.trace" value="${hsqldb.trace}"/>
+			<sysproperty key="hsqldb.tracesystemout" value="${hsqldb.tracesystemout}"/>
+			<!--
+			<sysproperty key="user.language" value="fr"/>
+			<sysproperty key="user.region" value="FR"/>
+			-->
+	
+		</java>
+
+	</target>
+			
+	<!-- run the hsqldb query-tool against the built application database -->
+	<target name="run-querytool">
+		
+		<java 
+			classname="org.hsqldb.util.DatabaseManager" 
+			fork="true" 
+			dir="${web-app.build.dir}">
+			
+			<classpath refid="build-run.classpath"/>
+			<arg value="-driver"/>
+			<arg value="org.hsqldb.jdbcDriver"/>
+		</java>
+
+	</target>
+
+</project>

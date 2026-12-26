@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC
+        "-//Hibernate/Hibernate Mapping DTD//EN"
+        "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="org.pixory.pxmodel.PXSystem"
+	       table="PX_SYSTEM"
+	       proxy="org.pixory.pxmodel.PXSystem">
+      
+		<id column="id" name="id" type="string" unsaved-value="null">
+			<generator class="uuid.hex"/>
+		</id>
+
+		<property name="schemaVersion" type="java.lang.Integer" not-null="true"/>
+		<property name="creationDate" type="date" not-null="true"/>
+		<property name="schemaUpdateDate" type="date" not-null="true"/>
+
+	</class>  
+
+</hibernate-mapping>
+

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+ 
+<script>
+	
+	<body>
+		
+	<![CDATA[ 
+	
+		function _submitFromShareMethodSelection()
+		{
+			this.document.forms[1].submitMethodField.value = "methodSelection";
+			this.document.forms[1].submit();
+		}
+		
+		function selectContacts(contactsString)
+		{
+			this.document.forms[1].submitMethodField.value = "contactSelection";
+			this.document.forms[1].contactsField.value = contactsString;
+			this.document.forms[1].submit();
+		}
+		
+	]]>
+	
+	</body>
+
+	<initialization>
+	
+		this.document.forms[0].submitMethodField.value = "saveButton";
+	
+	</initialization>
+	
+</script>

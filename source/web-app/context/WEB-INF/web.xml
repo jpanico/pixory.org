@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE web-app PUBLIC 
+  "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+  "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<web-app>
+
+	<display-name>PXApplication</display-name>
+         
+	<servlet>
+		<servlet-name>pxapplication</servlet-name>
+		<servlet-class>org.pixory.pxapplication.PXApplication</servlet-class>
+		<init-param>
+			<param-name>org.apache.tapestry.application-specification</param-name>
+			<param-value>/org/pixory/pxapplication/pxapplication.application</param-value>
+		</init-param>
+		<load-on-startup>0</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>pxapplication</servlet-name>
+		<url-pattern>/pxapplication/*</url-pattern>
+	</servlet-mapping>
+
+	<session-config>
+		<session-timeout>60</session-timeout>
+	</session-config>
+
+</web-app>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<!-- Area labels -->
+	<entry key="photos-area-label">Fotos</entry>
+	<entry key="contacts-area-label">Kontakte</entry>
+	<entry key="sharing-area-label">Sharing</entry>
+	<entry key="configure-area-label">Konfigurieren</entry>
+	<entry key="logout-area-label">Abmelden</entry>
+	
+	<!-- Section labels -->
+	<entry key="byalbum-section-label">Alben</entry>
+	<entry key="individuals-section-label">Personen</entry>
+	<entry key="groups-section-label">Gruppen</entry>
+	<entry key="sharing-section-label">Sharing</entry>
+	<entry key="basic-section-label">Normal</entry>
+	<entry key="advanced-section-label">Erweitert</entry>
+	
+	<!-- page labels -->
+	<entry key="lightbox-label">Leuchtpult</entry>
+	<entry key="album-attributes-editor-label">Attribute</entry>
+	<entry key="album-flow-editor-label">Reihenfolge</entry>
+	<entry key="album-sharing-editor-label">Sharing</entry>
+	<entry key="album-cover-editor-label">Titelbild</entry>
+	<entry key="album-invitor-label">Einladen</entry>
+	<entry key="album-transfer-label">Übertragen</entry>
+	
+	<entry key="album-page-editor-label">Bildtext</entry>
+	<entry key="photo-info-editor-label">Bildinformation</entry>
+	
+	<entry key="individual-list-editor-label">Personen</entry>
+	<entry key="group-list-editor-label">Gruppen</entry>
+	
+	<entry key="individual-info-editor-label">Personendaten</entry>
+	<entry key="group-info-editor-label">Gruppendaten</entry>
+	
+	<entry key="memberships-label">Mitgliedschaften</entry>
+	<entry key="identity-shares-label">Sharing</entry>
+	
+	<!-- static StaticSubject labels -->
+	<entry key="individuals-subject-label">Personen</entry>
+	<entry key="groups-subject-label">Gruppen</entry>
+	<entry key="sharing-subject-label">Sharing</entry>
+	<entry key="basic-configuration-subject-label">Normal</entry>
+	<entry key="advanced-configuration-subject-label">Erweitert</entry>
+		
+</properties>
+

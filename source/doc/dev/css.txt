@@ -1,0 +1,7 @@
+css2 
+
+margins apply to the outside of table
+margins do not inside tables or table elements at all
+padding does apply to table elements, but is not inherited from table
+
+empty-cells applies only to the collapsing border model (wtf?)

@@ -1,0 +1,11 @@
+bin
+dist
+build
+builder
+.classpath
+.project
+.spindleUI.prefs
+.externalToolBuilders
+.metadata
+.settings
+

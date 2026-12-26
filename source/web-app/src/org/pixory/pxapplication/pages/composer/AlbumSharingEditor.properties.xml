@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">save</entry>
+	
+	<entry key="album-sharing-label">album sharing</entry>
+	<entry key="share-this-label">share this album</entry>
+	<entry key="share-with-label">share with</entry>
+	<entry key="type">type</entry>
+	<entry key="name">name</entry>
+	<entry key="select-from-contact">select from contact list</entry>
+		
+	<entry key="save-success-message">Your changes have been saved</entry>
+	
+</properties>
+

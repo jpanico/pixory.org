@@ -5,3 +5,5 @@
 wrangler.jsonc
 # Temporary files Wrangler writes in the repo folder while deploying
 .wrangler
+# The Pixory source code, kept in this repo but not published on the website
+/source/

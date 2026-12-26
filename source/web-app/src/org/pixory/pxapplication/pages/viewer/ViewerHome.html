@@ -1,0 +1,107 @@
+<span jwcid="$content$">
+		
+	<span jwcid="$remove$">
+	 $Id: ViewerHome.html,v 1.1 2004/11/23 04:10:16 jpanico Exp $
+	
+	 Pixory - the personal image server
+	 Copyright 2004-2005 Joe Panico
+	
+	 This program is free software; you can redistribute it and/or modify
+	 it under the terms of the GNU General Public License, version 2, as 
+	 published by the Free Software Foundation.
+	
+	 This program is distributed in the hope that it will be useful, but
+	 WITHOUT ANY WARRANTY; without even the implied warranty of
+	 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+	 General Public License for more details.
+	
+	 You should have received a copy of the GNU General Public License
+	 along with this program; if not, write to the Free Software
+	 Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+	</span>
+	
+	<span jwcid="pageDecorator">
+	
+		<table id="content_table">
+			<tr>
+				<td id="viewer_home_title_cell">
+					<span jwcid="insertTitle"/>
+				</td>
+			</tr>
+			<tr>
+				<td id="viewer_home_greeting_cell">
+					<span jwcid="showAnonymousGreeting">
+						<span key="if-you-were-logged-in-message"/>
+						<span jwcid="loginLink">
+							<span jwcid="loginIcon"/>
+						</span>				
+					</span>
+					<span jwcid="showOnymousGreeting">
+						<span key="welcome"/>&nbsp;<span jwcid="insertViewerName"/><br/>
+						<span jwcid="logoutLink"><span key="logout"/></span>
+					</span>
+				</td>
+			</tr>
+			<span jwcid="hasNoAlbums">
+				<tr>
+					<td id="viewer_home_noalbums_cell">
+						<span key="sorry-no-albums-message"/>
+					</td>
+				</tr>
+			</span>
+	
+			<span jwcid="yearIterator">
+				<tr>
+					<td class="home_year">
+						<hr/>
+						<span jwcid="insertYearLabel"/>					
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<span jwcid="albumGrid">
+							
+							<table class="home_entry_table">
+								<tr>
+									<td>
+										<span jwcid="insertAlbumName"/>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<span key="begins"/>&nbsp;<span jwcid="insertAlbumDate"/>,
+										<span jwcid="insertPhotoCount"/> <span key="images"/>
+									</td>
+								</tr>
+								<tr>
+									<td>
+										<!-- this extra table is needed to avoid having the 'floated' shadowed
+											elements stick to the left side of the td
+											-->
+										<table style="margin-left: auto; margin-right:auto;">
+										<tr>	
+										<td>
+											<span jwcid="albumLink" class="dropShadowContainer">
+												<span class="dropShadowContent" jwcid="albumThumbnail"/>
+											</span>
+										</td>
+										</tr>
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td class="caption">
+										<span jwcid="insertCoverText"/>
+									</td>
+								</tr>
+							</table>
+							
+						</span>
+					</td>
+				</tr>
+			</span>
+		</table>
+	
+	</span>
+
+</span>

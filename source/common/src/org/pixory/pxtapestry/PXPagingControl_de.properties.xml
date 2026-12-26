@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="first">Zum ersten Bild</entry>
+	<entry key="previous">Zum vorherigen Bild</entry>
+	<entry key="next">Zum nächsten Bild</entry>
+	<entry key="last">Zum letzten Bild</entry>
+</properties>
+

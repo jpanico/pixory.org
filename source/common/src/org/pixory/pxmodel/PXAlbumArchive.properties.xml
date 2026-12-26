@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="album-name-label">album name</entry>
+	<entry key="num-images-label"># images</entry>
+	<entry key="archive-size-label">archive size</entry>
+	<entry key="archive-name-label">archive name</entry>
+</properties>
+

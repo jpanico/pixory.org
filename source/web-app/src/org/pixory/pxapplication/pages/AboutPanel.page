@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AboutPanel.page,v 1.2 2004/11/30 03:01:38 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.AboutPanel">
+
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+
+	<component id="websiteLink" type="GenericLink">
+		<binding name="href" expression="websiteUrl"/>
+	</component>
+	
+	<component id="logoImage" type="Image">
+		 <binding name="image" expression="assets.logo"/>
+	</component>
+        
+	<component id="mailToLink" type="GenericLink">
+		<binding name="href" expression="mailtoUrl"/>
+	</component>
+
+	<component id="versionString" type="Insert">
+		<binding name="value" expression="versionString"/>
+	</component>
+
+	<component id="buildDateString" type="Insert">
+		<binding name="value" expression="dateString"/>
+	</component>
+
+	<component id="contactAddressString" type="Insert">
+		<binding name="value" expression="contactString"/>
+	</component>
+	
+	<component id="tapestryImage" type="Image">
+		 <binding name="image" expression="assets.tapestry"/>
+	</component>
+	
+	<component id="jettyImage" type="Image">
+		 <binding name="image" expression="assets.jetty"/>
+	</component>
+	
+	<component id="hibernateImage" type="Image">
+		 <binding name="image" expression="assets.hibernate"/>
+	</component>
+	
+	<component id="hsqlImage" type="Image">
+		 <binding name="image" expression="assets.hsql"/>
+	</component>
+	
+	<component id="zoeImage" type="Image">
+		 <binding name="image" expression="assets.zoe"/>
+	</component>
+	
+	<context-asset name="logo" path="/images/logo_155.gif"/>
+	<context-asset name="tapestry" path="/images/tapestry.gif"/>
+	<context-asset name="jetty" path="/images/jetty.gif"/>
+	<context-asset name="hibernate" path="/images/hibernate.gif"/>
+	<context-asset name="hsql" path="/images/hsql.gif"/>
+	<context-asset name="zoe" path="/images/zoe.gif"/>
+
+</page-specification>

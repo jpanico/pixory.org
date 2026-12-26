@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumSharingEditor.page,v 1.2 2005/01/17 19:07:36 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.AlbumSharingEditor">
+
+ 	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+ 	
+	<component id="pageDecorator" type="ComposerDecorator">
+		<binding name="menuBarDisabled" expression="false"/>
+	</component>
+
+	<component id="scripts" type="Script">
+		<static-binding name="script">/org/pixory/pxapplication/pages/composer/AlbumSharingEditor.script</static-binding>
+	</component>
+
+	<component id="form" type="Form">
+		<binding name="listener" expression="listeners.submitForm"/>
+		<static-binding name="name">hello</static-binding>
+	</component>
+
+	<component id="saveButton" type="Submit">
+		<message-binding name="label" key="save-label"/>
+	</component>
+	
+	<component id="showMessage" type="pxtapestry:PXShowMessage">
+		<binding name="message" expression="displayMessage"/>
+		<binding name="type" expression="displayMessageType"/>
+	</component>
+
+	<component id="shareMethodSelection" type="PropertySelection">
+		<binding name="value" expression="albumContent.shareMethod"/>
+		<binding name="model" expression="shareMethodModel"/>
+		<static-binding name="onChange">_submitFromShareMethodSelection()</static-binding>
+	</component>
+    
+ 	<component id="submitMethodField" type="Hidden">
+		<binding name="value" expression="submitMethod"/>
+		<binding name="encode" expression="false"/>
+	</component>
+	
+	<component id="showShares" type="Conditional">
+		<binding name="condition" expression="showShares"/>
+	</component>
+	
+ 	<component id="popoutContactsLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@CONTACT_SELECTOR_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@CONTACT_SELECTOR_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@CONTACT_SELECTOR_WINDOW_HEIGHT"/>
+		<binding name="url" expression="contactSelectorUrl"/>
+	</component>
+	
+	<component id="contactImage" type="Image">
+		<binding name="image" expression="assets.personIcon"/>
+		<message-binding name="title" key="select-from-contact"/>
+	</component>
+	
+	<component id="contactsField" type="Hidden">
+		<binding name="value" expression="contactsString"/>
+		<binding name="encode" expression="false"/>
+	</component>
+	
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="rows"/>
+		<binding name="value" expression="row"/>
+		<static-binding name="element">tr</static-binding>
+		<binding name="class" expression="beans.rowClass.next"/>
+	</component>
+	
+	<component id="rowTypeImage" type="Image">
+		<binding name="image" expression="rowTypeIcon"/>
+	</component>
+	
+	<component id="selectRowLink" type="ActionLink">
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowName" type="Insert">
+		<binding name="value" expression="row.name"/>
+	</component>
+		
+  	<context-asset name="personIcon" path="/images/person.16.gif"/>
+ 	<context-asset name="groupIcon" path="/images/group.16.gif"/>
+        
+</page-specification>

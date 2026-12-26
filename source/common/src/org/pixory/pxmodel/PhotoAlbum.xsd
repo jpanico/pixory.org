@@ -1,0 +1,76 @@
+
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    
+    <xsd:element name="PhotoAlbum">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="id" type="xsd:string"/>
+                <xsd:element name="name"  type="xsd:string" minOccurs="0"/>
+                <xsd:element name="date" type="xsd:dateTime"/>
+                <xsd:element name="lastModified" type="xsd:dateTime"/>
+                <xsd:element name="coverPhotoName"  type="xsd:string" minOccurs="0"/>
+                <xsd:element name="narrative"  type="xsd:string"/>
+                <xsd:element name="isPublic"  type="xsd:boolean"/>
+                <xsd:element name="shareMethod"  type="xsd:string"/>
+                <xsd:element name="autoOrdered"  type="xsd:boolean"/>
+                <xsd:element name="albumPageImageSize"  type="xsd:int"/>
+                <xsd:element name="albumIndexImageSize"  type="xsd:int"/>
+                <xsd:element name="albumIndexNumRows"  type="xsd:int"/>
+                <xsd:element name="albumIndexNumColumns"  type="xsd:int"/>
+                <xsd:element name="albumIndexDisplayPageNumbers"  type="xsd:boolean" minOccurs="0"/>
+                <xsd:element name="defaultImageDateSource"  type="ImageDateSource"/>
+                <xsd:element name="pageOrdering"  type="PageOrdering" minOccurs="0"/>
+                <xsd:element name="pageSortOrdering"  type="PageSortOrdering" minOccurs="0"/>
+                <xsd:element name="includeImageProperties"  type="xsd:boolean"/>
+                <xsd:element name="includeImageMetadata"  type="xsd:boolean"/>
+                <xsd:element name="displayFilenames"  type="xsd:boolean" minOccurs="0"/>
+        		<xsd:element ref="Photo" minOccurs="0" maxOccurs="unbounded" />
+            </xsd:sequence>        
+        </xsd:complexType>
+    </xsd:element>
+   
+    <xsd:element name="Photo">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="name" type="xsd:string"/>
+                <xsd:element name="imageDate" type="xsd:dateTime"/>
+                <xsd:element name="lastModified" type="xsd:dateTime"/>
+                <xsd:element name="caption" type="xsd:string"/>
+                <xsd:element name="narrative" type="xsd:string"/>
+                <xsd:element name="imageRotation"  type="ImageRotation" minOccurs="0"/>
+				<xsd:element name="isPrivate"  type="xsd:boolean" minOccurs="0"/>
+           </xsd:sequence>        
+        </xsd:complexType>
+    </xsd:element>
+
+    <xsd:simpleType name="ImageRotation">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="rotate_0"/>
+            <xsd:enumeration value="rotate_90"/>
+            <xsd:enumeration value="rotate_180"/>
+            <xsd:enumeration value="rotate_270"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="ImageDateSource">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="file"/>
+            <xsd:enumeration value="metadata"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="PageOrdering">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="filename"/>
+            <xsd:enumeration value="imageDate"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+    
+    <xsd:simpleType name="PageSortOrdering">
+        <xsd:restriction base="xsd:string">
+            <xsd:enumeration value="ascending"/>
+            <xsd:enumeration value="descending"/>
+        </xsd:restriction>
+    </xsd:simpleType>
+
+</xsd:schema>

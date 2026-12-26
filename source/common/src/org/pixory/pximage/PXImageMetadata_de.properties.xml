@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="basic.FileDate">Dateidatum</entry>
+	<entry key="basic.Format">Format</entry>
+	<entry key="basic.Width">Breite</entry>
+	<entry key="basic.Height">Höhe</entry>
+	<entry key="basic.ColorBits">Farbtiefe</entry>
+	<entry key="basic.Pages">Seiten</entry>
+	<entry key="basic.FileSize">Dateigröße</entry>
+	<entry key="basic.ExpandedSize">Größe unkomprimiert</entry>
+	
+	<entry key="exif.ImageWidth">Bildbreite</entry>
+	<entry key="exif.ImageLength">Bildhöhe</entry>
+	<entry key="exif.ImageDescription">Bildbeschreibung</entry>
+	<entry key="exif.Model">Modell</entry>
+	<entry key="exif.Orientation">Ausrichtung</entry>
+	<entry key="exif.XResolution">X Auflösung</entry>
+	<entry key="exif.YResolution">Y Auflösung</entry>
+	<entry key="exif.ResolutionUnit">Auflösungseinheit</entry>
+	<entry key="exif.DateTime">Datum/Zeit</entry>
+	<entry key="exif.ExposureTime">Belichtungszeit</entry>
+	<entry key="exif.ExposureProgram">Belichtungsprogramm</entry>
+	<entry key="exif.ISOSpeedRating">ISO Empfindlichkeit</entry>
+	<entry key="exif.DateTimeOriginal">Datum/Zeit Original</entry>
+	<entry key="exif.DateTimeDigitized">Datum/Zeit digitalisiert</entry>
+	<entry key="exif.CompressedBitsPerPixel">Komprimierte Bits pro Pixel</entry>
+	<entry key="exif.MaxAperture">Max. Apertur</entry>
+	<entry key="exif.MeteringMode">Messmodus</entry>
+	<entry key="exif.LightSource">Lichtquelle</entry>
+	<entry key="exif.Flash">Blitz</entry>
+	<entry key="exif.FocalLength">Brennweite</entry>
+	<entry key="exif.ColorSpace">Farbraum</entry>
+		
+</properties>
+

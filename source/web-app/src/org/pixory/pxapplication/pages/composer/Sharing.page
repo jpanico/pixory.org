@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: Sharing.page,v 1.3 2004/12/24 03:50:46 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.Sharing">
+  
+	<component id="pageDecorator" type="ComposerDecorator"/>
+	
+	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+	
+	<component id="hasShares" type="Conditional">
+		<binding name="condition" expression="hasShares"/>
+	</component>
+	
+	<component id="hasNoShares" type="Conditional">
+		<binding name="condition" expression="! hasShares"/>
+	</component>
+	
+	<component id="sharesTable" type="contrib:Table">
+		<binding name="columns">
+            'album:album.displayName, contact:sharee.name, date:shareDate'
+		</binding>
+		<binding name="source" expression="tableRows"/>
+		<binding name="row" expression="tableRow"/>
+		<binding name="rowsClass" expression="beans.rowClass.next"/>
+		<static-binding name="pageSize" value="20"/>
+		<static-binding name="initialSortColumn" value="date"/>
+		<static-binding name="initialSortOrder" value="true"/>
+		<static-binding name="pagesClass" value="display_table_pages"/>
+		<static-binding name="valuesClass" value="value_cell"/>
+	</component>
+	
+	<component id="albumColumnValue" type="Block"/>
+	<component id="contactColumnValue" type="Block"/>
+
+	<component id="selectAlbumLink" type="ActionLink">
+		<binding name="listener" expression="listeners.selectAlbum"/>
+	</component>
+	
+	<component id="albumName" type="Insert">
+		<binding name="value" expression="tableRow.album.displayName"/>
+	</component>
+	
+	<component id="selectContactLink" type="ActionLink">
+		<binding name="listener" expression="listeners.selectContact"/>
+	</component>
+	
+	<component id="contactName" type="Insert">
+		<binding name="value" expression="tableRow.sharee.name"/>
+	</component>
+	
+</page-specification>

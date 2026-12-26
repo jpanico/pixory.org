@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumAttributesEditor.page,v 1.1 2004/11/23 04:10:19 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.AlbumAttributesEditor">
+
+	<bean name="validationDelegate" class="org.pixory.pxapplication.validation.ApplicationValidationDelegate"/>
+
+	<bean name="albumPageImageSizeValidator" class="org.apache.tapestry.valid.NumberValidator">
+		<set-property name="required" expression="true"/>
+		<set-property name="minimum" expression="100"/>
+		<set-property name="maximum" expression="1500"/>            
+	</bean>
+
+	<bean name="albumIndexImageSizeValidator" class="org.apache.tapestry.valid.NumberValidator">
+		<set-property name="required" expression="true"/>
+		<set-property name="minimum" expression="75"/>
+		<set-property name="maximum" expression="800"/>            
+	</bean>
+
+	<component id="pageDecorator" type="ComposerDecorator">
+		<binding name="menuBarDisabled" expression="false"/>
+	</component>
+
+	<component id="form" type="Form">
+		<binding name="listener" expression="listeners.submitForm"/>
+		<binding name="delegate" expression="beans.validationDelegate"/>
+	</component>
+
+	<component id="saveButton" type="Submit">
+		<message-binding name="label" key="save-label"/>
+	</component>
+	
+	<component id="showMessage" type="pxtapestry:PXShowMessage">
+		<binding name="message" expression="displayMessage"/>
+		<binding name="type" expression="displayMessageType"/>
+	</component>
+
+	<component id="displayName" type="TextField">
+		<binding name="value" expression="albumContent.displayName"/>
+	</component>
+	
+	<component id="includImageProperties" type="Checkbox">
+		<binding name="selected" expression="albumContent.includeImageProperties"/>
+	</component>
+
+	<component id="includImageMetadata" type="Checkbox">
+		<binding name="selected" expression="albumContent.includeImageMetadata"/>
+	</component>
+	
+	<component id="displayFilenames" type="Checkbox">
+		<binding name="selected" expression="albumContent.displayFilenames"/>
+	</component>
+
+	<component id="albumPageImageSizeLabel" type="FieldLabel">
+		<binding name="field" expression="components.albumPageImageSize"/>
+	</component>
+
+	<component id="albumPageImageSize" type="ValidField">
+		<binding name="value" expression="albumContent.albumPageImageSize"/>
+		<static-binding name="type">int</static-binding>
+		<static-binding name="maximumLength">4</static-binding>
+		<binding name="validator" expression="beans.albumPageImageSizeValidator"/>
+		<message-binding name="displayName" key="image-size-label"/>
+	</component>
+
+	<component id="albumIndexImageSizeLabel" type="FieldLabel">
+		<binding name="field" expression="components.albumIndexImageSize"/>
+	</component>
+
+	<component id="albumIndexImageSize" type="ValidField">
+		<binding name="value" expression="albumContent.albumIndexImageSize"/>
+		<static-binding name="type">int</static-binding>
+		<static-binding name="maximumLength">4</static-binding>
+		<binding name="validator" expression="beans.albumIndexImageSizeValidator"/>
+		<message-binding name="displayName" key="index-image-size-label"/>
+	</component>
+
+	<component id="albumIndexNumRows" type="PropertySelection">
+		<binding name="value" expression="albumContent.albumIndexNumRows"/>
+		<binding name="model" expression="rowColumnNumberModel"/>
+	</component>
+
+	<component id="albumIndexNumColumns" type="PropertySelection">
+		<binding name="value" expression="albumContent.albumIndexNumColumns"/>
+		<binding name="model" expression="rowColumnNumberModel"/>
+	</component>
+ 
+	
+	<component id="albumIndexDisplayPageNumbers" type="Checkbox">
+		<binding name="selected" expression="albumContent.albumIndexDisplayPageNumbers"/>
+	</component>
+
+ 	<component id="preCacheLink" type="DirectLink">
+		<binding name="listener" expression="listeners.generateThumbnailCache"/>
+	</component>
+	
+	<component id="clearCacheLink" type="DirectLink">
+		<binding name="listener" expression="listeners.clearThumbnailCache"/>
+	</component>
+
+</page-specification>

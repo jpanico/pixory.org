@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="ok-label">Ok</entry>
+	<entry key="cancel-label">Abbruch</entry>
+	<entry key="logout-label">Abmelden</entry>
+	<entry key="shutdown-label">Shutdown</entry>
+	
+</properties>
+

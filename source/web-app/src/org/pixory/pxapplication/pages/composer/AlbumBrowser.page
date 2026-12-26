@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumBrowser.page,v 1.2 2004/12/29 01:07:47 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.AlbumBrowser">
+
+	<component id="pageDecorator" type="ComposerDecorator"/>
+
+	<component id="ftpPageLink" type="pxtapestry:PXPopoutLink">
+		<binding name="windowName" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_NAME"/>
+		<binding name="windowWidth" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_WIDTH"/>
+		<binding name="windowHeight" expression="@org.pixory.pxapplication.PXApplicationConstants@FTP_POPOUT_WINDOW_HEIGHT"/>
+		<binding name="url" expression="ftpUrl"/>
+	</component>
+   
+	<bean name="rowClass" class="org.apache.tapestry.bean.EvenOdd"/>
+	
+	<component id="rowTable" type="contrib:Table">
+		<binding name="columns">
+            '!type, name:#this'
+		</binding>
+		<binding name="source" expression="rows"/>
+		<binding name="row" expression="row"/>
+		<binding name="column" expression="column"/>
+		<binding name="rowsClass" expression="beans.rowClass.next"/>
+		<static-binding name="pageSize" value="10"/>
+		<static-binding name="initialSortColumn" value="name"/>
+		<static-binding name="initialSortOrder" value="false"/>
+		<static-binding name="pagesClass" value="display_table_pages"/>
+		<binding name="valuesClass" expression="valueCellClass"/>
+	</component>
+  
+	<component id="typeColumnValue" type="Block"/>
+	<component id="nameColumnValue" type="Block"/>
+	
+	<component id="selectIcon" type="ActionLink">
+		<binding name="stateful" expression="false"/>
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowIcon" type="Image">
+		<binding name="image" expression="row.icon"/>
+	</component>
+
+	<component id="selectName" type="ActionLink">
+		<binding name="stateful" expression="false"/>
+		<binding name="listener" expression="listeners.selectRow"/>
+	</component>
+	
+	<component id="rowName" type="Insert">
+		<binding name="value" expression="row.label"/>
+	</component>
+
+	<context-asset name="folderIcon" path="/images/folder.32.gif"/>
+	<context-asset name="albumIcon" path="/images/index.32.gif"/>
+
+</page-specification>

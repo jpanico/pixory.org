@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: ComposerDecorator.jwc,v 1.2 2005/01/17 14:59:33 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE component-specification PUBLIC 
+  "-//Apache Software Foundation//Tapestry Specification 3.0//EN" 
+  "http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<component-specification class="org.apache.tapestry.BaseComponent" allow-body="yes" allow-informal-parameters="no">
+
+	<parameter name="menuBarDisabled" type="Boolean" required="no"/> 
+	<parameter name="menuPaneDisabled" type="Boolean" required="no"/> 
+	<parameter name="menuPaneInvisible" type="Boolean" required="no" default-value="false"/> 
+
+	<component id="applicationDecorator" type="ApplicationDecorator"/>
+
+	<component id="menuBar" type="pxtapestry:PXMenuBar">
+		<binding name="delegate" expression="page.visit.navigator"/>
+		<inherited-binding name="disabled" parameter-name="menuBarDisabled"/> 
+	</component>
+
+	<component id="showMenuPane" type="Conditional">
+		<inherited-binding name="condition" parameter-name="menuPaneInvisible"/> 
+		<binding name="invert" expression="true"/>
+	</component>
+
+	<component id="menuPane" type="pxtapestry:PXMenuPane">
+		<binding name="delegate" expression="page.visit.navigator"/>
+		<inherited-binding name="disabled" parameter-name="menuPaneDisabled"/> 
+	</component>
+	
+	<component id="subjectBar" type="pxtapestry:PXPathBar">
+		<binding name="delegate" expression="page.visit.navigator"/>
+	</component>
+	
+	<component id="pageSelector" type="PXPageSelector">
+		<binding name="delegate" expression="page.visit.navigator"/>
+	</component>
+
+	<component id="wrapped" type="RenderBody"/>
+
+</component-specification>

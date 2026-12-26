@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE script PUBLIC
+	"-//Apache Software Foundation//Tapestry Script Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Script_3_0.dtd">
+  
+<script>
+
+	<body>
+		
+	<![CDATA[ 
+
+		function _focus()
+		{
+			document.forms[1].elements["narrativeText"].focus();	
+		}
+
+		function _elementChanged()
+		{
+			try
+			{
+				document.forms[1].submit();
+			}
+			catch(errorObject)
+			{
+			}
+			
+			return true;
+		}
+
+	]]>
+	
+	</body>
+
+	<initialization>
+	
+		_focus();
+	
+	</initialization>
+
+</script>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: ContactSelector.page,v 1.1 2004/11/23 04:10:20 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.ContactSelector">
+
+ 	<bean name="cellClass" class="org.apache.tapestry.bean.EvenOdd"/>
+ 	
+	<component id="pageDecorator" type="ApplicationDecorator"/>
+	
+	<component id="contactForm" type="Form"/>
+	
+	<component id="continueButton" type="Button">
+		<message-binding name="label" key="continue-label"/>
+		<static-binding name="value">continue</static-binding>
+		<static-binding name="onclick">selectContacts();</static-binding>
+	</component>
+	
+	<component id="cancelButton" type="Button">
+		<message-binding name="label" key="cancel-label"/>
+		<static-binding name="value">cancel</static-binding>
+		<static-binding name="onclick">window.close();</static-binding>
+	</component>
+	
+	<component id="rowIterator" type="Foreach">
+		<binding name="source" expression="rowIterator"/>
+		<binding name="index" expression="rowIndex"/>
+		<static-binding name="element">tr</static-binding>
+	</component>
+	
+	<component id="columnIterator" type="Foreach">
+		<binding name="source" expression="columnIterator"/>
+		<binding name="index" expression="columnIndex"/>
+		<static-binding name="element">td</static-binding>
+		<binding name="class" expression="beans.cellClass.next"/>
+	</component>
+	
+	<component id="cellHasContents" type="Conditional">
+		<binding name="condition" expression="currentCellHasValue"/>
+	</component>
+	
+	<component id="contactCheckbox" type="Checkbox">
+		<binding name="selected" expression="currentContact.isSelected"/>
+		<static-binding name="name">to</static-binding>
+		<binding name="value" expression="currentContact.name"/>
+	</component>
+	
+	<component id="contactName" type="Insert">
+		<binding name="value" expression="currentContact.name"/>
+	</component>
+	
+	<component id="selectScript" type="Script">
+		<static-binding name="script">/org/pixory/pxapplication/pages/composer/ContactSelector.script</static-binding>
+		<binding name="onSelect" expression="selectCallbackName"/>
+	</component>
+
+</page-specification>

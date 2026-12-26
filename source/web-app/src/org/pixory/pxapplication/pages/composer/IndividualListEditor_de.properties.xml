@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="new-label">Neuer Kontakt</entry>
+	<entry key="delete-label">Löschen</entry>
+	
+	<entry key="contactName">Name</entry>
+	<entry key="contactDescription">Adresse</entry>
+	
+</properties>
+

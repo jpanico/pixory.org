@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+
+	<entry key="address-not-valid-message">
+		"{0}" ist nicht in Ihrer Kontaktliste und keine gültige Emailadresse.
+	</entry>
+	<entry key="not-shared-with-message">
+		"{0}" ist kein Kontakt aus Ihrer Kontaktliste.
+	</entry>
+
+</properties>
+

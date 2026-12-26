@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	<entry key="zip-archive">Zip-Archiv</entry>
+	<entry key="download-label">Download</entry>
+	<entry key="cancel-label">Abbruch</entry>
+</properties>
+

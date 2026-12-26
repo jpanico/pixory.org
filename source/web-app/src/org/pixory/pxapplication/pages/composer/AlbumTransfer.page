@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ $Id: AlbumTransfer.page,v 1.1 2004/11/23 04:10:20 jpanico Exp $
+
+ Pixory - the personal image server
+ Copyright 2004-2005 Joe Panico
+
+ This program is free software; you can redistribute it and/or modify
+ it under the terms of the GNU General Public License, version 2, as 
+ published by the Free Software Foundation.
+
+ This program is distributed in the hope that it will be useful, but
+ WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ General Public License for more details.
+
+ You should have received a copy of the GNU General Public License
+ along with this program; if not, write to the Free Software
+ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-->
+
+<!DOCTYPE page-specification PUBLIC 
+	"-//Apache Software Foundation//Tapestry Specification 3.0//EN"
+	"http://jakarta.apache.org/tapestry/dtd/Tapestry_3_0.dtd">
+
+<page-specification class="org.pixory.pxapplication.pages.composer.AlbumTransfer">
+
+	<component id="pageDecorator" type="ComposerDecorator"/>
+    
+	<component id="uploadForm" type="Form">
+		<binding name="listener" expression="listeners.upload"/>
+	</component>
+        
+	<component id="uploadButton" type="Submit">
+		<message-binding name="label" key="upload-label"/>
+		<static-binding name="value">upload</static-binding>
+	</component>
+	
+	<component id="showMessage" type="pxtapestry:PXShowMessage">
+		<binding name="message" expression="displayMessage"/>
+		<binding name="type" expression="displayMessageType"/>
+	</component>
+        
+	<component id="fileUpload" type="Upload" >
+		<binding name="file" expression="uploadFile"/>
+	</component>
+
+	<component id="downloadForm" type="Form">
+		<binding name="listener" expression="listeners.download"/>
+	</component>
+    
+	<component id="downloadButton" type="Submit">
+		<message-binding name="label" key="download-label"/>
+	</component>
+	
+	<component id="archiveDescription" type="Insert">
+		<binding name="value" expression="downloadArchiveDescription"/>
+	</component>
+
+</page-specification>

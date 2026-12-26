@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="cover-label">Titelbild</entry>
+	<entry key="missing-image-message">Fehlendes Bild</entry>
+	<entry key="cover-selection-label">Als Titelbild verwenden</entry>
+	<entry key="cover-text-label">Beschreibung</entry>
+	
+</properties>
+

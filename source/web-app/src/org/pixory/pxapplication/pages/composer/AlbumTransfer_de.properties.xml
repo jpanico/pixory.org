@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="upload-label">Upload</entry>
+	<entry key="download-label">Download</entry>
+	<entry key="upload-success-message">Datei "{0}", {1} Bytes, erfolgreich übertragen</entry>
+	<entry key="no-file-message">Keine Datei ausgewählt</entry>
+	<entry key="upload-error-message">Fehler beim Transfer der Datei "{0}"</entry>
+	
+	<entry key="unzip-running-message">Entpacke Dateien... Bitte warten</entry>
+	<entry key="unzip-done-message">Entpackte {0} Datei(en)</entry>
+	<entry key="no-image-files-message">Keine Bilder im Album</entry>
+	<entry key="unzip-exception-message">Datei  "{0}" konnte nicht entpackt werden weil {1}</entry>
+	<entry key="unrecognized-file-type-message">Unbekannter Dateityp: "{0}". Lösche Datei.</entry>
+</properties>
+

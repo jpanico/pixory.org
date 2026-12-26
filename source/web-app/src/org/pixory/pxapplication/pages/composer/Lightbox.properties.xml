@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="to-album-page-label">to album page</entry>
+	<entry key="edit-page-label">edit page</entry>
+	<entry key="photo-info-label">photo info</entry>
+	
+	<entry key="date-from-label">date from:</entry>
+	<entry key="page-ordering-label">page ordering:</entry>
+	
+	<entry key="date-from-file">file</entry>
+	<entry key="date-from-metadata">metadata</entry>
+	
+	<entry key="page-ordering-filename">file name</entry>
+	<entry key="page-ordering-image-date">image date</entry>
+	<entry key="page-ordering-manual">manual</entry>
+	
+</properties>
+

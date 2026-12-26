@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+
+<properties>
+	
+	<entry key="save-label">Speichern</entry>
+	<entry key="album-label">Album</entry>
+	<entry key="display-name-label">Angezeigter Name</entry>
+	<entry key="album-pages-label">Folgende Bilddaten anzeigen</entry>
+	<entry key="include-image-properties-label">Bildeigenschaften</entry>
+	<entry key="include-image-metadata-label">Bild-Metadaten</entry>
+	<entry key="display-file-names-label">Dateinamen anzeigen</entry>
+	<entry key="image-size-label">Bildgröße</entry>
+	<entry key="album-index-label">Album Index</entry>
+	<entry key="index-image-size-label">Bildgröße</entry>
+	<entry key="index-num-rows-label">Zeilen pro Seite</entry>
+	<entry key="index-num-columns-label">Spalten pro Seite</entry>
+	<entry key="index-display-page-numbers-label">Bildnummer anzeigen</entry>
+	<entry key="scaled-images-label">Skalierte Bilder</entry>
+	<entry key="cache-key">Cache</entry>
+	<entry key="precache">Precache</entry>
+	<entry key="clear">Löschen</entry>
+	<entry key="clear-success-message">Cache gelöscht</entry>
+	<entry key="generate-cache-running-message">Neuaufbau Cache</entry>
+	<entry key="generate-cache-done-message">Cache neu aufgebaut</entry>
+	<entry key="generate-cache-problem-message">
+		Beim Neuaufbau des Caches ist ein Problem aufgetreten!
+	</entry>
+	
+	<entry key="save-success-message">Änderungen gespeichert</entry>
+	
+</properties>
+
