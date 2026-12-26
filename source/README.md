@@ -2,7 +2,7 @@
 
 This is the source code of Pixory, a personal image server written in Java between 2004 and 2006. It is kept for historical interest only. The code is frozen: there will be no further development.
 
-The history was converted from the project's CVS repository at [SourceForge](https://sourceforge.net/projects/pixory/), with the original dates, authors and messages. The release tags `r_0_5_0` to `r_0_5_4` come from CVS too.
+The history was converted from the project's CVS repository at SourceForge, with the original dates, authors and messages. The release tags `r_0_5_0` to `r_0_5_4` come from CVS too.
 
 A few test data files are not included, so some of the tests will not run.
 
